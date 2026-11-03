@@ -1,0 +1,101 @@
+'use client'
+
+import { Download, Plus } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { EMPRESAS, PESTANAS, type Empresa, type Pestana, type Rol } from '@/lib/calendario'
+
+type Props = {
+  pestana: Pestana
+  empresa: Empresa
+  rol: Rol
+  onCambiarPestana: (p: Pestana) => void
+  onCambiarEmpresa: (e: Empresa) => void
+}
+
+export function Barra({ pestana, empresa, rol, onCambiarPestana, onCambiarEmpresa }: Props) {
+  const esEditor = rol === 'editor'
+
+  return (
+    <div className="sticky top-0 z-30 border-b border-ui-linea bg-ui-fondo/95 backdrop-blur">
+      <div className="mx-auto flex max-w-[1320px] flex-col px-[var(--margen)] lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+        <nav aria-label="Secciones" className="sin-scrollbar -mx-[var(--margen)] overflow-x-auto px-[var(--margen)] lg:mx-0 lg:px-0">
+          <ul className="flex" role="tablist">
+            {PESTANAS.map((p) => {
+              const activa = p.id === pestana
+              return (
+                <li key={p.id} className="shrink-0">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activa}
+                    onClick={() => onCambiarPestana(p.id)}
+                    className={cn(
+                      'flex h-[52px] items-center border-b-[3px] px-3 text-sm transition-colors',
+                      activa
+                        ? 'border-ui-marca font-bold text-ui-texto'
+                        : 'border-transparent text-ui-texto2 hover:text-ui-texto',
+                    )}
+                  >
+                    {p.label}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+
+        <div className="flex flex-wrap items-center gap-2 py-2.5 lg:flex-nowrap lg:py-0">
+          <div role="radiogroup" aria-label="Empresa" className="flex rounded-full bg-ui-suave p-1">
+            {EMPRESAS.map((e) => {
+              const activa = e.id === empresa
+              return (
+                <button
+                  key={e.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={activa}
+                  onClick={() => onCambiarEmpresa(e.id)}
+                  className={cn(
+                    'h-7 rounded-full px-3.5 text-[13px] transition-colors',
+                    activa ? 'bg-ui-fondo font-bold text-ui-texto shadow-sm' : 'text-ui-texto2 hover:text-ui-texto',
+                  )}
+                >
+                  {e.label}
+                </button>
+              )
+            })}
+          </div>
+
+          <span
+            className={cn(
+              'flex h-7 items-center gap-1.5 rounded-full px-3 text-xs font-semibold',
+              esEditor ? 'bg-ok-bg text-ok' : 'bg-plan-bg text-plan',
+            )}
+          >
+            <span aria-hidden className={cn('size-1.5 rounded-full', esEditor ? 'bg-ok' : 'bg-plan')} />
+            {esEditor ? 'Edición' : 'Solo lectura'}
+          </span>
+
+          {esEditor && (
+            <>
+              <button
+                type="button"
+                className="flex h-9 items-center gap-2 rounded-full border border-ui-linea bg-ui-fondo px-4 text-[13px] text-ui-texto transition-colors hover:bg-ui-suave"
+              >
+                <Download className="size-4" aria-hidden />
+                Carga masiva
+              </button>
+              <button
+                type="button"
+                className="flex h-9 items-center gap-2 rounded-full bg-ui px-4 text-[13px] font-medium text-blanco transition-opacity hover:opacity-90"
+              >
+                <Plus className="size-4" aria-hidden />
+                Agregar
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}

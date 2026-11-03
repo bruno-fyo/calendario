@@ -2,22 +2,40 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  /* Marca fija */
+  --color-fyo: var(--fyo);
+  --color-fyo-acento: var(--fyo-acento);
+  --color-petroleo: var(--petroleo);
+  --color-noche: var(--noche);
+  --color-carbon: var(--carbon);
+  --color-gris: var(--gris);
+  --color-linea: var(--linea);
+  --color-niebla: var(--niebla);
+  --color-blanco: var(--blanco);
+  --color-am-tierra: var(--am-tierra);
+  --color-am-verde: var(--am-verde);
+  --color-am-blanco: var(--am-blanco);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-plan: var(--plan);
+  --color-plan-bg: var(--plan-bg);
+
+  /* Marca activa de la interfaz */
+  --color-ui: var(--ui);
+  --color-ui-texto: var(--ui-texto);
+  --color-ui-texto2: var(--ui-texto2);
+  --color-ui-fondo: var(--ui-fondo);
+  --color-ui-suave: var(--ui-suave);
+  --color-ui-linea: var(--ui-linea);
+  --color-ui-marca: var(--ui-marca);
+  --color-linea-ac: var(--linea-ac);
+  --color-rotulo: var(--rotulo);
+
+  --font-sans: var(--ui-f);
+  --font-titulo: var(--ui-f-tit);
+
+  /* shadcn */
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -40,117 +58,100 @@
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 :root {
   color-scheme: light;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+
+  /* fyo */
+  --fyo: #008eaa;
+  --fyo-acento: #15d7df;
+  --petroleo: #0b4855;
+  --noche: #142c32;
+  --carbon: #1e2a2e;
+  --gris: #5b6b70;
+  --linea: #d5dfe2;
+  --niebla: #eef4f6;
+  --blanco: #ffffff;
+
+  /* Amauta */
+  --am-tierra: #623b2a;
+  --am-verde: #cedc00;
+  --am-blanco: #fcf9f6;
+  --am-texto2: #5a5a5a;
+  --am-linea: #e6dcd2;
+  --am-suave: #ede6de;
+  --am-grad: radial-gradient(ellipse at 50% 35%, #7a5236 0%, #623b2a 35%, #1d1b16 100%);
+
+  /* Estados */
+  --ok: #1e7f55;
+  --ok-bg: #e3f4ec;
+  --plan: #5b6b70;
+  --plan-bg: #eef1f2;
+
+  --f-fyo: var(--font-poppins), -apple-system, 'Segoe UI', sans-serif;
+  --f-am: var(--font-titillium), 'Segoe UI', sans-serif;
+
+  --margen: clamp(16px, 3vw, 32px);
 }
 
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/* Piel de fyo (Todas y fyo) */
+[data-emp] {
+  --ui: var(--fyo);
+  --ui-texto: var(--carbon);
+  --ui-texto2: var(--gris);
+  --ui-fondo: var(--blanco);
+  --ui-suave: var(--niebla);
+  --ui-linea: var(--linea);
+  --ui-f: var(--f-fyo);
+  --ui-f-tit: var(--f-fyo);
+  --ui-marca: var(--fyo);
+  --linea-ac: var(--fyo);
+  --rotulo: var(--fyo-acento);
+  --fondo-cabecera: url('/images/fondo_fyo.jpg') center / cover no-repeat, var(--petroleo);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) {
-    color-scheme: dark;
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
-  }
+/* Piel de Amauta */
+[data-emp='amauta'] {
+  --ui: var(--am-tierra);
+  --ui-texto: var(--am-tierra);
+  --ui-texto2: var(--am-texto2);
+  --ui-fondo: var(--am-blanco);
+  --ui-suave: var(--am-suave);
+  --ui-linea: var(--am-linea);
+  --ui-f: var(--f-am);
+  --ui-f-tit: var(--f-am);
+  --ui-marca: var(--am-verde);
+  --linea-ac: var(--am-verde);
+  --rotulo: var(--am-verde);
+  --fondo-cabecera: var(--am-grad);
+  letter-spacing: 0;
+}
+
+:root {
+  --background: var(--blanco);
+  --foreground: var(--carbon);
+  --card: var(--blanco);
+  --card-foreground: var(--carbon);
+  --popover: var(--blanco);
+  --popover-foreground: var(--carbon);
+  --primary: var(--fyo);
+  --primary-foreground: var(--blanco);
+  --secondary: var(--niebla);
+  --secondary-foreground: var(--carbon);
+  --muted: var(--niebla);
+  --muted-foreground: var(--gris);
+  --accent: var(--niebla);
+  --accent-foreground: var(--carbon);
+  --destructive: #b42318;
+  --border: var(--linea);
+  --input: var(--linea);
+  --ring: var(--fyo);
+  --radius: 14px;
+}
+
+html {
+  font-size-adjust: 0.548;
 }
 
 @layer base {
@@ -159,5 +160,46 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-size: 15px;
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ui, var(--fyo));
+    outline-offset: 2px;
+  }
+}
+
+@utility fondo-cabecera {
+  background: var(--fondo-cabecera);
+}
+
+@utility sin-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Línea acento arriba de cada título de sección */
+@utility acento {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 4px;
+  margin-bottom: 14px;
+  &::before,
+  &::after {
+    content: '';
+    height: 4px;
+    border-radius: 999px;
+    background: var(--linea-ac);
+  }
+  &::before {
+    width: 32px;
+  }
+  &::after {
+    width: 10px;
+    opacity: 0.4;
   }
 }
