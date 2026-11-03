@@ -145,10 +145,7 @@ export function FormularioPieza({ inicial, nueva, onCancelar, onGuardar, eventos
               />
               <Selector etiqueta="Validación" valor={p.validacion} opciones={VALIDACIONES} onCambiar={(v) => set('validacion', v)} />
             </Fila>
-            <Fila>
-              <Texto etiqueta="Valida" valor={p.validador} onCambiar={(v) => set('validador', v)} />
-              <Texto etiqueta="Equipo" valor={p.equipo} onCambiar={(v) => set('equipo', v)} />
-            </Fila>
+
             <Texto etiqueta="Tema" valor={p.tema} onCambiar={(v) => set('tema', v)} />
             <Area etiqueta="Descripción" valor={p.descripcion} onCambiar={(v) => set('descripcion', v)} />
             <Area etiqueta="Observaciones" valor={p.observaciones} onCambiar={(v) => set('observaciones', v)} />
