@@ -1,0 +1,6 @@
+{
+  "crons": [
+    { "path": "/api/avisos?tipo=semanal", "schedule": "0 11 * * 1" },
+    { "path": "/api/avisos?tipo=vencimientos", "schedule": "0 11 * * *" }
+  ]
+}

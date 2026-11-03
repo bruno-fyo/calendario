@@ -1,6 +1,6 @@
 'use client'
 
-import { Download, Plus } from 'lucide-react'
+import { Bell, Download, Plus } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { EMPRESAS, PESTANAS, type Empresa, type Pestana, type Rol } from '@/lib/calendario'
 
@@ -11,9 +11,10 @@ type Props = {
   onCambiarPestana: (p: Pestana) => void
   onCambiarEmpresa: (e: Empresa) => void
   onAgregar: () => void
+  onAvisos: () => void
 }
 
-export function Barra({ pestana, empresa, rol, onCambiarPestana, onCambiarEmpresa, onAgregar }: Props) {
+export function Barra({ pestana, empresa, rol, onCambiarPestana, onCambiarEmpresa, onAgregar, onAvisos }: Props) {
   const esEditor = rol === 'editor'
 
   return (
@@ -81,6 +82,14 @@ export function Barra({ pestana, empresa, rol, onCambiarPestana, onCambiarEmpres
 
           {esEditor && (
             <>
+              <button
+                type="button"
+                onClick={onAvisos}
+                className="flex h-9 items-center gap-2 rounded-full border border-ui-linea bg-ui-fondo px-4 text-[13px] font-medium text-ui-texto transition-all duration-200 hover:border-ui-texto2/50 hover:bg-ui-suave [&_svg]:transition-transform hover:[&_svg]:-rotate-12"
+              >
+                <Bell className="size-4" aria-hidden />
+                Avisos
+              </button>
               <button
                 type="button"
                 className="flex h-9 items-center gap-2 rounded-full border border-ui-linea bg-ui-fondo px-4 text-[13px] font-medium text-ui-texto transition-all duration-200 hover:border-ui-texto2/50 hover:bg-ui-suave [&_svg]:transition-transform hover:[&_svg]:translate-y-0.5"

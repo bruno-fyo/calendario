@@ -5,6 +5,8 @@ import { Check, Plus, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Rol } from '@/lib/calendario'
 import { AREAS_PENDIENTES, type EstadoPendiente, type Pendiente } from '@/lib/piezas'
+import { corta } from '@/lib/avisos'
+import { EQUIPO } from '@/lib/ficha'
 import { Seccion } from './seccion'
 
 const SIGUIENTE: Record<EstadoPendiente, EstadoPendiente> = {
@@ -16,10 +18,11 @@ const SIGUIENTE: Record<EstadoPendiente, EstadoPendiente> = {
 type Props = {
   pendientes: Pendiente[]
   rol: Rol
+  hoy?: string
   onCambiar: (lista: Pendiente[]) => void
 }
 
-export function PendientesEquipo({ pendientes, rol, onCambiar }: Props) {
+export function PendientesEquipo({ pendientes, rol, hoy, onCambiar }: Props) {
   const esEditor = rol === 'editor'
   const abiertos = pendientes.filter((p) => p.estado !== 'Hecho').length
   const areas = AREAS_PENDIENTES.filter((a) => pendientes.some((p) => p.area === a))
@@ -51,6 +54,7 @@ export function PendientesEquipo({ pendientes, rol, onCambiar }: Props) {
                     <ItemPendiente
                       key={p.id}
                       pendiente={p}
+                      hoy={hoy}
                       editable={esEditor}
                       onAvanzar={() => avanzar(p.id)}
                       onQuitar={() => quitar(p.id)}
@@ -71,17 +75,20 @@ function plural(n: number) {
 
 function ItemPendiente({
   pendiente,
+  hoy,
   editable,
   onAvanzar,
   onQuitar,
 }: {
   pendiente: Pendiente
+  hoy?: string
   editable: boolean
   onAvanzar: () => void
   onQuitar: () => void
 }) {
   const { estado } = pendiente
   const hecho = estado === 'Hecho'
+  const vencido = Boolean(pendiente.vence && hoy && pendiente.vence < hoy)
 
   return (
     <li className="flex items-start gap-3 rounded-[9px] bg-ui-fondo p-3">
@@ -108,6 +115,14 @@ function ItemPendiente({
           {pendiente.responsable || 'A definir'} ·{' '}
           <span className={cn('font-semibold', estado === 'En curso' && 'text-prod', hecho && 'text-ok')}>{estado}</span>
           {pendiente.nota && ` · ${pendiente.nota}`}
+          {pendiente.vence && !hecho && (
+            <>
+              {' · '}
+              <span className={cn('font-semibold', vencido && 'text-error')}>
+                {vencido ? 'Venció' : 'Vence'} {corta(pendiente.vence)}
+              </span>
+            </>
+          )}
         </p>
       </div>
       {editable && (
@@ -128,6 +143,7 @@ function AltaRapida({ onAgregar }: { onAgregar: (p: Pendiente) => void }) {
   const [tarea, setTarea] = useState('')
   const [responsable, setResponsable] = useState('')
   const [area, setArea] = useState<string>(AREAS_PENDIENTES[0])
+  const [vence, setVence] = useState('')
 
   const enviar = (e: FormEvent) => {
     e.preventDefault()
@@ -139,9 +155,11 @@ function AltaRapida({ onAgregar }: { onAgregar: (p: Pendiente) => void }) {
       responsable: responsable.trim(),
       area,
       estado: 'Pendiente',
+      ...(vence && { vence }),
     })
     setTarea('')
     setResponsable('')
+    setVence('')
   }
 
   const campo =
@@ -166,8 +184,25 @@ function AltaRapida({ onAgregar }: { onAgregar: (p: Pendiente) => void }) {
         id="pend-resp"
         value={responsable}
         onChange={(e) => setResponsable(e.target.value)}
-        placeholder="Responsable"
+        placeholder="Responsable(s)"
+        list="pend-equipo"
         className={cn(campo, 'md:w-48')}
+      />
+      <datalist id="pend-equipo">
+        {EQUIPO.map((n) => (
+          <option key={n} value={n} />
+        ))}
+      </datalist>
+      <label className="sr-only" htmlFor="pend-vence">
+        Vence
+      </label>
+      <input
+        id="pend-vence"
+        type="date"
+        value={vence}
+        onChange={(e) => setVence(e.target.value)}
+        title="Fecha de vencimiento"
+        className={cn(campo, 'md:w-40', !vence && 'text-ui-texto2')}
       />
       <label className="sr-only" htmlFor="pend-area">
         Área

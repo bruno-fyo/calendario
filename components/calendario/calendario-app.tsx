@@ -22,6 +22,8 @@ import { RedesMes } from './redes/redes-mes'
 import { PrensaMes } from './prensa/prensa-mes'
 import { MailingMes } from './mailing/mailing-mes'
 import { EVENTOS_INICIALES, type Evento } from '@/lib/mailing'
+import { CONFIG_INICIAL, EQUIPO_INICIAL, type ConfigAvisos, type Miembro } from '@/lib/avisos'
+import { PanelAvisos } from './avisos/panel-avisos'
 import { Cabecera } from './cabecera'
 import { Pie } from './pie'
 import { PestanaTitulo } from './pestana-titulo'
@@ -65,6 +67,10 @@ export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: stri
   const [temasAlternativos, setTemasAlternativos] = useState<TemaAlternativo[]>(TEMAS_ALTERNATIVOS_INICIALES)
   const [eventos, setEventos] = useState<Evento[]>(EVENTOS_INICIALES)
   const [abierta, setAbierta] = useState<Abierta>(null)
+  const [equipo, setEquipo] = useState<Miembro[]>(EQUIPO_INICIAL)
+  const [configAvisos, setConfigAvisos] = useState<ConfigAvisos>(CONFIG_INICIAL)
+  const [avisosAbierto, setAvisosAbierto] = useState(false)
+  const datosAvisos = useMemo(() => ({ piezas, pendientes }), [piezas, pendientes])
   const piezaAbierta = abierta?.modo === 'ficha' ? piezas.find((p) => p.id === abierta.id) : undefined
 
   const abrirFicha = useCallback((p: Pieza) => setAbierta({ modo: 'ficha', id: p.id }), [])
@@ -166,6 +172,7 @@ export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: stri
         onCambiarPestana={irAPestana}
         onCambiarEmpresa={cambiarEmpresa}
         onAgregar={agregar}
+        onAvisos={() => setAvisosAbierto(true)}
       />
       <main className="flex-1" role="tabpanel">
         {pestana === 'resumen' ? (
@@ -221,6 +228,19 @@ export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: stri
       )}
       </main>
       <Pie empresa={empresa} />
+
+      {avisosAbierto && (
+        <PanelAvisos
+          empresa={empresa === 'amauta' ? 'amauta' : 'fyo'}
+          hoy={hoy}
+          datos={datosAvisos}
+          equipo={equipo}
+          config={configAvisos}
+          onCambiarEquipo={setEquipo}
+          onCambiarConfig={setConfigAvisos}
+          onCerrar={() => setAvisosAbierto(false)}
+        />
+      )}
 
       {piezaAbierta && (
         <FichaPieza

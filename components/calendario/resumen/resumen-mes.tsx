@@ -57,7 +57,7 @@ export function ResumenMes({ todas, onAbrir, mes, empresa, hoy, rol, pendientes,
 
       <AgendaMes todas={todas} onAbrir={onAbrir} mes={mes} empresas={empresas} hoy={hoy} />
       <IndicadoresEje todas={todas} mes={mes} empresas={empresas} />
-      <PendientesEquipo pendientes={pendientes} rol={rol} onCambiar={onCambiarPendientes} />
+      <PendientesEquipo pendientes={pendientes} rol={rol} hoy={hoy} onCambiar={onCambiarPendientes} />
     </div>
   )
 }

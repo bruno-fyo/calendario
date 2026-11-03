@@ -70,6 +70,8 @@ export type Pendiente = {
   estado: EstadoPendiente
   origen?: string
   nota?: string
+  /** Fecha límite AAAA-MM-DD. */
+  vence?: string
 }
 
 export const PIEZAS = [...datos.piezas_reales, ...datos.piezas_ejemplo] as unknown as Pieza[]
