@@ -85,16 +85,7 @@ export function FichaPieza({ pieza, todas, rol, onCerrar, onEditar, onEliminar, 
           <EtiquetaEjemplo /> Pieza de ejemplo para mostrar cómo se ve la ficha completa.
         </p>
       )}
-      <dl className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-[150px_1fr] sm:gap-y-3">
-        {camposFicha(pieza, todas).map((c, i) => (
-          <div key={`${c.etiqueta}-${i}`} className="contents">
-            <dt className="pt-2 text-[13px] text-ui-texto2 sm:pt-0">{c.etiqueta}</dt>
-            <dd className="text-pretty text-sm font-medium leading-relaxed">
-              {c.estado ? <EstadoPieza estado={c.valor} /> : esVacio(c.valor) ? <ADefinir /> : c.valor}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <DatosPieza campos={camposFicha(pieza, todas)} />
 
       {pieza.eje === 'rrss' && (
         <>
@@ -104,6 +95,77 @@ export function FichaPieza({ pieza, todas, rol, onCerrar, onEditar, onEliminar, 
         </>
       )}
     </Modal>
+  )
+}
+
+type CampoFicha = ReturnType<typeof camposFicha>[number]
+
+const CAMPOS_LARGOS = new Set([
+  'Título de la temática',
+  'Tema',
+  'Temática',
+  'Tema / vocero',
+  'Descripción',
+  'Observaciones',
+])
+
+const SEPARADOR_LISTA: Record<string, string> = { Redes: ', ', Temáticas: ' · ' }
+
+function ValorCampo({ campo }: { campo: CampoFicha }) {
+  if (campo.estado) return <EstadoPieza estado={campo.valor} />
+  if (esVacio(campo.valor)) return <ADefinir />
+  const sep = SEPARADOR_LISTA[campo.etiqueta]
+  if (sep) {
+    return (
+      <span className="flex flex-wrap gap-1.5">
+        {String(campo.valor)
+          .split(sep)
+          .map((v) => (
+            <span
+              key={v}
+              className="inline-flex h-6 items-center rounded-full bg-ui-marca/10 px-2.5 text-xs font-semibold text-ui-texto"
+            >
+              {v}
+            </span>
+          ))}
+      </span>
+    )
+  }
+  return <>{campo.valor}</>
+}
+
+function DatosPieza({ campos }: { campos: CampoFicha[] }) {
+  const cortos = campos.filter((c) => !CAMPOS_LARGOS.has(c.etiqueta))
+  const largos = campos.filter((c) => CAMPOS_LARGOS.has(c.etiqueta))
+
+  return (
+    <div className="flex flex-col gap-4">
+      <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        {cortos.map((c, i) => (
+          <div
+            key={`${c.etiqueta}-${i}`}
+            className="flex min-w-0 flex-col gap-1.5 rounded-2xl border border-ui-linea bg-ui-suave/60 px-3.5 py-2.5"
+          >
+            <dt className="text-xs text-ui-texto2">{c.etiqueta}</dt>
+            <dd className="text-pretty text-sm font-semibold leading-snug">
+              <ValorCampo campo={c} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {largos.length > 0 && (
+        <dl className="flex flex-col gap-3">
+          {largos.map((c, i) => (
+            <div key={`${c.etiqueta}-${i}`} className="flex flex-col gap-1">
+              <dt className="text-xs text-ui-texto2">{c.etiqueta}</dt>
+              <dd className="whitespace-pre-wrap text-pretty text-sm font-medium leading-relaxed">
+                <ValorCampo campo={c} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
   )
 }
 
