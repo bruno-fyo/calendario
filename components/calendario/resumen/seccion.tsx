@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 
 type Props = {
   id: string
+  antes?: string
   clave: string
   resto?: string
   bajada?: ReactNode
@@ -10,7 +11,7 @@ type Props = {
   children?: ReactNode
 }
 
-export function Seccion({ id, clave, resto = '', bajada, derecha, nivel = 'h2', children }: Props) {
+export function Seccion({ id, antes = '', clave, resto = '', bajada, derecha, nivel = 'h2', children }: Props) {
   const Titulo = nivel
   return (
     <section aria-labelledby={id} className="flex flex-col gap-5">
@@ -18,6 +19,7 @@ export function Seccion({ id, clave, resto = '', bajada, derecha, nivel = 'h2', 
         <div className="flex flex-col">
           <div className="acento" aria-hidden />
           <Titulo id={id} className="titulo-seccion">
+            {antes}
             <strong>{clave}</strong>
             {resto}
           </Titulo>

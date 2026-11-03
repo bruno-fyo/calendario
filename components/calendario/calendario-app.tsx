@@ -12,6 +12,8 @@ import {
 } from '@/lib/calendario'
 import { PENDIENTES_INICIALES, PIEZAS, type Eje, type Pendiente, type Pieza } from '@/lib/piezas'
 import { piezaNueva } from '@/lib/ficha'
+import { TEMAS_ALTERNATIVOS_INICIALES, type TemaAlternativo } from '@/lib/contenidos'
+import { ContenidosMes } from './contenidos/contenidos-mes'
 import { Barra } from './barra'
 import { FichaPieza } from './pieza/ficha-pieza'
 import { FormularioPieza } from './pieza/formulario-pieza'
@@ -56,6 +58,7 @@ export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: stri
   const [rol, setRol] = useState<Rol>('editor')
   const [pendientes, setPendientes] = useState<Pendiente[]>(PENDIENTES_INICIALES)
   const [piezas, setPiezas] = useState<Pieza[]>(PIEZAS)
+  const [temasAlternativos, setTemasAlternativos] = useState<TemaAlternativo[]>(TEMAS_ALTERNATIVOS_INICIALES)
   const [abierta, setAbierta] = useState<Abierta>(null)
   const piezaAbierta = abierta?.modo === 'ficha' ? piezas.find((p) => p.id === abierta.id) : undefined
 
@@ -69,6 +72,10 @@ export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: stri
   function guardar(p: Pieza) {
     setPiezas((lista) => (lista.some((x) => x.id === p.id) ? lista.map((x) => (x.id === p.id ? p : x)) : [...lista, p]))
     setAbierta({ modo: 'ficha', id: p.id })
+  }
+
+  function actualizar(p: Pieza) {
+    setPiezas((lista) => lista.map((x) => (x.id === p.id ? p : x)))
   }
 
   function eliminar(id: string) {
@@ -166,9 +173,21 @@ export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: stri
             onCambiarPendientes={setPendientes}
             onIrA={irAPestana}
           />
-        ) : (
-          <PestanaTitulo pestana={pestana} mes={mes} empresa={empresa} />
-        )}
+      ) : pestana === 'contenidos' ? (
+        <ContenidosMes
+          todas={piezas}
+          mes={mes}
+          mesHoy={mesActual}
+          empresa={empresa}
+          rol={rol}
+          temasAlternativos={temasAlternativos}
+          onCambiarTemas={setTemasAlternativos}
+          onAbrir={abrirFicha}
+          onActualizar={actualizar}
+        />
+      ) : (
+        <PestanaTitulo pestana={pestana} mes={mes} empresa={empresa} />
+      )}
       </main>
       <Pie empresa={empresa} />
 

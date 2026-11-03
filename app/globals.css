@@ -30,6 +30,11 @@
   --color-error: var(--destructive);
   --color-error-bg: var(--error-bg);
   --color-ui-marca-tx: var(--ui-marca-tx);
+  --color-v-granos: var(--v-granos);
+  --color-v-insumos: var(--v-insumos);
+  --color-v-foods: var(--v-foods);
+  --color-v-capital: var(--v-capital);
+  --color-v-transversal: var(--v-transversal);
 
   /* Marca activa de la interfaz */
   --color-ui: var(--ui);
@@ -103,6 +108,13 @@
   --prod-bg: #fbf0d6;
   --error-bg: #fdecea;
   --marcador: #fff0a3;
+
+  /* Verticales de fyo */
+  --v-granos: #008eaa;
+  --v-insumos: #15d7df;
+  --v-foods: #8cc63f;
+  --v-capital: #0b4855;
+  --v-transversal: #d5dfe2;
 
   --f-fyo: var(--font-poppins), -apple-system, 'Segoe UI', sans-serif;
   --f-am: var(--font-titillium), 'Segoe UI', sans-serif;
