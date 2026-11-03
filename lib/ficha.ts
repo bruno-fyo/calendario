@@ -1,5 +1,5 @@
 import datos from '@/data/datos_prueba.json'
-import { etiquetaCorta, etiquetaLarga } from './calendario'
+import { etiquetaLarga } from './calendario'
 import { EQUIPO_GRUPO } from './equipo'
 import { diaCorto, NOMBRE_EMPRESA, nombreDia, type EmpresaId, type Eje, type Pieza } from './piezas'
 
@@ -125,28 +125,6 @@ export function tituloFicha(p: Pieza): string {
   return esVacio(p.tema) ? 'Publicación sin título' : p.tema!
 }
 
-/** "Canje y relaciones de precio (la última vez que salió en feb 26: Granos (canjes))" */
-function tematicasConHistoria(p: Pieza, lista: Pieza[]): string | undefined {
-  if (esVacio(p.tematicas)) return undefined
-  return p
-    .tematicas!.map((t) => {
-      const anterior = lista
-        .filter(
-          (o) =>
-            o.id !== p.id &&
-            o.empresa === p.empresa &&
-            o.eje === 'contenidos' &&
-            o.mes < p.mes &&
-            (o.tematicas ?? []).includes(t) &&
-            !['Descartado', 'Propuesto', 'A validar'].includes(o.estado),
-        )
-        .sort((a, b) => b.mes.localeCompare(a.mes))[0]
-      if (!anterior) return `${t} (primera vez)`
-      return `${t} (la última vez que salió en ${etiquetaCorta(anterior.mes)}: ${anterior.tema ?? anterior.tipo})`
-    })
-    .join(' · ')
-}
-
 export type Campo = { etiqueta: string; valor?: string; estado?: boolean }
 
 export function camposFicha(p: Pieza, lista: Pieza[]): Campo[] {
@@ -170,13 +148,9 @@ export function camposFicha(p: Pieza, lista: Pieza[]): Campo[] {
           ]
         : []),
       { etiqueta: 'Vertical', valor: p.vertical && `${p.vertical}${p.vertical_sugerida ? ' (sugerida)' : ''}` },
-      { etiqueta: 'Plan editorial', valor: p.plan_id },
       { etiqueta: 'Prioridad', valor: p.prioridad && capitalizar(p.prioridad) },
       { etiqueta: 'Validación', valor: p.validacion },
-      { etiqueta: 'Valida', valor: p.validador },
-      { etiqueta: 'Temática', valor: tematicasConHistoria(p, lista) },
       { etiqueta: 'Mes', valor: mesLargo(p.mes) },
-      { etiqueta: 'Equipo', valor: p.equipo },
       { etiqueta: 'Descripción', valor: p.descripcion },
       { etiqueta: 'Observaciones', valor: p.observaciones },
       { etiqueta: 'Tema', valor: p.tema },

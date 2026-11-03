@@ -131,7 +131,6 @@ export function FormularioPieza({ inicial, nueva, onCancelar, onGuardar, eventos
             )}
             <Fila>
               <Selector etiqueta="Vertical" valor={p.vertical} opciones={VERTICALES} onCambiar={(v) => set('vertical', v)} />
-              <Texto etiqueta="Plan editorial" valor={p.plan_id} onCambiar={(v) => set('plan_id', v)} placeholder="Ej.: PLAN-01" />
             </Fila>
             <Fila>
               <Selector
