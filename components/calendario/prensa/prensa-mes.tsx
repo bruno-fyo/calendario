@@ -131,7 +131,7 @@ export function PrensaMes({ todas, mes, empresa, hoy, rol, onAbrir, onAgregar }:
           <div className="overflow-x-auto rounded-[14px] border border-ui-linea">
             <table className="w-full min-w-[900px] border-collapse text-[13px]">
               <thead>
-                <tr className="bg-ui text-left text-[12px] font-bold uppercase tracking-wide text-blanco">
+                <tr className="border-b border-ui-linea bg-ui-fondo text-left text-[11px] font-semibold uppercase tracking-wider text-ui-texto2">
                   {['Fecha', 'Empresa', 'Eje', 'Medio', 'Tipo de contenido', 'Tema / vocero', 'Estado'].map((c) => (
                     <th key={c} scope="col" className="p-3">
                       {c}

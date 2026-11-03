@@ -46,7 +46,7 @@ export function TablaTematicas({ todas, mes, mesHoy, empresas, onAbrir }: Props)
           <div key={empresa} className="overflow-x-auto rounded-[14px] border border-ui-linea">
             <table className="w-full min-w-[760px] border-collapse text-[13px]">
               <thead>
-                <tr className="bg-ui text-left text-[12px] font-bold uppercase tracking-wide text-blanco">
+                <tr className="border-b border-ui-linea bg-ui-fondo text-left text-[11px] font-semibold uppercase tracking-wider text-ui-texto2">
                   <th scope="col" className="p-3">{`Temática ${NOMBRE_EMPRESA[empresa]}`}</th>
                   <th scope="col" className="p-3">Última vez que salió</th>
                   <th scope="col" className="p-3">Próxima en el calendario</th>

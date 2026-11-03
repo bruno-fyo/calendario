@@ -22,7 +22,7 @@ export function PlanMailing({ todas, empresas, mes, onAbrir }: Props) {
           ))}
         </colgroup>
         <thead>
-          <tr className="bg-ui text-[12px] font-bold uppercase tracking-wide text-blanco">
+          <tr className="border-b border-ui-linea bg-ui-fondo text-[11px] font-semibold uppercase tracking-wider text-ui-texto2">
             <th scope="col" className="p-3 text-left">
               Tipo
             </th>

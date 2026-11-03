@@ -1,7 +1,6 @@
 import { Check, Info } from 'lucide-react'
 import { etiquetaCorta, mesesFiscales } from '@/lib/calendario'
 import {
-  CLASE_VERTICAL,
   contenidosFyoDelMes,
   CULTIVANDO,
   estadoDelMes,
@@ -22,25 +21,52 @@ type Props = {
   onAbrir: (p: Pieza) => void
 }
 
+const TARJETA =
+  'group flex w-full flex-col gap-1.5 rounded-[10px] border bg-ui-fondo p-2.5 text-left shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-marca'
+
+function Rotulo({ punto, texto }: { punto: string; texto: string }) {
+  return (
+    <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-ui-texto2">
+      <span aria-hidden className={cn('size-2 shrink-0 rounded-full', punto)} />
+      {texto}
+    </span>
+  )
+}
+
+function PildoraEstado({ texto }: { texto: string }) {
+  return (
+    <span className="inline-flex h-5 items-center rounded-full bg-ui-suave px-2 text-[10px] font-semibold text-ui-texto">
+      {texto}
+    </span>
+  )
+}
+
 function TarjetaFyo({ p, onAbrir }: { p: Pieza; onAbrir: (p: Pieza) => void }) {
   const vertical = p.vertical || 'Transversal'
-  const rotulo = [vertical, p.propuesta && 'Propuesta', p.prioridad === 'opcional' && 'Opcional'].filter(Boolean)
   return (
     <button
       type="button"
       onClick={() => onAbrir(p)}
       className={cn(
-        'flex w-full flex-col gap-1 rounded-[8px] p-2 text-left transition-transform hover:-translate-y-0.5',
-        CLASE_VERTICAL[vertical] ?? CLASE_VERTICAL.Transversal,
-        p.propuesta && 'ring-2 ring-inset ring-blanco/60',
+        TARJETA,
+        p.propuesta ? 'border-dashed border-ui-texto2/40 hover:border-ui' : 'border-ui-linea hover:border-ui/40',
       )}
     >
-      <span className="text-[9.5px] font-bold uppercase tracking-wide opacity-90">{rotulo.join(' · ')}</span>
-      <span className="text-[12px] font-semibold leading-snug">{p.tema || 'A definir'}</span>
+      <Rotulo punto={PUNTO_VERTICAL[vertical] ?? PUNTO_VERTICAL.Transversal} texto={vertical} />
+      <span className="text-[12.5px] font-semibold leading-snug text-ui-texto text-pretty group-hover:text-ui">
+        {p.tema || 'A definir'}
+      </span>
       <span className="flex flex-wrap items-center gap-1">
-        <span className="inline-flex h-4 items-center rounded-full bg-blanco/90 px-1.5 text-[9.5px] font-semibold text-noche">
-          {p.estado || 'A definir'}
-        </span>
+        {p.propuesta ? (
+          <span className="inline-flex h-5 items-center rounded-full border border-dashed border-ui-texto2/50 px-2 text-[10px] font-semibold text-ui-texto2">
+            Propuesta
+          </span>
+        ) : (
+          <PildoraEstado texto={p.estado || 'A definir'} />
+        )}
+        {p.prioridad === 'opcional' && (
+          <span className="text-[10px] font-medium text-ui-texto2">Opcional</span>
+        )}
         {p.es_ejemplo && <EtiquetaEjemplo />}
       </span>
     </button>
@@ -49,15 +75,13 @@ function TarjetaFyo({ p, onAbrir }: { p: Pieza; onAbrir: (p: Pieza) => void }) {
 
 function TarjetaAmauta({ p, onAbrir }: { p: Pieza; onAbrir: (p: Pieza) => void }) {
   return (
-    <button
-      type="button"
-      onClick={() => onAbrir(p)}
-      className="flex w-full flex-col gap-1 rounded-[8px] border border-l-[3px] border-ui-linea border-l-am-verde bg-ui-fondo p-2 text-left transition-all duration-200 hover:shadow-md"
-    >
-      <span className="text-[12px] font-semibold leading-snug">{p.tema || 'A definir'}</span>
-      <span className="text-[11px] text-ui-texto2">Desarrolla: {p.persona || 'A definir'}</span>
+    <button type="button" onClick={() => onAbrir(p)} className={cn(TARJETA, 'border-am-linea hover:border-am-tierra/40')}>
+      <Rotulo punto="bg-am-tierra" texto={p.persona ? `Desarrolla ${p.persona}` : 'Sin responsable'} />
+      <span className="text-[12.5px] font-semibold leading-snug text-ui-texto text-pretty group-hover:text-am-tierra">
+        {p.tema || 'A definir'}
+      </span>
       <span className="flex flex-wrap items-center gap-1">
-        <span className="inline-flex h-4 items-center rounded-full bg-plan-bg px-1.5 text-[9.5px] font-semibold text-plan">
+        <span className="inline-flex h-5 items-center rounded-full bg-am-suave px-2 text-[10px] font-semibold text-am-tierra">
           {p.estado || 'A definir'}
         </span>
         {p.es_ejemplo && <EtiquetaEjemplo />}
@@ -78,7 +102,7 @@ export function PlanContenidos({ todas, mes, empresas, onAbrir }: Props) {
 
   const bajada = [
     conFyo &&
-      'fyo: cada color es una vertical; las piezas con borde claro son propuestas que todavía se validan con el Equipo de Análisis.',
+      'fyo: el punto de color marca la vertical; las piezas con borde punteado son propuestas que todavía se validan con el Equipo de Análisis.',
     conAmauta && `Amauta: ${CULTIVANDO} sale cada dos meses (${MESES_CULTIVANDO}); cada edición tiene un responsable y un tema.`,
     'Es un calendario tentativo. Hacé clic en una pieza para ver el detalle o editarla.',
   ]
@@ -111,10 +135,10 @@ export function PlanContenidos({ todas, mes, empresas, onAbrir }: Props) {
       <div className="overflow-x-auto rounded-[14px] border border-ui-linea">
         <table className="w-full border-collapse text-[13px]">
           <thead>
-            <tr className="bg-ui text-blanco">
+            <tr className="bg-ui-fondo">
               <th
                 scope="col"
-                className="sticky left-0 z-10 min-w-[150px] bg-ui p-3 text-left text-[12px] font-bold uppercase tracking-wide"
+                className="sticky left-0 z-10 min-w-[150px] bg-ui-fondo p-3 text-left text-[11px] font-semibold uppercase tracking-wider text-ui-texto2"
               >
                 Contenido
               </th>
@@ -124,11 +148,14 @@ export function PlanContenidos({ todas, mes, empresas, onAbrir }: Props) {
                   scope="col"
                   aria-current={m === mes ? 'date' : undefined}
                   className={cn(
-                    'p-3 text-center text-[12px] font-bold uppercase tracking-wide',
-                    m === mes && 'bg-[color-mix(in_srgb,var(--ui)_55%,black)] shadow-[inset_0_-3px_0_var(--ui-marca)]',
+                    'p-3 text-left text-[11px] font-semibold uppercase tracking-wider text-ui-texto2',
+                    m === mes && 'bg-ui-marca/10 text-ui shadow-[inset_0_-2px_0_var(--ui-marca)]',
                   )}
                 >
-                  {etiquetaCorta(m)}
+                  <span className="flex items-center gap-1.5">
+                    {etiquetaCorta(m)}
+                    {m === mes && <span className="rounded-full bg-ui px-1.5 py-px text-[9px] font-bold text-blanco">Actual</span>}
+                  </span>
                 </th>
               ))}
             </tr>
@@ -176,7 +203,7 @@ export function PlanContenidos({ todas, mes, empresas, onAbrir }: Props) {
             )}
             {conAmauta && (
               <>
-                <FilaGrupo texto="Amauta" columnas={meses.length + 1} />
+                <FilaGrupo texto="Amauta" columnas={meses.length + 1} marca="amauta" />
                 <tr>
                   <th scope="row" className="sticky left-0 z-10 border-t border-ui-linea bg-ui-fondo p-3 text-left align-top font-semibold">
                     {CULTIVANDO}
@@ -209,11 +236,19 @@ export function PlanContenidos({ todas, mes, empresas, onAbrir }: Props) {
   )
 }
 
-function FilaGrupo({ texto, columnas }: { texto: string; columnas: number }) {
+function FilaGrupo({ texto, columnas, marca = 'fyo' }: { texto: string; columnas: number; marca?: EmpresaId }) {
+  const am = marca === 'amauta'
   return (
-    <tr className="bg-ui-suave">
-      <th colSpan={columnas} scope="colgroup" className="rotulo-grupo border-t border-ui-linea p-2.5 px-3 text-left text-ui">
-        <span className="sticky left-3">{texto}</span>
+    <tr className={am ? 'bg-am-crema' : 'bg-ui-suave/60'}>
+      <th
+        colSpan={columnas}
+        scope="colgroup"
+        className={cn('border-t p-2.5 px-3 text-left', am ? 'border-am-linea text-am-tierra' : 'border-ui-linea text-ui')}
+      >
+        <span className="sticky left-3 flex items-center gap-2 text-[12px] font-bold uppercase tracking-wider">
+          <span aria-hidden className={cn('size-2 rounded-full', am ? 'bg-am-tierra' : 'bg-ui')} />
+          {texto}
+        </span>
       </th>
     </tr>
   )
@@ -238,10 +273,8 @@ function EstadoCelda({ todas, mes }: { todas: Pieza[]; mes: string }) {
       </span>
       <span className="flex flex-wrap gap-1">
         {[...new Set(piezas.map((p) => p.vertical || 'Transversal'))].map((v) => (
-          <span
-            key={v}
-            className={cn('inline-flex h-4 items-center rounded-full px-1.5 text-[9.5px] font-semibold', CLASE_VERTICAL[v])}
-          >
+          <span key={v} className="inline-flex items-center gap-1 text-[10.5px] font-medium text-ui-texto2">
+            <span aria-hidden className={cn('size-1.5 rounded-full', PUNTO_VERTICAL[v])} />
             {v}
           </span>
         ))}

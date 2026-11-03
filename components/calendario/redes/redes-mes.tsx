@@ -72,7 +72,7 @@ export function RedesMes({ todas, mes, empresa, hoy, onAbrir }: Props) {
           <div className="overflow-x-auto rounded-[14px] border border-ui-linea">
             <table className="w-full min-w-[980px] border-collapse text-[13px]">
               <thead>
-                <tr className="bg-ui text-left text-[12px] font-bold uppercase tracking-wide text-blanco">
+                <tr className="border-b border-ui-linea bg-ui-fondo text-left text-[11px] font-semibold uppercase tracking-wider text-ui-texto2">
                   {['Fecha', 'Empresa', 'Eje', 'Red', 'Formato', 'Título de la temática', 'Diseño', 'Estado'].map((c) => (
                     <th key={c} scope="col" className="p-3">
                       {c}
