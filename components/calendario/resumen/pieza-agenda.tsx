@@ -1,4 +1,4 @@
-import { Newspaper } from 'lucide-react'
+import { Check, Newspaper } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { metaPieza, NOMBRE_EMPRESA, type Pieza } from '@/lib/piezas'
 import { EtiquetaEjemplo } from './seccion'
@@ -27,6 +27,7 @@ function PuntoEje({ pieza }: { pieza: Pieza }) {
 export function PiezaAgenda({ pieza, onAbrir }: { pieza: Pieza; onAbrir: (p: Pieza) => void }) {
   const am = pieza.empresa === 'amauta'
   const prensa = pieza.eje === 'prensa'
+  const publicada = pieza.estado === 'Publicado'
 
   return (
     <li>
@@ -47,6 +48,12 @@ export function PiezaAgenda({ pieza, onAbrir }: { pieza: Pieza; onAbrir: (p: Pie
         {pieza.es_ejemplo && <EtiquetaEjemplo />}
       </span>
       <span className="text-pretty text-[11.5px] font-semibold leading-snug">{pieza.tema || 'A definir'}</span>
+      {publicada && (
+        <span className="mt-0.5 inline-flex w-fit items-center gap-1 rounded-full bg-ok-bg px-1.5 py-px text-[10px] font-semibold text-ok">
+          <Check aria-hidden className="size-3" strokeWidth={3} />
+          Publicada
+        </span>
+      )}
       </button>
     </li>
   )
