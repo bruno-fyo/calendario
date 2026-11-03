@@ -283,6 +283,7 @@ export function CalendarioApp({ hoy, mesActual, usuario, modoPrueba }: PropsApp)
           }
           onEliminar={() => eliminar(piezaAbierta.id)}
           onSeCae={() => seCae(piezaAbierta)}
+  onPublicar={() => actualizar({ ...piezaAbierta, estado: 'Publicado' })}
         />
       )}
       {abierta?.modo === 'form' && (

@@ -1,7 +1,7 @@
 'use client'
 
 import { useId, useState, type ReactNode } from 'react'
-import { Pencil, Trash2 } from 'lucide-react'
+import { CheckCircle2, Pencil, Trash2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Rol } from '@/lib/calendario'
 import { briefProveedor, camposFicha, esVacio, pestanasCopy, tituloFicha } from '@/lib/ficha'
@@ -19,13 +19,15 @@ type Props = {
   onEditar: () => void
   onEliminar: () => void
   onSeCae: () => void
+  onPublicar: () => void
 }
 
-export function FichaPieza({ pieza, todas, rol, onCerrar, onEditar, onEliminar, onSeCae }: Props) {
+export function FichaPieza({ pieza, todas, rol, onCerrar, onEditar, onEliminar, onSeCae, onPublicar }: Props) {
   const idTitulo = useId()
   const [confirmar, setConfirmar] = useState(false)
   const esEditor = rol === 'editor'
   const seCae = pieza.empresa === 'fyo' && pieza.eje === 'contenidos' && pieza.estado !== 'Descartado'
+  const puedePublicar = pieza.estado !== 'Publicado' && pieza.estado !== 'Descartado'
 
   const pie = esEditor ? (
     confirmar ? (
@@ -54,6 +56,16 @@ export function FichaPieza({ pieza, todas, rol, onCerrar, onEditar, onEliminar, 
           Eliminar
         </button>
         {seCae && <BotonSecundario onClick={onSeCae}>Se cae: cancelar y reemplazar</BotonSecundario>}
+        {puedePublicar && (
+          <button
+            type="button"
+            onClick={onPublicar}
+            className="flex h-10 items-center gap-2 rounded-full bg-ok px-5 text-sm font-semibold text-blanco transition-all duration-200 hover:opacity-90"
+          >
+            <CheckCircle2 aria-hidden className="size-4" />
+            Marcar como publicada
+          </button>
+        )}
         <button
           type="button"
           onClick={onEditar}
