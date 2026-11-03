@@ -74,8 +74,8 @@ export function FichaPieza({ pieza, todas, rol, onCerrar, onEditar, onEliminar, 
         </p>
       )}
       <dl className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-[150px_1fr] sm:gap-y-3">
-        {camposFicha(pieza, todas).map((c) => (
-          <div key={c.etiqueta} className="contents">
+        {camposFicha(pieza, todas).map((c, i) => (
+          <div key={`${c.etiqueta}-${i}`} className="contents">
             <dt className="pt-2 text-[13px] text-ui-texto2 sm:pt-0">{c.etiqueta}</dt>
             <dd className="text-pretty text-sm font-medium leading-relaxed">
               {c.estado ? <EstadoPieza estado={c.valor} /> : esVacio(c.valor) ? <ADefinir /> : c.valor}

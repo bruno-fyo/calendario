@@ -199,7 +199,7 @@ export function camposFicha(p: Pieza, lista: Pieza[]): Campo[] {
       { etiqueta: 'Tipo de contenido', valor: p.formato },
       { etiqueta: 'Medio', valor: p.medio },
       { etiqueta: 'Tema / vocero', valor: p.tema },
-      { etiqueta: 'Fecha', valor: p.tentativo ? 'Tentativa' : 'Confirmada' },
+      { etiqueta: 'Estado de la fecha', valor: p.tentativo ? 'Tentativa' : 'Confirmada' },
       ...cierre,
     ]
   }
