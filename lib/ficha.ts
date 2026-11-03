@@ -1,5 +1,6 @@
 import datos from '@/data/datos_prueba.json'
 import { etiquetaCorta, etiquetaLarga } from './calendario'
+import { EQUIPO_GRUPO } from './equipo'
 import { diaCorto, NOMBRE_EMPRESA, nombreDia, type EmpresaId, type Eje, type Pieza } from './piezas'
 
 export const A_DEFINIR = 'A definir'
@@ -71,7 +72,7 @@ export const VERTICALES = ['Granos', 'Insumos', 'fyoFoods', 'fyoCapital', 'Trans
 export const VALIDACIONES = ['Pendiente', 'Validado', 'Validado con cambios', 'No aprobado']
 
 /** Miembros del equipo que pueden ser responsables de una pieza. */
-export const EQUIPO = ['Bruno', 'Gabriel', 'Martina', 'Matías', 'Victoria']
+export const EQUIPO = EQUIPO_GRUPO.map((p) => p.nombre)
 
 export const MEDIOS_SUGERIDOS = [
   ...new Set(

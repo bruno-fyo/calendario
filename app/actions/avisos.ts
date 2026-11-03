@@ -5,6 +5,7 @@ import { armarAvisos, emailValido, type ConfigAvisos, type DatosAvisos, type Mie
 import { htmlAviso } from '@/lib/avisos-mail'
 import { hoyArgentina } from '@/lib/avisos-datos'
 import { enviarMail, graphConfigurado } from '@/lib/graph-mail'
+import { exigirEditor } from '@/lib/sesion'
 
 export type ResultadoAvisos = {
   enviados: number
@@ -25,6 +26,7 @@ export async function enviarAvisosAhora(input: {
   tipo: TipoAviso
   soloPara?: string
 }): Promise<ResultadoAvisos> {
+  await exigirEditor()
   const h = await headers()
   const origen = `${h.get('x-forwarded-proto') ?? 'https'}://${h.get('host')}`
   const equipo = input.equipo.filter((m) => emailValido(m.email) && (!input.soloPara || m.nombre === input.soloPara))

@@ -1,4 +1,4 @@
-import { EQUIPO } from './ficha'
+import { EQUIPO_GRUPO } from './equipo'
 import { cuenta, NOMBRE_EMPRESA, type EmpresaId, type Pendiente, type Pieza } from './piezas'
 
 export type Miembro = { nombre: string; email: string; activo: boolean }
@@ -15,7 +15,7 @@ export type ConfigAvisos = {
 
 export const CONFIG_INICIAL: ConfigAvisos = { resumen: true, vencePieza: true, vencePendiente: true, diasAntes: 2 }
 
-export const EQUIPO_INICIAL: Miembro[] = EQUIPO.map((nombre) => ({ nombre, email: '', activo: true }))
+export const EQUIPO_INICIAL: Miembro[] = EQUIPO_GRUPO.map((p) => ({ nombre: p.nombre, email: p.email, activo: true }))
 
 export const TIPOS_AVISO: { id: TipoAviso; label: string; cuando: string }[] = [
   { id: 'resumen', label: 'Resumen del lunes', cuando: 'Lunes 8:00 · lo que sale en la semana' },

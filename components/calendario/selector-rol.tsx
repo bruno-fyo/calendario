@@ -1,40 +1,72 @@
 'use client'
 
-import { cn } from '@/lib/utils'
-import type { Rol } from '@/lib/calendario'
+import { LogOut } from 'lucide-react'
+import { EQUIPO_GRUPO, type Usuario } from '@/lib/equipo'
 
-const ROLES: { id: Rol; label: string }[] = [
-  { id: 'editor', label: 'Editor' },
-  { id: 'lector', label: 'Lector' },
-]
+const ROL_LABEL = { editor: 'Editor', lector: 'Solo lectura' } as const
 
-export function SelectorRol({ rol, onCambiar }: { rol: Rol; onCambiar: (r: Rol) => void }) {
+function Rol({ u }: { u: Usuario }) {
+  return (
+    <span className="rounded-full bg-blanco/10 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-blanco">
+      {ROL_LABEL[u.rol]}
+    </span>
+  )
+}
+
+/** Barra de quién está usando la app. En el modo de prueba (preview sin login) se elige la persona. */
+export function BarraUsuario({
+  usuario,
+  modoPrueba,
+  onCambiarPersona,
+}: {
+  usuario: Usuario
+  modoPrueba: boolean
+  onCambiarPersona: (email: string) => void
+}) {
   return (
     <div className="bg-noche text-blanco">
       <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-3 px-[var(--margen)] py-1.5">
-        <p className="text-xs text-blanco/70">Modo de prueba · sin login</p>
-        <div className="flex items-center gap-2">
-          <span id="ver-como" className="text-xs text-blanco/70">
-            Ver como:
-          </span>
-          <div role="radiogroup" aria-labelledby="ver-como" className="flex rounded-full bg-blanco/10 p-0.5">
-            {ROLES.map((r) => (
-              <button
-                key={r.id}
-                type="button"
-                role="radio"
-                aria-checked={rol === r.id}
-                onClick={() => onCambiar(r.id)}
-                className={cn(
-                  'h-6 rounded-full px-3 text-xs transition-all duration-200',
-                  rol === r.id ? 'bg-blanco font-semibold text-noche' : 'text-blanco/80 hover:text-blanco',
-                )}
+        {modoPrueba ? (
+          <>
+            <p className="text-xs text-blanco/70">Modo de prueba · sin login</p>
+            <div className="flex items-center gap-2">
+              <label htmlFor="ver-como" className="text-xs text-blanco/70">
+                Ver como
+              </label>
+              <select
+                id="ver-como"
+                value={usuario.email}
+                onChange={(e) => onCambiarPersona(e.target.value)}
+                className="h-6 cursor-pointer rounded-full bg-blanco/10 px-2.5 text-xs font-semibold text-blanco transition-colors hover:bg-blanco/20 focus-visible:outline-2 focus-visible:outline-blanco"
               >
-                {r.label}
-              </button>
-            ))}
-          </div>
-        </div>
+                {EQUIPO_GRUPO.map((p) => (
+                  <option key={p.email} value={p.email} className="text-noche">
+                    {p.nombre} {p.apellido} · {p.editor ? 'Editor' : 'Solo lectura'}
+                  </option>
+                ))}
+              </select>
+              <Rol u={usuario} />
+            </div>
+          </>
+        ) : (
+          <>
+            <p className="text-xs text-blanco/70">
+              Hola, <span className="font-semibold text-blanco">{usuario.nombre}</span>
+            </p>
+            <div className="flex items-center gap-3">
+              <Rol u={usuario} />
+              <form action="/auth/salir" method="post">
+                <button
+                  type="submit"
+                  className="flex h-6 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium text-blanco/80 transition-colors hover:bg-blanco/10 hover:text-blanco focus-visible:outline-2 focus-visible:outline-blanco"
+                >
+                  <LogOut aria-hidden className="size-3.5" />
+                  Salir
+                </button>
+              </form>
+            </div>
+          </>
+        )}
       </div>
     </div>
   )

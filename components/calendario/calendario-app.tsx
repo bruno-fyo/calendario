@@ -27,10 +27,11 @@ import { PanelAvisos } from './avisos/panel-avisos'
 import { Cabecera } from './cabecera'
 import { Pie } from './pie'
 import { PestanaTitulo } from './pestana-titulo'
-import { SelectorRol } from './selector-rol'
+import { BarraUsuario } from './selector-rol'
+import { EQUIPO_GRUPO, personaPorEmail, usuarioDe, type Usuario } from '@/lib/equipo'
 
 const CLAVE_EMPRESA = 'calendario:empresa'
-const CLAVE_ROL = 'calendario:rol'
+const CLAVE_PERSONA = 'calendario:persona'
 
 const EJE_DE_PESTANA: Record<Pestana, Eje> = {
   resumen: 'rrss',
@@ -45,7 +46,9 @@ type Abierta =
   | { modo: 'form'; pieza: Pieza; nueva: boolean; volverA?: string }
   | null
 
-export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: string }) {
+type PropsApp = { hoy: string; mesActual: string; usuario: Usuario | null; modoPrueba: boolean }
+
+export function CalendarioApp({ hoy, mesActual, usuario, modoPrueba }: PropsApp) {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -61,7 +64,10 @@ export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: stri
 
   const [empresaGuardada, setEmpresaGuardada] = useState<Empresa>('todas')
   const empresa: Empresa = esEmpresa(paramEmpresa) ? paramEmpresa : empresaGuardada
-  const [rol, setRol] = useState<Rol>('editor')
+  const [emailPrueba, setEmailPrueba] = useState(EQUIPO_GRUPO.find((p) => p.editor)!.email)
+  const yo: Usuario =
+    !modoPrueba && usuario ? usuario : usuarioDe(personaPorEmail(emailPrueba) ?? EQUIPO_GRUPO[0])
+  const rol: Rol = yo.rol
   const [pendientes, setPendientes] = useState<Pendiente[]>(PENDIENTES_INICIALES)
   const [piezas, setPiezas] = useState<Pieza[]>(PIEZAS)
   const [temasAlternativos, setTemasAlternativos] = useState<TemaAlternativo[]>(TEMAS_ALTERNATIVOS_INICIALES)
@@ -119,8 +125,8 @@ export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: stri
   useEffect(() => {
     const e = localStorage.getItem(CLAVE_EMPRESA)
     if (esEmpresa(e)) setEmpresaGuardada(e)
-    const r = localStorage.getItem(CLAVE_ROL)
-    if (r === 'editor' || r === 'lector') setRol(r)
+    const guardado = localStorage.getItem(CLAVE_PERSONA)
+    if (personaPorEmail(guardado)) setEmailPrueba(guardado!)
   }, [])
 
   const actualizarUrl = useCallback(
@@ -150,14 +156,14 @@ export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: stri
     [actualizarUrl],
   )
 
-  const cambiarRol = useCallback((r: Rol) => {
-    setRol(r)
-    localStorage.setItem(CLAVE_ROL, r)
+  const cambiarPersona = useCallback((email: string) => {
+    setEmailPrueba(email)
+    localStorage.setItem(CLAVE_PERSONA, email)
   }, [])
 
   return (
     <div data-emp={empresa} className="flex min-h-dvh flex-col bg-ui-fondo font-sans text-ui-texto">
-      <SelectorRol rol={rol} onCambiar={cambiarRol} />
+      <BarraUsuario usuario={yo} modoPrueba={modoPrueba} onCambiarPersona={cambiarPersona} />
       <Cabecera
         empresa={empresa}
         meses={meses}
