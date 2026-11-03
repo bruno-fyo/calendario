@@ -1,6 +1,6 @@
 'use client'
 
-import { Bell, Download, Plus } from 'lucide-react'
+import { Bell, Plus, Upload } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { EMPRESAS, PESTANAS, type Empresa, type Pestana, type Rol } from '@/lib/calendario'
 
@@ -12,9 +12,19 @@ type Props = {
   onCambiarEmpresa: (e: Empresa) => void
   onAgregar: () => void
   onAvisos: () => void
+  onCargarMes: () => void
 }
 
-export function Barra({ pestana, empresa, rol, onCambiarPestana, onCambiarEmpresa, onAgregar, onAvisos }: Props) {
+export function Barra({
+  pestana,
+  empresa,
+  rol,
+  onCambiarPestana,
+  onCambiarEmpresa,
+  onAgregar,
+  onAvisos,
+  onCargarMes,
+}: Props) {
   const esEditor = rol === 'editor'
 
   return (
@@ -92,10 +102,11 @@ export function Barra({ pestana, empresa, rol, onCambiarPestana, onCambiarEmpres
               </button>
               <button
                 type="button"
-                className="flex h-9 items-center gap-2 rounded-full border border-ui-linea bg-ui-fondo px-4 text-[13px] font-medium text-ui-texto transition-all duration-200 hover:border-ui-texto2/50 hover:bg-ui-suave [&_svg]:transition-transform hover:[&_svg]:translate-y-0.5"
+                onClick={onCargarMes}
+                className="flex h-9 items-center gap-2 rounded-full border border-ui-linea bg-ui-fondo px-4 text-[13px] font-medium text-ui-texto transition-all duration-200 hover:border-ui-texto2/50 hover:bg-ui-suave [&_svg]:transition-transform hover:[&_svg]:-translate-y-0.5"
               >
-                <Download className="size-4" aria-hidden />
-                Carga
+                <Upload className="size-4" aria-hidden />
+                Cargar el mes
               </button>
               <button
                 type="button"

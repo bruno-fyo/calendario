@@ -12,6 +12,8 @@ export type Diseno = {
   medidas?: string[]
   placas?: string[]
   notas?: string
+  /** Cantidad de piezas diseñadas. */
+  cantidad?: number
 }
 
 export type Pieza = {

@@ -10,7 +10,7 @@ import {
   type Pestana,
   type Rol,
 } from '@/lib/calendario'
-import { PENDIENTES_INICIALES, PIEZAS, type Eje, type Pendiente, type Pieza } from '@/lib/piezas'
+import { PENDIENTES_INICIALES, PIEZAS, type Eje, type EmpresaId, type Pendiente, type Pieza } from '@/lib/piezas'
 import { piezaNueva } from '@/lib/ficha'
 import { TEMAS_ALTERNATIVOS_INICIALES, type TemaAlternativo } from '@/lib/contenidos'
 import { ContenidosMes } from './contenidos/contenidos-mes'
@@ -24,6 +24,7 @@ import { MailingMes } from './mailing/mailing-mes'
 import { EVENTOS_INICIALES, type Evento } from '@/lib/mailing'
 import { CONFIG_INICIAL, EQUIPO_INICIAL, type ConfigAvisos, type Miembro } from '@/lib/avisos'
 import { PanelAvisos } from './avisos/panel-avisos'
+import { CargarMes } from './carga/cargar-mes'
 import { Cabecera } from './cabecera'
 import { Pie } from './pie'
 import { PestanaTitulo } from './pestana-titulo'
@@ -76,6 +77,7 @@ export function CalendarioApp({ hoy, mesActual, usuario, modoPrueba }: PropsApp)
   const [equipo, setEquipo] = useState<Miembro[]>(EQUIPO_INICIAL)
   const [configAvisos, setConfigAvisos] = useState<ConfigAvisos>(CONFIG_INICIAL)
   const [avisosAbierto, setAvisosAbierto] = useState(false)
+  const [cargaAbierta, setCargaAbierta] = useState(false)
   const datosAvisos = useMemo(() => ({ piezas, pendientes }), [piezas, pendientes])
   const piezaAbierta = abierta?.modo === 'ficha' ? piezas.find((p) => p.id === abierta.id) : undefined
 
@@ -91,6 +93,16 @@ export function CalendarioApp({ hoy, mesActual, usuario, modoPrueba }: PropsApp)
   function guardar(p: Pieza) {
     setPiezas((lista) => (lista.some((x) => x.id === p.id) ? lista.map((x) => (x.id === p.id ? p : x)) : [...lista, p]))
     setAbierta({ modo: 'ficha', id: p.id })
+  }
+
+  function cargarMes(emp: EmpresaId, mesCarga: string, nuevas: Pieza[]) {
+    setPiezas((lista) => [
+      ...lista.filter((x) => !(x.empresa === emp && x.mes === mesCarga && x.eje === 'rrss')),
+      ...nuevas,
+    ])
+    setCargaAbierta(false)
+    setMes(mesCarga)
+    actualizarUrl({ tab: 'redes', emp })
   }
 
   function actualizar(p: Pieza) {
@@ -179,6 +191,7 @@ export function CalendarioApp({ hoy, mesActual, usuario, modoPrueba }: PropsApp)
         onCambiarEmpresa={cambiarEmpresa}
         onAgregar={agregar}
         onAvisos={() => setAvisosAbierto(true)}
+        onCargarMes={() => setCargaAbierta(true)}
       />
       <main className="flex-1" role="tabpanel">
         {pestana === 'resumen' ? (
@@ -234,6 +247,16 @@ export function CalendarioApp({ hoy, mesActual, usuario, modoPrueba }: PropsApp)
       )}
       </main>
       <Pie empresa={empresa} />
+
+      {cargaAbierta && rol === 'editor' && (
+        <CargarMes
+          piezas={piezas}
+          empresaInicial={empresa === 'amauta' ? 'amauta' : 'fyo'}
+          mesInicial={mes}
+          onConfirmar={cargarMes}
+          onCerrar={() => setCargaAbierta(false)}
+        />
+      )}
 
       {avisosAbierto && (
         <PanelAvisos
