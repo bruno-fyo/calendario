@@ -12,14 +12,15 @@ import {
   NOMBRE_EMPRESA,
   plural,
   type EmpresaId,
+  type Pieza,
 } from '@/lib/piezas'
 import { PiezaAgenda } from './pieza-agenda'
 import { EtiquetaEjemplo, Seccion } from './seccion'
 
-type Props = { mes: string; empresas: EmpresaId[]; hoy: string }
+type Props = { todas: Pieza[]; onAbrir: (p: Pieza) => void; mes: string; empresas: EmpresaId[]; hoy: string }
 
-export function AgendaMes({ mes, empresas, hoy }: Props) {
-  const { offset, dias } = agendaDelMes(mes, empresas)
+export function AgendaMes({ todas, onAbrir, mes, empresas, hoy }: Props) {
+  const { offset, dias } = agendaDelMes(todas, mes, empresas)
   const conPiezas = dias.filter((d) => d.piezas.length > 0)
 
   return (
@@ -30,7 +31,7 @@ export function AgendaMes({ mes, empresas, hoy }: Props) {
       bajada="Publicaciones en redes y salidas en prensa, día por día."
       derecha={<Leyenda empresas={empresas} />}
     >
-      <Banners mes={mes} empresas={empresas} />
+      <Banners todas={todas} onAbrir={onAbrir} mes={mes} empresas={empresas} />
 
       <div className="hidden md:block">
         <div className="grid grid-cols-[repeat(5,minmax(0,1fr))_repeat(2,minmax(0,0.65fr))] gap-1.5">
@@ -69,7 +70,7 @@ export function AgendaMes({ mes, empresas, hoy }: Props) {
                 {d.piezas.length > 0 && (
                   <ul className="flex flex-col gap-1">
                     {d.piezas.map((p) => (
-                      <PiezaAgenda key={p.id} pieza={p} />
+                      <PiezaAgenda key={p.id} pieza={p} onAbrir={onAbrir} />
                     ))}
                   </ul>
                 )}
@@ -109,7 +110,7 @@ export function AgendaMes({ mes, empresas, hoy }: Props) {
                     )}
                     <ul className="flex flex-col gap-1.5">
                       {d.piezas.map((p) => (
-                        <PiezaAgenda key={p.id} pieza={p} />
+                        <PiezaAgenda key={p.id} pieza={p} onAbrir={onAbrir} />
                       ))}
                     </ul>
                   </div>
@@ -148,10 +149,20 @@ function Leyenda({ empresas }: { empresas: EmpresaId[] }) {
   )
 }
 
-function Banners({ mes, empresas }: { mes: string; empresas: EmpresaId[] }) {
+function Banners({
+  todas,
+  onAbrir,
+  mes,
+  empresas,
+}: {
+  todas: Pieza[]
+  onAbrir: (p: Pieza) => void
+  mes: string
+  empresas: EmpresaId[]
+}) {
   const [abierto, setAbierto] = useState(false)
   const idLista = useId()
-  const banners = bannersDelMes(mes, empresas)
+  const banners = bannersDelMes(todas, mes, empresas)
   if (banners.length === 0) return null
 
   const porEmpresa = empresas
@@ -180,18 +191,21 @@ function Banners({ mes, empresas }: { mes: string; empresas: EmpresaId[] }) {
       </button>
       <ul id={idLista} hidden={!abierto} className="flex flex-col border-t border-ui-linea">
         {banners.map((b) => (
-          <li
-            key={b.id}
-            className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-ui-linea px-4 py-2.5 text-[13px] last:border-b-0"
-          >
-            <span className="w-16 shrink-0 font-semibold text-ui-texto2">{NOMBRE_EMPRESA[b.empresa]}</span>
-            <span className="font-medium">{b.medio}</span>
-            <span className="text-ui-texto2">
-              {b.fecha && diaCorto(b.fecha)}
-              {b.fecha_fin && ` al ${diaCorto(b.fecha_fin)}`}
-              {b.tentativo && ' · tentativa'}
-            </span>
-            {b.es_ejemplo && <EtiquetaEjemplo />}
+          <li key={b.id} className="border-b border-ui-linea last:border-b-0">
+            <button
+              type="button"
+              onClick={() => onAbrir(b)}
+              className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 text-left text-[13px] transition-colors hover:bg-ui-suave"
+            >
+              <span className="w-16 shrink-0 font-semibold text-ui-texto2">{NOMBRE_EMPRESA[b.empresa]}</span>
+              <span className="font-medium">{b.medio}</span>
+              <span className="text-ui-texto2">
+                {b.fecha && diaCorto(b.fecha)}
+                {b.fecha_fin && ` al ${diaCorto(b.fecha_fin)}`}
+                {b.tentativo && ' · tentativa'}
+              </span>
+              {b.es_ejemplo && <EtiquetaEjemplo />}
+            </button>
           </li>
         ))}
       </ul>

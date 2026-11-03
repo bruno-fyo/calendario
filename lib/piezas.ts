@@ -6,6 +6,14 @@ export type Eje = 'contenidos' | 'rrss' | 'prensa' | 'mailing'
 
 export type Resultados = { alcance?: number; interacciones?: number; clics?: number; notas?: string }
 
+export type Diseno = {
+  requiere?: boolean
+  pieza?: string
+  medidas?: string[]
+  placas?: string[]
+  notas?: string
+}
+
 export type Pieza = {
   id: string
   empresa: EmpresaId
@@ -17,15 +25,38 @@ export type Pieza = {
   tema?: string
   tipo?: string
   eje_com?: string
+  eje_original?: string
   redes?: string[]
   formato?: string
   medio?: string
-  diseno?: { requiere?: boolean; pieza?: string }
+  categoria?: string
+  tipo_pieza?: string
+  unidad?: string
+  copy?: Record<string, string>
+  diseno?: Diseno
   prioridad?: string
   activo?: boolean
   tentativo?: boolean
   es_ejemplo?: boolean
+  propuesta?: boolean
   resultados?: Resultados
+  vertical?: string
+  vertical_sugerida?: boolean
+  plan_id?: string
+  equipo?: string
+  tematicas?: string[]
+  descripcion?: string
+  observaciones?: string
+  validacion?: string
+  validador?: string
+  persona?: string
+  campania_nombre?: string
+  campania_tipo?: string
+  segmento?: string
+  fecha_envio?: string
+  evento?: string
+  origen?: string
+  responsable?: string
 }
 
 export type EstadoPendiente = 'Pendiente' | 'En curso' | 'Hecho'
@@ -62,8 +93,8 @@ export function esBanner(p: Pieza): boolean {
   return p.eje === 'prensa' && (p.formato === 'Banner' || Boolean(p.fecha_fin))
 }
 
-export function piezasDelMes(mes: string, empresas: EmpresaId[]): Pieza[] {
-  return PIEZAS.filter((p) => p.mes === mes && empresas.includes(p.empresa) && cuenta(p))
+export function piezasDelMes(lista: Pieza[], mes: string, empresas: EmpresaId[]): Pieza[] {
+  return lista.filter((p) => p.mes === mes && empresas.includes(p.empresa) && cuenta(p))
 }
 
 /* ─── Abreviaturas para el calendario ─── */
@@ -103,12 +134,16 @@ export type DiaAgenda = {
 }
 
 /** Días del mes con sus piezas de redes y prensa (sin banners) y feriados. */
-export function agendaDelMes(mes: string, empresas: EmpresaId[]): { offset: number; dias: DiaAgenda[] } {
+export function agendaDelMes(
+  lista: Pieza[],
+  mes: string,
+  empresas: EmpresaId[],
+): { offset: number; dias: DiaAgenda[] } {
   const [anio, m] = mes.split('-').map(Number)
   const cantidad = new Date(Date.UTC(anio, m, 0)).getUTCDate()
   const offset = (new Date(Date.UTC(anio, m - 1, 1)).getUTCDay() + 6) % 7
 
-  const piezas = piezasDelMes(mes, empresas)
+  const piezas = piezasDelMes(lista, mes, empresas)
     .filter((p) => (p.eje === 'rrss' || p.eje === 'prensa') && !esBanner(p) && p.fecha)
     .sort((a, b) => {
       if (a.eje !== b.eje) return a.eje === 'rrss' ? -1 : 1
@@ -130,10 +165,10 @@ export function agendaDelMes(mes: string, empresas: EmpresaId[]): { offset: numb
   return { offset, dias }
 }
 
-export function bannersDelMes(mes: string, empresas: EmpresaId[]): Pieza[] {
+export function bannersDelMes(lista: Pieza[], mes: string, empresas: EmpresaId[]): Pieza[] {
   const inicio = `${mes}-01`
   const fin = `${mes}-31`
-  return PIEZAS.filter(
+  return lista.filter(
     (p) =>
       esBanner(p) &&
       cuenta(p) &&
@@ -173,13 +208,13 @@ export type Indicadores = {
   resultados: { tipo: TipoPieza; promedio: number; publicaciones: number }[]
 }
 
-export function indicadoresDe(empresa: EmpresaId, mes: string): Indicadores {
-  const delMes = piezasDelMes(mes, [empresa])
+export function indicadoresDe(lista: Pieza[], empresa: EmpresaId, mes: string): Indicadores {
+  const delMes = piezasDelMes(lista, mes, [empresa])
   const redes = delMes.filter((p) => p.eje === 'rrss')
   const prensa = delMes.filter((p) => p.eje === 'prensa')
 
   const fiscales = new Set(mesesFiscales())
-  const delAnio = PIEZAS.filter(
+  const delAnio = lista.filter(
     (p) => p.empresa === empresa && cuenta(p) && fiscales.has(p.mes) && (p.eje === 'rrss' || p.eje === 'prensa'),
   )
 

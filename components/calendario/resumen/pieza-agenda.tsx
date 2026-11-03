@@ -24,19 +24,22 @@ function PuntoEje({ pieza }: { pieza: Pieza }) {
   return <span aria-hidden title={pieza.eje_com} className={cn('size-1.5 shrink-0 rounded-full', clase)} />
 }
 
-export function PiezaAgenda({ pieza }: { pieza: Pieza }) {
+export function PiezaAgenda({ pieza, onAbrir }: { pieza: Pieza; onAbrir: (p: Pieza) => void }) {
   const am = pieza.empresa === 'amauta'
   const prensa = pieza.eje === 'prensa'
 
   return (
-    <li
-      className={cn(
-        'flex flex-col gap-0.5 rounded-md border border-l-[3px] px-2 py-1.5',
-        prensa ? 'border-ui-linea bg-blanco' : am ? 'border-am-linea bg-am-crema' : 'border-niebla bg-niebla',
-        prensa ? (am ? 'border-l-am-tierra' : 'border-l-petroleo') : am ? 'border-l-am-verde' : 'border-l-fyo',
-        am ? 'text-am-tierra' : 'text-carbon',
-      )}
-    >
+    <li>
+      <button
+        type="button"
+        onClick={() => onAbrir(pieza)}
+        className={cn(
+          'flex w-full flex-col gap-0.5 rounded-md border border-l-[3px] px-2 py-1.5 text-left transition-shadow hover:shadow-md',
+          prensa ? 'border-ui-linea bg-blanco' : am ? 'border-am-linea bg-am-crema' : 'border-niebla bg-niebla',
+          prensa ? (am ? 'border-l-am-tierra' : 'border-l-petroleo') : am ? 'border-l-am-verde' : 'border-l-fyo',
+          am ? 'text-am-tierra' : 'text-carbon',
+        )}
+      >
       <span className="sr-only">{`${NOMBRE_EMPRESA[pieza.empresa]} · ${prensa ? 'Prensa' : 'Redes'}${pieza.eje_com ? ` · ${pieza.eje_com}` : ''}: `}</span>
       <span className={cn('flex min-w-0 items-center gap-1 text-[10.5px] leading-tight', am ? 'text-am-texto2' : 'text-gris')}>
         {prensa ? <Newspaper aria-hidden className="size-3 shrink-0" /> : <PuntoEje pieza={pieza} />}
@@ -44,6 +47,7 @@ export function PiezaAgenda({ pieza }: { pieza: Pieza }) {
         {pieza.es_ejemplo && <EtiquetaEjemplo />}
       </span>
       <span className="text-pretty text-[11.5px] font-medium leading-snug">{pieza.tema || 'A definir'}</span>
+      </button>
     </li>
   )
 }

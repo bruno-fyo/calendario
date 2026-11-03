@@ -10,8 +10,11 @@ import {
   type Pestana,
   type Rol,
 } from '@/lib/calendario'
-import { PENDIENTES_INICIALES, type Pendiente } from '@/lib/piezas'
+import { PENDIENTES_INICIALES, PIEZAS, type Eje, type Pendiente, type Pieza } from '@/lib/piezas'
+import { piezaNueva } from '@/lib/ficha'
 import { Barra } from './barra'
+import { FichaPieza } from './pieza/ficha-pieza'
+import { FormularioPieza } from './pieza/formulario-pieza'
 import { ResumenMes } from './resumen/resumen-mes'
 import { Cabecera } from './cabecera'
 import { Pie } from './pie'
@@ -20,6 +23,19 @@ import { SelectorRol } from './selector-rol'
 
 const CLAVE_EMPRESA = 'calendario:empresa'
 const CLAVE_ROL = 'calendario:rol'
+
+const EJE_DE_PESTANA: Record<Pestana, Eje> = {
+  resumen: 'rrss',
+  contenidos: 'contenidos',
+  redes: 'rrss',
+  prensa: 'prensa',
+  mailing: 'mailing',
+}
+
+type Abierta =
+  | { modo: 'ficha'; id: string }
+  | { modo: 'form'; pieza: Pieza; nueva: boolean; volverA?: string }
+  | null
 
 export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: string }) {
   const router = useRouter()
@@ -39,6 +55,46 @@ export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: stri
   const empresa: Empresa = esEmpresa(paramEmpresa) ? paramEmpresa : empresaGuardada
   const [rol, setRol] = useState<Rol>('editor')
   const [pendientes, setPendientes] = useState<Pendiente[]>(PENDIENTES_INICIALES)
+  const [piezas, setPiezas] = useState<Pieza[]>(PIEZAS)
+  const [abierta, setAbierta] = useState<Abierta>(null)
+  const piezaAbierta = abierta?.modo === 'ficha' ? piezas.find((p) => p.id === abierta.id) : undefined
+
+  const abrirFicha = useCallback((p: Pieza) => setAbierta({ modo: 'ficha', id: p.id }), [])
+
+  const agregar = useCallback(() => {
+    const emp = empresa === 'amauta' ? 'amauta' : 'fyo'
+    setAbierta({ modo: 'form', pieza: piezaNueva(emp, EJE_DE_PESTANA[pestana], mes), nueva: true })
+  }, [empresa, pestana, mes])
+
+  function guardar(p: Pieza) {
+    setPiezas((lista) => (lista.some((x) => x.id === p.id) ? lista.map((x) => (x.id === p.id ? p : x)) : [...lista, p]))
+    setAbierta({ modo: 'ficha', id: p.id })
+  }
+
+  function eliminar(id: string) {
+    setPiezas((lista) => lista.filter((x) => x.id !== id))
+    setAbierta(null)
+  }
+
+  function seCae(p: Pieza) {
+    const nota = `Se cayó; se reemplaza por otra pieza del mismo mes.`
+    setPiezas((lista) =>
+      lista.map((x) =>
+        x.id === p.id
+          ? { ...x, estado: 'Descartado', observaciones: [x.observaciones, nota].filter(Boolean).join(' ') }
+          : x,
+      ),
+    )
+    const reemplazo: Pieza = {
+      ...piezaNueva(p.empresa, 'contenidos', p.mes),
+      tipo: p.tipo,
+      vertical: p.vertical,
+      plan_id: p.plan_id,
+      prioridad: p.prioridad,
+      observaciones: `Reemplaza a "${p.tema ?? p.tipo}".`,
+    }
+    setAbierta({ modo: 'form', pieza: reemplazo, nueva: true })
+  }
 
   useEffect(() => {
     const e = localStorage.getItem(CLAVE_EMPRESA)
@@ -95,10 +151,13 @@ export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: stri
         rol={rol}
         onCambiarPestana={irAPestana}
         onCambiarEmpresa={cambiarEmpresa}
+        onAgregar={agregar}
       />
       <main className="flex-1" role="tabpanel">
         {pestana === 'resumen' ? (
           <ResumenMes
+            todas={piezas}
+            onAbrir={abrirFicha}
             mes={mes}
             empresa={empresa}
             hoy={hoy}
@@ -112,6 +171,30 @@ export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: stri
         )}
       </main>
       <Pie empresa={empresa} />
+
+      {piezaAbierta && (
+        <FichaPieza
+          key={piezaAbierta.id}
+          pieza={piezaAbierta}
+          todas={piezas}
+          rol={rol}
+          onCerrar={() => setAbierta(null)}
+          onEditar={() =>
+            setAbierta({ modo: 'form', pieza: piezaAbierta, nueva: false, volverA: piezaAbierta.id })
+          }
+          onEliminar={() => eliminar(piezaAbierta.id)}
+          onSeCae={() => seCae(piezaAbierta)}
+        />
+      )}
+      {abierta?.modo === 'form' && (
+        <FormularioPieza
+          key={abierta.pieza.id}
+          inicial={abierta.pieza}
+          nueva={abierta.nueva}
+          onCancelar={() => setAbierta(abierta.volverA ? { modo: 'ficha', id: abierta.volverA } : null)}
+          onGuardar={guardar}
+        />
+      )}
     </div>
   )
 }

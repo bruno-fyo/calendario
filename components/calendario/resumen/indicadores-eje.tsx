@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { indicadoresDe, plural, type EmpresaId, type Indicadores } from '@/lib/piezas'
+import { indicadoresDe, plural, type EmpresaId, type Indicadores, type Pieza } from '@/lib/piezas'
 import { Seccion } from './seccion'
 
 const COLOR_EJE: Record<EmpresaId, Record<string, string>> = {
@@ -17,8 +17,8 @@ const COLOR_EJE: Record<EmpresaId, Record<string, string>> = {
   },
 }
 
-export function IndicadoresEje({ mes, empresas }: { mes: string; empresas: EmpresaId[] }) {
-  const lista = empresas.map((e) => indicadoresDe(e, mes))
+export function IndicadoresEje({ todas, mes, empresas }: { todas: Pieza[]; mes: string; empresas: EmpresaId[] }) {
+  const lista = empresas.map((e) => indicadoresDe(todas, e, mes))
 
   return (
     <Seccion

@@ -10,9 +10,10 @@ type Props = {
   rol: Rol
   onCambiarPestana: (p: Pestana) => void
   onCambiarEmpresa: (e: Empresa) => void
+  onAgregar: () => void
 }
 
-export function Barra({ pestana, empresa, rol, onCambiarPestana, onCambiarEmpresa }: Props) {
+export function Barra({ pestana, empresa, rol, onCambiarPestana, onCambiarEmpresa, onAgregar }: Props) {
   const esEditor = rol === 'editor'
 
   return (
@@ -87,6 +88,7 @@ export function Barra({ pestana, empresa, rol, onCambiarPestana, onCambiarEmpres
               </button>
               <button
                 type="button"
+                onClick={onAgregar}
                 className="flex h-9 items-center gap-2 rounded-full bg-ui px-4 text-[13px] font-medium text-blanco transition-opacity hover:opacity-90"
               >
                 <Plus className="size-4" aria-hidden />

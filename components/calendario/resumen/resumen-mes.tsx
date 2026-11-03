@@ -1,6 +1,6 @@
 import { Info } from 'lucide-react'
 import { etiquetaLarga, type Empresa, type Pestana, type Rol } from '@/lib/calendario'
-import { empresasDe, NOMBRE_EMPRESA, piezasDelMes, type Pendiente } from '@/lib/piezas'
+import { empresasDe, NOMBRE_EMPRESA, piezasDelMes, type Pendiente, type Pieza } from '@/lib/piezas'
 import { AgendaMes } from './agenda-mes'
 import { Cuadrantes } from './cuadrantes'
 import { IndicadoresEje } from './indicadores-eje'
@@ -8,6 +8,8 @@ import { PendientesEquipo } from './pendientes-equipo'
 import { Seccion } from './seccion'
 
 type Props = {
+  todas: Pieza[]
+  onAbrir: (p: Pieza) => void
   mes: string
   empresa: Empresa
   hoy: string
@@ -17,9 +19,9 @@ type Props = {
   onIrA: (p: Pestana) => void
 }
 
-export function ResumenMes({ mes, empresa, hoy, rol, pendientes, onCambiarPendientes, onIrA }: Props) {
+export function ResumenMes({ todas, onAbrir, mes, empresa, hoy, rol, pendientes, onCambiarPendientes, onIrA }: Props) {
   const empresas = empresasDe(empresa)
-  const piezas = piezasDelMes(mes, empresas)
+  const piezas = piezasDelMes(todas, mes, empresas)
   const hayEjemplos = piezas.some((p) => p.es_ejemplo)
 
   const [nombreMes, anio] = etiquetaLarga(mes).split(' ')
@@ -53,8 +55,8 @@ export function ResumenMes({ mes, empresa, hoy, rol, pendientes, onCambiarPendie
         <Cuadrantes piezas={piezas} empresas={empresas} onIrA={onIrA} />
       </div>
 
-      <AgendaMes mes={mes} empresas={empresas} hoy={hoy} />
-      <IndicadoresEje mes={mes} empresas={empresas} />
+      <AgendaMes todas={todas} onAbrir={onAbrir} mes={mes} empresas={empresas} hoy={hoy} />
+      <IndicadoresEje todas={todas} mes={mes} empresas={empresas} />
       <PendientesEquipo pendientes={pendientes} rol={rol} onCambiar={onCambiarPendientes} />
     </div>
   )
