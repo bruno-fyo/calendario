@@ -16,8 +16,7 @@ type Props = {
 
 export function Cabecera({ empresa, meses, mes, mesActual, onCambiarMes }: Props) {
   const indice = meses.indexOf(mes)
-  const hayMesActual = meses.includes(mesActual)
-  const chipsRef = useRef<HTMLDivElement>(null)
+   const chipsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const chip = chipsRef.current?.querySelector<HTMLElement>('[aria-current="true"]')
@@ -60,15 +59,7 @@ export function Cabecera({ empresa, meses, mes, mesActual, onCambiarMes }: Props
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            {hayMesActual && mes !== mesActual && (
-              <button
-                type="button"
-                onClick={() => onCambiarMes(mesActual)}
-                className="hidden rounded-full border border-blanco/30 px-4 py-2 text-[13px] font-medium leading-5 transition-all duration-200 hover:border-blanco/70 hover:bg-blanco/10 sm:block"
-              >
-                Mes actual
-              </button>
-            )}
+
             <button
               type="button"
               aria-label="Mes anterior"
