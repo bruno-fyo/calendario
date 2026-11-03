@@ -137,11 +137,21 @@
   --linea-ac: var(--fyo);
   --rotulo: var(--fyo-acento);
   --fondo-cabecera: url('/images/fondo_fyo.jpg') center / cover no-repeat, var(--petroleo);
-  --c-contenidos: #7c5cd6;
-  --c-redes: #008eaa;
-  --c-prensa: #e09b00;
-  --c-mailing: #22a06b;
+  --c-contenidos: var(--petroleo);
+  --c-redes: var(--fyo);
+  --c-prensa: var(--fyo-acento);
+  --c-mailing: var(--noche);
+  --c-contenidos-tx: var(--blanco);
   --c-redes-tx: var(--blanco);
+  --c-prensa-tx: var(--carbon);
+  --c-mailing-tx: var(--blanco);
+}
+
+/* Vista conjunta: el lado derecho del header toma la tierra de Amauta */
+[data-emp='todas'] {
+  --fondo-cabecera:
+    linear-gradient(100deg, transparent 0%, transparent 38%, rgb(98 59 42 / 0.82) 66%, #2a1a12 100%),
+    url('/images/fondo_fyo.jpg') center / cover no-repeat, var(--petroleo);
 }
 
 /* Piel de Amauta */
@@ -162,8 +172,11 @@
   --c-contenidos: #623b2a;
   --c-redes: #cedc00;
   --c-prensa: #a0604a;
-  --c-mailing: #9a9088;
+  --c-mailing: #1d1b16;
+  --c-contenidos-tx: var(--am-blanco);
   --c-redes-tx: var(--am-tierra);
+  --c-prensa-tx: var(--am-blanco);
+  --c-mailing-tx: var(--am-verde);
   letter-spacing: 0;
 }
 

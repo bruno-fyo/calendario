@@ -36,7 +36,7 @@ export function PiezaAgenda({ pieza, onAbrir }: { pieza: Pieza; onAbrir: (p: Pie
         className={cn(
           'flex w-full flex-col gap-0.5 rounded-md border border-l-[3px] px-2 py-1.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-ui-texto2/30 hover:shadow-md',
           prensa ? 'border-ui-linea bg-blanco' : am ? 'border-am-linea bg-am-crema' : 'border-niebla bg-niebla',
-          prensa ? (am ? 'border-l-am-tierra' : 'border-l-petroleo') : am ? 'border-l-am-verde' : 'border-l-fyo',
+          prensa ? (am ? 'border-l-am-tierra/45' : 'border-l-petroleo') : am ? 'border-l-am-tierra' : 'border-l-fyo',
           am ? 'text-am-tierra' : 'text-carbon',
         )}
       >

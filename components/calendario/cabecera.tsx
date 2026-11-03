@@ -26,7 +26,7 @@ export function Cabecera({ empresa, meses, mes, mesActual, onCambiarMes }: Props
 
   return (
     <header className="fondo-cabecera text-blanco">
-      <div className="mx-auto flex max-w-[1320px] flex-col gap-[clamp(22px,2.6vw,32px)] px-[var(--margen)] pt-[clamp(26px,3.4vw,40px)] pb-[clamp(22px,3vw,34px)]">
+      <div className="mx-auto flex max-w-[1320px] flex-col gap-[clamp(28px,3.6vw,48px)] px-[var(--margen)] pt-[clamp(36px,4.8vw,64px)] pb-[clamp(30px,4vw,52px)]">
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
           <Logos empresa={empresa} />
           <p className="rounded-lg border-[1.5px] border-rotulo px-4 py-[7px] text-xs font-semibold uppercase tracking-[0.12em]">

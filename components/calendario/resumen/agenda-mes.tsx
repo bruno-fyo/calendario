@@ -222,7 +222,7 @@ export function Leyenda({ empresas, prensa = true, redes = true }: LeyendaProps)
       )}
       {empresas.includes('amauta') && (
         <li className="flex items-center gap-1.5">
-          <span aria-hidden className="h-3 w-4 rounded-sm border border-l-[3px] border-am-linea border-l-am-verde bg-am-crema" />
+          <span aria-hidden className="h-3 w-4 rounded-sm border border-l-[3px] border-am-linea border-l-am-tierra bg-am-crema" />
           Amauta
         </li>
       )}
