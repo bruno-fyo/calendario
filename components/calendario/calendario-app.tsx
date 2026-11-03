@@ -28,11 +28,10 @@ export function CalendarioApp({ mesActual }: { mesActual: string }) {
   const mesPorDefecto = meses.includes(mesActual) ? mesActual : meses[0]
 
   const paramPestana = searchParams.get('tab')
-  const paramMes = searchParams.get('mes')
   const paramEmpresa = searchParams.get('emp')
 
   const pestana: Pestana = esPestana(paramPestana) ? paramPestana : 'resumen'
-  const mes = paramMes && meses.includes(paramMes) ? paramMes : mesPorDefecto
+  const [mes, setMes] = useState(mesPorDefecto)
 
   const [empresaGuardada, setEmpresaGuardada] = useState<Empresa>('todas')
   const empresa: Empresa = esEmpresa(paramEmpresa) ? paramEmpresa : empresaGuardada
@@ -48,6 +47,7 @@ export function CalendarioApp({ mesActual }: { mesActual: string }) {
   const actualizarUrl = useCallback(
     (cambios: Record<string, string>) => {
       const params = new URLSearchParams(searchParams.toString())
+      params.delete('mes')
       for (const [k, v] of Object.entries(cambios)) params.set(k, v)
       router.replace(`${pathname}?${params.toString()}`, { scroll: false })
     },
@@ -76,7 +76,7 @@ export function CalendarioApp({ mesActual }: { mesActual: string }) {
         meses={meses}
         mes={mes}
         mesActual={mesActual}
-        onCambiarMes={(m) => actualizarUrl({ mes: m })}
+        onCambiarMes={setMes}
       />
       <Barra
         pestana={pestana}
