@@ -136,7 +136,7 @@
   --ui-marca-tx: var(--blanco);
   --linea-ac: var(--fyo);
   --rotulo: var(--fyo-acento);
-  --fondo-cabecera: url('/images/fondo_fyo.jpg') center / cover no-repeat, var(--petroleo);
+  --fondo-cabecera: url('/images/fondo-fyo.png') center / cover no-repeat, var(--petroleo);
   --c-contenidos: var(--petroleo);
   --c-redes: var(--fyo);
   --c-prensa: var(--fyo-acento);
@@ -147,12 +147,6 @@
   --c-mailing-tx: var(--blanco);
 }
 
-/* Vista conjunta: el lado derecho del header toma la tierra de Amauta */
-[data-emp='todas'] {
-  --fondo-cabecera:
-    linear-gradient(100deg, transparent 0%, transparent 38%, rgb(98 59 42 / 0.82) 66%, #2a1a12 100%),
-    url('/images/fondo_fyo.jpg') center / cover no-repeat, var(--petroleo);
-}
 
 /* Piel de Amauta */
 [data-emp='amauta'] {
