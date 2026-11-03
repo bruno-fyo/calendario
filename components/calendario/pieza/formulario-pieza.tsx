@@ -17,7 +17,6 @@ import {
   piezaNueva,
   pestanasCopy,
   REDES_POR_EMPRESA,
-  TEMATICAS,
   TIPOS_CONTENIDO_FYO,
   TIPOS_MAILING,
   TIPOS_PIEZA_AMAUTA,
@@ -63,7 +62,6 @@ export function FormularioPieza({ inicial, nueva, onCancelar, onGuardar, eventos
   }
 
   const fyo = p.empresa === 'fyo'
-  const tematicasEmpresa = TEMATICAS.filter((t) => t.empresa === p.empresa).map((t) => t.nombre)
 
   const pie = (
     <>
@@ -151,7 +149,6 @@ export function FormularioPieza({ inicial, nueva, onCancelar, onGuardar, eventos
               <Texto etiqueta="Valida" valor={p.validador} onCambiar={(v) => set('validador', v)} />
               <Texto etiqueta="Equipo" valor={p.equipo} onCambiar={(v) => set('equipo', v)} />
             </Fila>
-            <Tematicas opciones={tematicasEmpresa} valor={p.tematicas} onCambiar={(v) => set('tematicas', v)} />
             <Texto etiqueta="Tema" valor={p.tema} onCambiar={(v) => set('tema', v)} />
             <Area etiqueta="Descripción" valor={p.descripcion} onCambiar={(v) => set('descripcion', v)} />
             <Area etiqueta="Observaciones" valor={p.observaciones} onCambiar={(v) => set('observaciones', v)} />
@@ -164,7 +161,6 @@ export function FormularioPieza({ inicial, nueva, onCancelar, onGuardar, eventos
               <Selector etiqueta="Tipo" valor={p.tipo} opciones={TIPOS_CONTENIDO_AMAUTA} onCambiar={(v) => set('tipo', v)} />
               <SelectorMes meses={meses} valor={p.mes} onCambiar={(v) => set('mes', v)} />
             </Fila>
-            <Tematicas opciones={tematicasEmpresa} valor={p.tematicas} onCambiar={(v) => set('tematicas', v)} />
             <Fila>
               <Texto etiqueta="Especialista" valor={p.persona} onCambiar={(v) => set('persona', v)} />
               <Texto etiqueta="Temática" valor={p.tema} onCambiar={(v) => set('tema', v)} />
@@ -504,8 +500,3 @@ function Redes({ empresa, valor, onCambiar }: { empresa: EmpresaId; valor: strin
   return <Chips etiqueta="Red social" opciones={REDES_POR_EMPRESA[empresa]} valor={valor} onCambiar={onCambiar} />
 }
 
-function Tematicas({ opciones, valor, onCambiar }: { opciones: string[]; valor?: string[]; onCambiar: (v: string[]) => void }) {
-  const lista = [...new Set([...opciones, ...(valor ?? [])])]
-  if (lista.length === 0) return null
-  return <Chips etiqueta="Temáticas" opciones={lista} valor={valor ?? []} onCambiar={onCambiar} />
-}
