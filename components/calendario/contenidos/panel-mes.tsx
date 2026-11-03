@@ -33,10 +33,10 @@ function Cabecera({ empresa, detalle }: { empresa: 'fyo' | 'amauta'; detalle: st
   )
 }
 
-function Rotulo({ children }: { children: React.ReactNode }) {
+function Rotulo({ children, amauta = false }: { children: React.ReactNode; amauta?: boolean }) {
   return (
-    <h3 className="rotulo-grupo flex items-center gap-2 text-ui">
-      <span aria-hidden className="size-2 rounded-[3px] bg-ui-marca" />
+  <h3 className={cn('rotulo-grupo flex items-center gap-2', amauta ? 'text-am-tierra' : 'text-ui')}>
+  <span aria-hidden className={cn('size-2 rounded-[3px]', amauta ? 'bg-am-tierra' : 'bg-ui-marca')} />
       {children}
     </h3>
   )
@@ -180,7 +180,7 @@ export function PanelAmauta({ todas, mes, onAbrir }: { todas: Pieza[]; mes: stri
     <Caja>
       <Cabecera empresa="amauta" detalle={plural(piezas.length, 'pieza') + ' en el mes'} />
       <div className="flex flex-col gap-3">
-        <Rotulo>{CULTIVANDO}</Rotulo>
+        <Rotulo amauta>{CULTIVANDO}</Rotulo>
         {piezas.length === 0 ? (
           <p className="text-pretty text-[13px] text-ui-texto2">
             {`Este mes no sale ${CULTIVANDO}: es bimestral (${MESES_CULTIVANDO}).`}
