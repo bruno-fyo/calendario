@@ -15,6 +15,7 @@ import {
   type EmpresaId,
   type Pieza,
 } from '@/lib/piezas'
+import { setVistaCalendario, useVistaCalendario, type VistaCalendario } from '@/lib/vista-calendario'
 import { PiezaAgenda } from './pieza-agenda'
 import { EtiquetaEjemplo, Seccion } from './seccion'
 
@@ -53,21 +54,49 @@ type CalendarioProps = {
 
 /** Grilla mensual en escritorio y lista de días con piezas en el celular. */
 export function CalendarioMes({ offset, dias, hoy, onAbrir, vacio }: CalendarioProps) {
+  const vista = useVistaCalendario()
+  const habiles = vista === 'habiles'
   const conPiezas = dias.filter((d) => d.piezas.length > 0)
+
+  const diasGrilla = habiles ? dias.filter((d) => d.diaSemana < 5) : dias
+  const offsetGrilla = habiles ? (diasGrilla[0]?.diaSemana ?? 0) : offset
+  const columnas = habiles ? DIAS_SEMANA.slice(0, 5) : DIAS_SEMANA
+  const piezasFinde = habiles
+    ? dias.filter((d) => d.diaSemana >= 5).reduce((n, d) => n + d.piezas.length, 0)
+    : 0
 
   return (
     <>
-      <div className="hidden md:block">
-        <div className="grid grid-cols-[repeat(5,minmax(0,1fr))_repeat(2,minmax(0,0.65fr))] gap-1.5">
-          {DIAS_SEMANA.map((d) => (
+      <div className="hidden flex-col gap-3 md:flex">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <SelectorVista vista={vista} />
+          {piezasFinde > 0 && (
+            <button
+              type="button"
+              onClick={() => setVistaCalendario('completa')}
+              className="rounded-full px-2 py-1 text-xs font-medium text-ui-texto2 underline-offset-4 transition-colors duration-200 hover:text-ui-texto hover:underline"
+            >
+              {plural(piezasFinde, 'pieza')} el fin de semana · ver semana completa
+            </button>
+          )}
+        </div>
+        <div
+          className={cn(
+            'grid gap-1.5',
+            habiles
+              ? 'grid-cols-5'
+              : 'grid-cols-[repeat(5,minmax(0,1fr))_repeat(2,minmax(0,0.65fr))]',
+          )}
+        >
+          {columnas.map((d) => (
             <div key={d} className="px-1 pb-1 text-[11px] font-semibold uppercase tracking-wide text-ui-texto2">
               {d}
             </div>
           ))}
-          {Array.from({ length: offset }, (_, i) => (
+          {Array.from({ length: offsetGrilla }, (_, i) => (
             <div key={`vacio-${i}`} aria-hidden />
           ))}
-          {dias.map((d) => {
+          {diasGrilla.map((d) => {
             const esHoy = d.fecha === hoy
             const finde = d.diaSemana >= 5
             return (
@@ -145,6 +174,38 @@ export function CalendarioMes({ offset, dias, hoy, onAbrir, vacio }: CalendarioP
         )}
       </div>
     </>
+  )
+}
+
+const OPCIONES_VISTA: { id: VistaCalendario; label: string }[] = [
+  { id: 'habiles', label: 'Días hábiles' },
+  { id: 'completa', label: 'Semana completa' },
+]
+
+function SelectorVista({ vista }: { vista: VistaCalendario }) {
+  return (
+    <div role="radiogroup" aria-label="Vista del calendario" className="flex rounded-full bg-ui-suave p-1">
+      {OPCIONES_VISTA.map((o) => {
+        const activa = o.id === vista
+        return (
+          <button
+            key={o.id}
+            type="button"
+            role="radio"
+            aria-checked={activa}
+            onClick={() => setVistaCalendario(o.id)}
+            className={cn(
+              'h-7 rounded-full px-3.5 text-[13px] transition-all duration-200',
+              activa
+                ? 'bg-ui-fondo font-bold text-ui-texto shadow-sm'
+                : 'font-medium text-ui-texto2 hover:bg-ui-fondo/60 hover:text-ui-texto',
+            )}
+          >
+            {o.label}
+          </button>
+        )
+      })}
+    </div>
   )
 }
 

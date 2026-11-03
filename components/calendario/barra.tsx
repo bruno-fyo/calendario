@@ -86,7 +86,7 @@ export function Barra({ pestana, empresa, rol, onCambiarPestana, onCambiarEmpres
                 className="flex h-9 items-center gap-2 rounded-full border border-ui-linea bg-ui-fondo px-4 text-[13px] font-medium text-ui-texto transition-all duration-200 hover:border-ui-texto2/50 hover:bg-ui-suave [&_svg]:transition-transform hover:[&_svg]:translate-y-0.5"
               >
                 <Download className="size-4" aria-hidden />
-                Carga masiva
+                Carga
               </button>
               <button
                 type="button"
