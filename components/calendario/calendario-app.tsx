@@ -20,6 +20,8 @@ import { FormularioPieza } from './pieza/formulario-pieza'
 import { ResumenMes } from './resumen/resumen-mes'
 import { RedesMes } from './redes/redes-mes'
 import { PrensaMes } from './prensa/prensa-mes'
+import { MailingMes } from './mailing/mailing-mes'
+import { EVENTOS_INICIALES, type Evento } from '@/lib/mailing'
 import { Cabecera } from './cabecera'
 import { Pie } from './pie'
 import { PestanaTitulo } from './pestana-titulo'
@@ -61,6 +63,7 @@ export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: stri
   const [pendientes, setPendientes] = useState<Pendiente[]>(PENDIENTES_INICIALES)
   const [piezas, setPiezas] = useState<Pieza[]>(PIEZAS)
   const [temasAlternativos, setTemasAlternativos] = useState<TemaAlternativo[]>(TEMAS_ALTERNATIVOS_INICIALES)
+  const [eventos, setEventos] = useState<Evento[]>(EVENTOS_INICIALES)
   const [abierta, setAbierta] = useState<Abierta>(null)
   const piezaAbierta = abierta?.modo === 'ficha' ? piezas.find((p) => p.id === abierta.id) : undefined
 
@@ -70,6 +73,8 @@ export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: stri
     const emp = empresa === 'amauta' ? 'amauta' : 'fyo'
     setAbierta({ modo: 'form', pieza: piezaNueva(emp, EJE_DE_PESTANA[pestana], mes), nueva: true })
   }, [empresa, pestana, mes])
+
+  const nuevoMail = useCallback((p: Pieza) => setAbierta({ modo: 'form', pieza: p, nueva: true }), [])
 
   function guardar(p: Pieza) {
     setPiezas((lista) => (lista.some((x) => x.id === p.id) ? lista.map((x) => (x.id === p.id ? p : x)) : [...lista, p]))
@@ -200,6 +205,17 @@ export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: stri
           onAbrir={abrirFicha}
           onAgregar={agregar}
         />
+      ) : pestana === 'mailing' ? (
+        <MailingMes
+          todas={piezas}
+          mes={mes}
+          empresa={empresa}
+          rol={rol}
+          eventos={eventos}
+          onCambiarEventos={setEventos}
+          onAbrir={abrirFicha}
+          onNuevoMail={nuevoMail}
+        />
       ) : (
         <PestanaTitulo pestana={pestana} mes={mes} empresa={empresa} />
       )}
@@ -225,6 +241,7 @@ export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: stri
           key={abierta.pieza.id}
           inicial={abierta.pieza}
           nueva={abierta.nueva}
+          eventos={eventos.map((e) => e.nombre)}
           onCancelar={() => setAbierta(abierta.volverA ? { modo: 'ficha', id: abierta.volverA } : null)}
           onGuardar={guardar}
         />

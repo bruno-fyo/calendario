@@ -56,6 +56,8 @@ export type Pieza = {
   fecha_envio?: string
   evento?: string
   origen?: string
+  /** Id de la pieza de la que sale este mail (p. ej. un posteo de LinkedIn). */
+  origen_id?: string
   responsable?: string
 }
 

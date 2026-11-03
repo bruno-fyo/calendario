@@ -33,11 +33,13 @@ type Props = {
   nueva: boolean
   onCancelar: () => void
   onGuardar: (p: Pieza) => void
-}
+  /** Nombres de los eventos cargados (incluye los dados de alta en la pestaña Mailing). */
+  eventos?: string[]
+  }
 
 const TIPOS_CONTENIDO_AMAUTA = ['Cultivando conocimientos', 'Informe', 'Webinar', 'Jornada']
 
-export function FormularioPieza({ inicial, nueva, onCancelar, onGuardar }: Props) {
+export function FormularioPieza({ inicial, nueva, onCancelar, onGuardar, eventos = [] }: Props) {
   const idTitulo = useId()
   const idForm = useId()
   const [p, setP] = useState<Pieza>(inicial)
@@ -283,7 +285,7 @@ export function FormularioPieza({ inicial, nueva, onCancelar, onGuardar }: Props
               <Fecha etiqueta="Fecha de envío" valor={p.fecha_envio} onCambiar={(v) => set('fecha_envio', v)} />
             </Fila>
             {p.tipo === 'Comunicación de evento' && (
-              <Selector etiqueta="Evento" valor={p.evento} opciones={EVENTOS.map((e) => e.nombre)} onCambiar={(v) => set('evento', v)} />
+              <Selector etiqueta="Evento" valor={p.evento} opciones={[...new Set([...eventos, ...EVENTOS.map((e) => e.nombre)])]} onCambiar={(v) => set('evento', v)} />
             )}
             <Texto etiqueta="Contenido de origen" valor={p.origen} onCambiar={(v) => set('origen', v)} />
           </>
