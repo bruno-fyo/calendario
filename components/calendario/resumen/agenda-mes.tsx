@@ -1,7 +1,7 @@
 'use client'
 
-import { useId, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { useId, useState, type ReactNode } from 'react'
+import { ChevronDown, Newspaper } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import {
   agendaDelMes,
@@ -11,6 +11,7 @@ import {
   nombreDia,
   NOMBRE_EMPRESA,
   plural,
+  type DiaAgenda,
   type EmpresaId,
   type Pieza,
 } from '@/lib/piezas'
@@ -21,7 +22,6 @@ type Props = { todas: Pieza[]; onAbrir: (p: Pieza) => void; mes: string; empresa
 
 export function AgendaMes({ todas, onAbrir, mes, empresas, hoy }: Props) {
   const { offset, dias } = agendaDelMes(todas, mes, empresas)
-  const conPiezas = dias.filter((d) => d.piezas.length > 0)
 
   return (
     <Seccion
@@ -31,8 +31,32 @@ export function AgendaMes({ todas, onAbrir, mes, empresas, hoy }: Props) {
       bajada="Publicaciones en redes y salidas en prensa, día por día."
       derecha={<Leyenda empresas={empresas} />}
     >
-      <Banners todas={todas} onAbrir={onAbrir} mes={mes} empresas={empresas} />
+      <Banners banners={bannersDelMes(todas, mes, empresas)} empresas={empresas} onAbrir={onAbrir} />
+      <CalendarioMes
+        offset={offset}
+        dias={dias}
+        hoy={hoy}
+        onAbrir={onAbrir}
+        vacio="No hay publicaciones ni salidas este mes."
+      />
+    </Seccion>
+  )
+}
 
+type CalendarioProps = {
+  offset: number
+  dias: DiaAgenda[]
+  hoy: string
+  onAbrir: (p: Pieza) => void
+  vacio: ReactNode
+}
+
+/** Grilla mensual en escritorio y lista de días con piezas en el celular. */
+export function CalendarioMes({ offset, dias, hoy, onAbrir, vacio }: CalendarioProps) {
+  const conPiezas = dias.filter((d) => d.piezas.length > 0)
+
+  return (
+    <>
       <div className="hidden md:block">
         <div className="grid grid-cols-[repeat(5,minmax(0,1fr))_repeat(2,minmax(0,0.65fr))] gap-1.5">
           {DIAS_SEMANA.map((d) => (
@@ -82,7 +106,7 @@ export function AgendaMes({ todas, onAbrir, mes, empresas, hoy }: Props) {
 
       <div className="md:hidden">
         {conPiezas.length === 0 ? (
-          <p className="rounded-[14px] bg-ui-suave p-4 text-sm text-ui-texto2">No hay publicaciones ni salidas este mes.</p>
+          <p className="rounded-[14px] bg-ui-suave p-4 text-sm text-ui-texto2">{vacio}</p>
         ) : (
           <ol className="flex flex-col gap-3">
             {conPiezas.map((d) => {
@@ -120,11 +144,13 @@ export function AgendaMes({ todas, onAbrir, mes, empresas, hoy }: Props) {
           </ol>
         )}
       </div>
-    </Seccion>
+    </>
   )
 }
 
-function Leyenda({ empresas }: { empresas: EmpresaId[] }) {
+type LeyendaProps = { empresas: EmpresaId[]; prensa?: boolean; redes?: boolean }
+
+export function Leyenda({ empresas, prensa = true, redes = true }: LeyendaProps) {
   return (
     <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ui-texto2" aria-label="Referencias">
       {empresas.includes('fyo') && (
@@ -139,30 +165,23 @@ function Leyenda({ empresas }: { empresas: EmpresaId[] }) {
           Amauta
         </li>
       )}
-      <li className="flex items-center gap-1.5">
-        <span aria-hidden className="h-3 w-4 rounded-sm border border-l-[3px] border-ui-linea border-l-ui bg-blanco" />
-        Prensa
-      </li>
-      <li>F = feed · S = story · F|S = ambos</li>
-      <li>LI LinkedIn · IG Instagram · FB Facebook</li>
+      {prensa && redes && (
+        <li className="flex items-center gap-1.5">
+          <span aria-hidden className="h-3 w-4 rounded-sm border border-l-[3px] border-ui-linea border-l-ui bg-blanco" />
+          Prensa
+        </li>
+      )}
+      {redes && <li>F = feed · S = story · F|S = ambos</li>}
+      {redes && <li>LI LinkedIn · IG Instagram · FB Facebook</li>}
     </ul>
   )
 }
 
-function Banners({
-  todas,
-  onAbrir,
-  mes,
-  empresas,
-}: {
-  todas: Pieza[]
-  onAbrir: (p: Pieza) => void
-  mes: string
-  empresas: EmpresaId[]
-}) {
+type BannersProps = { banners: Pieza[]; empresas: EmpresaId[]; onAbrir: (p: Pieza) => void }
+
+export function Banners({ banners, empresas, onAbrir }: BannersProps) {
   const [abierto, setAbierto] = useState(false)
   const idLista = useId()
-  const banners = bannersDelMes(todas, mes, empresas)
   if (banners.length === 0) return null
 
   const porEmpresa = empresas
@@ -178,13 +197,14 @@ function Banners({
         onClick={() => setAbierto((v) => !v)}
         className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 text-left text-sm"
       >
-        <span className="font-bold">Banners</span>
+        <Newspaper aria-hidden className="size-4 text-ui-texto2" />
+        <span className="font-bold uppercase tracking-wide">Banners</span>
         {porEmpresa.map((g) => (
-          <span key={g.empresa} className="text-ui-texto2">
+          <span key={g.empresa} className="rounded-full bg-ui-suave px-2.5 py-0.5 text-[12.5px] text-ui-texto2">
             {NOMBRE_EMPRESA[g.empresa]} · {plural(g.cantidad, 'medio')}
           </span>
         ))}
-        <span className="ml-auto flex items-center gap-1 text-[13px] font-medium text-ui">
+        <span className="ml-auto flex items-center gap-1 text-[13px] font-medium text-ui-texto2">
           {abierto ? 'Ocultar' : 'Ver en qué medios'}
           <ChevronDown aria-hidden className={cn('size-4 transition-transform', abierto && 'rotate-180')} />
         </span>

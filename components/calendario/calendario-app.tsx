@@ -18,6 +18,8 @@ import { Barra } from './barra'
 import { FichaPieza } from './pieza/ficha-pieza'
 import { FormularioPieza } from './pieza/formulario-pieza'
 import { ResumenMes } from './resumen/resumen-mes'
+import { RedesMes } from './redes/redes-mes'
+import { PrensaMes } from './prensa/prensa-mes'
 import { Cabecera } from './cabecera'
 import { Pie } from './pie'
 import { PestanaTitulo } from './pestana-titulo'
@@ -184,6 +186,19 @@ export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: stri
           onCambiarTemas={setTemasAlternativos}
           onAbrir={abrirFicha}
           onActualizar={actualizar}
+        />
+      ) : pestana === 'redes' ? (
+        <RedesMes key={empresa} todas={piezas} mes={mes} empresa={empresa} hoy={hoy} onAbrir={abrirFicha} />
+      ) : pestana === 'prensa' ? (
+        <PrensaMes
+          key={empresa}
+          todas={piezas}
+          mes={mes}
+          empresa={empresa}
+          hoy={hoy}
+          rol={rol}
+          onAbrir={abrirFicha}
+          onAgregar={agregar}
         />
       ) : (
         <PestanaTitulo pestana={pestana} mes={mes} empresa={empresa} />

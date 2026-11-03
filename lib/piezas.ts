@@ -138,13 +138,14 @@ export function agendaDelMes(
   lista: Pieza[],
   mes: string,
   empresas: EmpresaId[],
+  filtro: (p: Pieza) => boolean = () => true,
 ): { offset: number; dias: DiaAgenda[] } {
   const [anio, m] = mes.split('-').map(Number)
   const cantidad = new Date(Date.UTC(anio, m, 0)).getUTCDate()
   const offset = (new Date(Date.UTC(anio, m - 1, 1)).getUTCDay() + 6) % 7
 
   const piezas = piezasDelMes(lista, mes, empresas)
-    .filter((p) => (p.eje === 'rrss' || p.eje === 'prensa') && !esBanner(p) && p.fecha)
+    .filter((p) => (p.eje === 'rrss' || p.eje === 'prensa') && !esBanner(p) && p.fecha && filtro(p))
     .sort((a, b) => {
       if (a.eje !== b.eje) return a.eje === 'rrss' ? -1 : 1
       if (a.empresa !== b.empresa) return a.empresa === 'fyo' ? -1 : 1
@@ -165,12 +166,18 @@ export function agendaDelMes(
   return { offset, dias }
 }
 
-export function bannersDelMes(lista: Pieza[], mes: string, empresas: EmpresaId[]): Pieza[] {
+export function bannersDelMes(
+  lista: Pieza[],
+  mes: string,
+  empresas: EmpresaId[],
+  filtro: (p: Pieza) => boolean = () => true,
+): Pieza[] {
   const inicio = `${mes}-01`
   const fin = `${mes}-31`
   return lista.filter(
     (p) =>
       esBanner(p) &&
+      filtro(p) &&
       cuenta(p) &&
       empresas.includes(p.empresa) &&
       (p.fecha ?? '') <= fin &&
