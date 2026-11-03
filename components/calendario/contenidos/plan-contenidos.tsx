@@ -12,6 +12,7 @@ import {
 } from '@/lib/contenidos'
 import { cuenta, type EmpresaId, type Pieza } from '@/lib/piezas'
 import { cn } from '@/lib/utils'
+import { claseEstado } from '../pieza/estado'
 import { EtiquetaEjemplo, Seccion } from '../resumen/seccion'
 
 type Props = {
@@ -35,7 +36,12 @@ function Rotulo({ punto, texto }: { punto: string; texto: string }) {
 
 function PildoraEstado({ texto }: { texto: string }) {
   return (
-    <span className="inline-flex h-5 items-center rounded-full bg-ui-suave px-2 text-[10px] font-semibold text-ui-texto">
+    <span
+      className={cn(
+        'inline-flex h-5 items-center rounded-full px-2 text-[10px] font-semibold',
+        claseEstado(texto, 'bg-ui-suave text-ui-texto'),
+      )}
+    >
       {texto}
     </span>
   )
@@ -81,7 +87,12 @@ function TarjetaAmauta({ p, onAbrir }: { p: Pieza; onAbrir: (p: Pieza) => void }
         {p.tema || 'A definir'}
       </span>
       <span className="flex flex-wrap items-center gap-1">
-        <span className="inline-flex h-5 items-center rounded-full bg-am-suave px-2 text-[10px] font-semibold text-am-tierra">
+          <span
+            className={cn(
+              'inline-flex h-5 items-center rounded-full px-2 text-[10px] font-semibold',
+              claseEstado(p.estado, 'bg-am-suave text-am-tierra'),
+            )}
+          >
           {p.estado || 'A definir'}
         </span>
         {p.es_ejemplo && <EtiquetaEjemplo />}

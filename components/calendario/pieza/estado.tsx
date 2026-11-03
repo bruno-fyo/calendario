@@ -6,12 +6,16 @@ const CLASE_ESTADO: Record<string, string> = {
   Descartado: 'bg-error-bg text-error',
 }
 
+export function claseEstado(estado: string | undefined, porDefecto = 'bg-plan-bg text-plan') {
+  return CLASE_ESTADO[estado ?? ''] ?? porDefecto
+}
+
 export function EstadoPieza({ estado }: { estado?: string }) {
   return (
     <span
       className={cn(
         'inline-flex h-5 items-center rounded-full px-2 text-[11.5px] font-semibold',
-        CLASE_ESTADO[estado ?? ''] ?? 'bg-plan-bg text-plan',
+        claseEstado(estado),
       )}
     >
       {estado || 'A definir'}
