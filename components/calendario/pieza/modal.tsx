@@ -81,7 +81,7 @@ export function Modal({ empresa, titulo, idTitulo, onCerrar, children, pie }: Pr
             data-autofocus
             onClick={onCerrar}
             aria-label="Cerrar"
-            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-ui-suave text-ui-texto transition-colors hover:bg-ui-linea"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-ui-suave text-ui-texto transition-all duration-200 hover:bg-ui-linea"
           >
             <X aria-hidden className="size-4" />
           </button>

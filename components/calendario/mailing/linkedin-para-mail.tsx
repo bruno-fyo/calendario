@@ -35,12 +35,12 @@ export function LinkedInParaMail({ todas, empresas, mes, rol, onAbrir, onNuevoMa
           {posteos.map((p) => {
             const mail = mailDelPosteo(todas, p)
             return (
-              <li key={p.id} className="flex items-center justify-between gap-4 rounded-[10px] bg-ui-suave px-3 py-2.5">
-                <button type="button" onClick={() => onAbrir(p)} className="flex min-w-0 flex-col text-left hover:underline">
+              <li key={p.id} className="flex items-center justify-between gap-4 rounded-[10px] border border-transparent bg-ui-suave px-3 py-2.5 transition-all duration-200 hover:border-ui-linea hover:shadow-sm">
+                <button type="button" onClick={() => onAbrir(p)} className="group flex min-w-0 flex-col text-left">
                   <span className="text-xs text-ui-texto2">
                     {[NOMBRE_EMPRESA[p.empresa], fechaLarga(p.fecha), p.eje_com].filter(Boolean).join(' · ')}
                   </span>
-                  <span className="text-pretty text-sm">{p.tema || 'Publicación sin título'}</span>
+                  <span className="text-pretty text-sm font-medium underline-offset-2 group-hover:underline">{p.tema || 'Publicación sin título'}</span>
                 </button>
                 {mail ? (
                   <button
@@ -55,7 +55,7 @@ export function LinkedInParaMail({ todas, empresas, mes, rol, onAbrir, onNuevoMa
                     <button
                       type="button"
                       onClick={() => onNuevoMail(mailDesdePosteo(p))}
-                      className="inline-flex h-8 shrink-0 items-center rounded-full border border-ui-texto/40 bg-ui-fondo px-3 text-[12.5px] font-medium transition-colors hover:bg-ui-suave"
+                      className="inline-flex h-8 shrink-0 items-center rounded-full border border-ui-texto/40 bg-ui-fondo px-3 text-[12.5px] font-medium transition-all duration-200 hover:bg-ui-suave"
                     >
                       Usar en un mail
                     </button>

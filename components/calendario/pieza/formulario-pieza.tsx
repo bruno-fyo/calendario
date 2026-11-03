@@ -71,14 +71,14 @@ export function FormularioPieza({ inicial, nueva, onCancelar, onGuardar, eventos
       <button
         type="button"
         onClick={onCancelar}
-        className="flex h-10 items-center rounded-full border border-ui-linea px-5 text-sm transition-colors hover:bg-ui-suave"
+        className="flex h-10 items-center rounded-full border border-ui-linea px-5 text-sm transition-all duration-200 hover:bg-ui-suave"
       >
         Cancelar
       </button>
       <button
         type="submit"
         form={idForm}
-        className="flex h-10 items-center rounded-full bg-ui-marca px-5 text-sm font-semibold text-ui-marca-tx transition-opacity hover:opacity-90"
+        className="flex h-10 items-center rounded-full bg-ui-marca px-5 text-sm font-semibold text-ui-marca-tx transition-all duration-200 hover:opacity-90"
       >
         Guardar
       </button>
@@ -481,7 +481,7 @@ function Chips({
             <label
               key={o}
               className={cn(
-                'flex h-9 cursor-pointer items-center gap-2 rounded-full border px-3.5 text-[13px] transition-colors',
+                'flex h-9 cursor-pointer items-center gap-2 rounded-full border px-3.5 text-[13px] transition-all duration-200',
                 activo ? 'border-ui-marca bg-ui-suave font-medium' : 'border-ui-linea hover:bg-ui-suave',
               )}
             >

@@ -26,7 +26,7 @@ export function SelectorRol({ rol, onCambiar }: { rol: Rol; onCambiar: (r: Rol) 
                 aria-checked={rol === r.id}
                 onClick={() => onCambiar(r.id)}
                 className={cn(
-                  'h-6 rounded-full px-3 text-xs transition-colors',
+                  'h-6 rounded-full px-3 text-xs transition-all duration-200',
                   rol === r.id ? 'bg-blanco font-semibold text-noche' : 'text-blanco/80 hover:text-blanco',
                 )}
               >

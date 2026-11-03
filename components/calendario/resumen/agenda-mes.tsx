@@ -75,8 +75,8 @@ export function CalendarioMes({ offset, dias, hoy, onAbrir, vacio }: CalendarioP
                 key={d.fecha}
                 aria-label={`${nombreDia(d.fecha)} ${d.dia}${esHoy ? ', hoy' : ''}${d.feriado ? `, feriado: ${d.feriado}` : ''}`}
                 className={cn(
-                  'flex min-h-[118px] flex-col gap-1.5 rounded-[9px] p-1.5',
-                  finde ? 'bg-ui-suave' : 'border border-ui-linea bg-ui-fondo',
+                  'flex min-h-[118px] flex-col gap-1.5 rounded-[9px] p-1.5 transition-colors duration-200',
+                  finde ? 'bg-ui-suave' : 'border border-ui-linea bg-ui-fondo hover:border-ui-texto2/30',
                   esHoy && 'border-2 border-ui',
                 )}
               >
@@ -215,7 +215,7 @@ export function Banners({ banners, empresas, onAbrir }: BannersProps) {
             <button
               type="button"
               onClick={() => onAbrir(b)}
-              className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 text-left text-[13px] transition-colors hover:bg-ui-suave"
+              className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 text-left text-[13px] transition-all duration-200 hover:bg-ui-suave"
             >
               <span className="w-16 shrink-0 font-semibold text-ui-texto2">{NOMBRE_EMPRESA[b.empresa]}</span>
               <span className="font-medium">{b.medio}</span>

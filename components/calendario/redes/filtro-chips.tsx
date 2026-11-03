@@ -24,10 +24,10 @@ export function FiltroChips({ etiqueta, opciones, valor, textoTodos, onCambiar }
             aria-pressed={activo}
             onClick={() => onCambiar(o)}
             className={cn(
-              'inline-flex h-8 items-center rounded-full border px-3.5 text-[13px] transition-colors',
+              'inline-flex h-8 items-center rounded-full border px-3.5 text-[13px] transition-all duration-200',
               activo
-                ? 'border-ui-marca bg-ui-marca font-semibold text-ui-marca-tx'
-                : 'border-ui-linea text-ui-texto hover:bg-ui-suave',
+                ? 'border-ui-marca bg-ui-marca font-semibold text-ui-marca-tx shadow-sm'
+                : 'border-ui-linea font-medium text-ui-texto hover:border-ui-texto2/50 hover:bg-ui-suave',
             )}
           >
             {o === TODOS ? textoTodos : o}

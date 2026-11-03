@@ -207,6 +207,32 @@ html {
     outline: 2px solid var(--ui, var(--fyo));
     outline-offset: 2px;
   }
+
+  /* Feedback de interacción común a toda la app */
+  button:not(:disabled),
+  a[href],
+  summary,
+  select,
+  label[for],
+  [role='tab'],
+  [role='radio'] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  button:not(:disabled):active {
+    transform: scale(0.97);
+  }
+  tbody tr {
+    transition: background-color 150ms ease;
+  }
+  tbody tr:hover > td {
+    background-color: color-mix(in srgb, var(--ui-suave) 60%, transparent);
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--ui-marca) 30%, transparent);
+  }
 }
 
 @utility fondo-cabecera {
@@ -261,6 +287,17 @@ html {
     padding: 8px 12px;
     font-size: 14px;
     color: var(--ui-texto);
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+  .campo:hover {
+    border-color: color-mix(in srgb, var(--ui-texto2) 45%, var(--ui-linea));
+  }
+  .campo:focus {
+    outline: none;
+    border-color: var(--ui);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui) 18%, transparent);
   }
   textarea.campo {
     line-height: 1.5;

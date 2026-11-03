@@ -30,7 +30,7 @@ export function Cuadrantes({ piezas, empresas, onIrA }: Props) {
               type="button"
               onClick={() => onIrA(c.pestana)}
               style={{ '--c': c.color, '--c-tx': c.texto } as CSSProperties}
-              className="flex h-full w-full flex-col gap-3 rounded-[14px] border border-t-[3px] border-ui-linea border-t-[var(--c)] bg-[color-mix(in_srgb,var(--c)_7%,var(--ui-fondo))] p-4 text-left transition-shadow hover:shadow-md md:p-5"
+              className="flex h-full w-full flex-col gap-3 rounded-[14px] border border-t-[3px] border-ui-linea border-t-[var(--c)] bg-[color-mix(in_srgb,var(--c)_7%,var(--ui-fondo))] p-4 text-left transition-all duration-200 hover:shadow-md md:p-5"
             >
               <span className="flex items-center gap-2.5">
                 <span

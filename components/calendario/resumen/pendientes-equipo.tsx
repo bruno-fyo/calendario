@@ -91,7 +91,7 @@ function ItemPendiente({
         onClick={onAvanzar}
         aria-label={`Estado: ${estado}.${editable ? ` Pasar a ${SIGUIENTE[estado]}.` : ''}`}
         className={cn(
-          'mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-[5px] border-[1.5px] transition-colors disabled:cursor-default',
+          'mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-[5px] border-[1.5px] transition-all duration-200 disabled:cursor-default',
           estado === 'Pendiente' && 'border-ui-linea bg-ui-fondo hover:border-ui',
           estado === 'En curso' && 'border-prod bg-prod-bg',
           hecho && 'border-ok bg-ok text-blanco',
@@ -115,7 +115,7 @@ function ItemPendiente({
           type="button"
           onClick={onQuitar}
           aria-label={`Quitar pendiente: ${pendiente.tarea}`}
-          className="flex size-6 shrink-0 items-center justify-center rounded-full text-ui-texto2 transition-colors hover:bg-ui-suave hover:text-ui-texto"
+          className="flex size-6 shrink-0 items-center justify-center rounded-full text-ui-texto2 transition-all duration-200 hover:bg-ui-suave hover:text-ui-texto"
         >
           <X aria-hidden className="size-3.5" />
         </button>
@@ -180,7 +180,7 @@ function AltaRapida({ onAgregar }: { onAgregar: (p: Pendiente) => void }) {
       <button
         type="submit"
         disabled={!tarea.trim()}
-        className="flex h-[42px] items-center justify-center gap-2 rounded-full bg-ui px-5 text-[13px] font-medium text-blanco transition-opacity hover:opacity-90 disabled:opacity-50"
+        className="flex h-[42px] items-center justify-center gap-2 rounded-full bg-ui px-5 text-[13px] font-medium text-blanco transition-all duration-200 hover:opacity-90 disabled:opacity-50"
       >
         <Plus aria-hidden className="size-4" />
         Agregar

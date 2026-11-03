@@ -46,10 +46,10 @@ export function Cabecera({ empresa, meses, mes, mesActual, onCambiarMes }: Props
                   aria-label={`${etiquetaLarga(m)}${m === mesActual ? ' (mes actual)' : ''}`}
                   onClick={() => onCambiarMes(m)}
                   className={cn(
-                    'flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-[13px] leading-5 transition-colors',
+                    'flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-[13px] leading-5 transition-all duration-200',
                     activo
-                      ? 'border-blanco bg-blanco text-carbon'
-                      : 'border-blanco/30 text-blanco hover:border-blanco/70 hover:bg-blanco/10',
+                      ? 'border-blanco bg-blanco font-semibold text-carbon shadow-sm'
+                      : 'border-blanco/30 font-medium text-blanco hover:-translate-y-px hover:border-blanco/70 hover:bg-blanco/10',
                   )}
                 >
                   {m === mesActual && <span aria-hidden className="size-1.5 rounded-full bg-rotulo" />}
@@ -64,7 +64,7 @@ export function Cabecera({ empresa, meses, mes, mesActual, onCambiarMes }: Props
               <button
                 type="button"
                 onClick={() => onCambiarMes(mesActual)}
-                className="hidden rounded-full border border-blanco/30 px-4 py-2 text-[13px] leading-5 hover:bg-blanco/10 sm:block"
+                className="hidden rounded-full border border-blanco/30 px-4 py-2 text-[13px] font-medium leading-5 transition-all duration-200 hover:border-blanco/70 hover:bg-blanco/10 sm:block"
               >
                 Mes actual
               </button>
@@ -74,7 +74,7 @@ export function Cabecera({ empresa, meses, mes, mesActual, onCambiarMes }: Props
               aria-label="Mes anterior"
               disabled={indice <= 0}
               onClick={() => onCambiarMes(meses[indice - 1])}
-              className="flex size-10 items-center justify-center rounded-full border border-blanco/30 hover:bg-blanco/10 disabled:opacity-40 disabled:hover:bg-transparent"
+              className="flex size-10 items-center justify-center rounded-full border border-blanco/30 transition-all duration-200 hover:border-blanco/70 hover:bg-blanco/10 disabled:opacity-40 disabled:hover:bg-transparent"
             >
               <ChevronLeft className="size-4" aria-hidden />
             </button>
@@ -83,7 +83,7 @@ export function Cabecera({ empresa, meses, mes, mesActual, onCambiarMes }: Props
               aria-label="Mes siguiente"
               disabled={indice >= meses.length - 1}
               onClick={() => onCambiarMes(meses[indice + 1])}
-              className="flex size-10 items-center justify-center rounded-full border border-blanco/30 hover:bg-blanco/10 disabled:opacity-40 disabled:hover:bg-transparent"
+              className="flex size-10 items-center justify-center rounded-full border border-blanco/30 transition-all duration-200 hover:border-blanco/70 hover:bg-blanco/10 disabled:opacity-40 disabled:hover:bg-transparent"
             >
               <ChevronRight className="size-4" aria-hidden />
             </button>

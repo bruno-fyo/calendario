@@ -37,7 +37,7 @@ export function MailsDelMes({ empresa, mails, onAbrir }: Props) {
                 <button
                   type="button"
                   onClick={() => onAbrir(p)}
-                  className="grid w-full gap-1.5 rounded-[10px] bg-ui-fondo px-4 py-3 text-left transition-colors hover:bg-ui-fondo/70 md:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)] md:gap-6"
+                  className="grid w-full gap-1.5 rounded-[10px] bg-ui-fondo px-4 py-3 text-left transition-all duration-200 hover:bg-ui-fondo/70 md:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)] md:gap-6"
                 >
                   <span className="text-[13px] font-semibold">{p.tipo ?? 'Mailing'}</span>
                   <span className="flex flex-col gap-1.5">

@@ -34,7 +34,7 @@ export function PiezaAgenda({ pieza, onAbrir }: { pieza: Pieza; onAbrir: (p: Pie
         type="button"
         onClick={() => onAbrir(pieza)}
         className={cn(
-          'flex w-full flex-col gap-0.5 rounded-md border border-l-[3px] px-2 py-1.5 text-left transition-shadow hover:shadow-md',
+          'flex w-full flex-col gap-0.5 rounded-md border border-l-[3px] px-2 py-1.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-ui-texto2/30 hover:shadow-md',
           prensa ? 'border-ui-linea bg-blanco' : am ? 'border-am-linea bg-am-crema' : 'border-niebla bg-niebla',
           prensa ? (am ? 'border-l-am-tierra' : 'border-l-petroleo') : am ? 'border-l-am-verde' : 'border-l-fyo',
           am ? 'text-am-tierra' : 'text-carbon',
@@ -46,7 +46,7 @@ export function PiezaAgenda({ pieza, onAbrir }: { pieza: Pieza; onAbrir: (p: Pie
         <span className="truncate">{metaPieza(pieza)}</span>
         {pieza.es_ejemplo && <EtiquetaEjemplo />}
       </span>
-      <span className="text-pretty text-[11.5px] font-medium leading-snug">{pieza.tema || 'A definir'}</span>
+      <span className="text-pretty text-[11.5px] font-semibold leading-snug">{pieza.tema || 'A definir'}</span>
       </button>
     </li>
   )

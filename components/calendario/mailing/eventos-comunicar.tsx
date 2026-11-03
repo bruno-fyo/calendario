@@ -99,7 +99,7 @@ export function EventosComunicar({
                       <button
                         type="button"
                         onClick={() => onNuevoMail(mailParaEvento(ev, empresaPorDefecto, mes))}
-                        className="inline-flex h-8 items-center rounded-full bg-ui-marca px-3.5 text-[13px] font-semibold text-ui-marca-tx transition-opacity hover:opacity-90"
+                        className="inline-flex h-8 items-center rounded-full bg-ui-marca px-3.5 text-[13px] font-semibold text-ui-marca-tx transition-all duration-200 hover:opacity-90"
                       >
                         Calendarizar envío
                       </button>
@@ -107,7 +107,7 @@ export function EventosComunicar({
                     <button
                       type="button"
                       onClick={() => onCambiarEventos(eventos.filter((x) => x.id !== ev.id))}
-                      className="inline-flex h-8 items-center rounded-full border border-ui-linea bg-ui-fondo px-3.5 text-[13px] font-medium transition-colors hover:bg-ui-suave"
+                      className="inline-flex h-8 items-center rounded-full border border-ui-linea bg-ui-fondo px-3.5 text-[13px] font-medium transition-all duration-200 hover:bg-ui-suave"
                       aria-label={`Quitar el evento ${ev.nombre}`}
                     >
                       Quitar
@@ -197,7 +197,7 @@ function AltaEvento({ empresaFija, onAgregar }: { empresaFija: EmpresaId | null;
       </select>
       <button
         type="submit"
-        className="inline-flex h-[42px] items-center justify-center rounded-full bg-ui-marca px-5 text-[13.5px] font-semibold text-ui-marca-tx transition-opacity hover:opacity-90"
+        className="inline-flex h-[42px] items-center justify-center rounded-full bg-ui-marca px-5 text-[13.5px] font-semibold text-ui-marca-tx transition-all duration-200 hover:opacity-90"
       >
         Agregar evento
       </button>

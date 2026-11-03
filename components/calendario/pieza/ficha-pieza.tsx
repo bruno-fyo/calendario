@@ -37,7 +37,7 @@ export function FichaPieza({ pieza, todas, rol, onCerrar, onEditar, onEliminar, 
         <button
           type="button"
           onClick={onEliminar}
-          className="flex h-10 items-center gap-2 rounded-full bg-error px-5 text-sm font-semibold text-blanco transition-opacity hover:opacity-90"
+          className="flex h-10 items-center gap-2 rounded-full bg-error px-5 text-sm font-semibold text-blanco transition-all duration-200 hover:opacity-90"
         >
           <Trash2 aria-hidden className="size-4" />
           Sí, eliminar
@@ -48,7 +48,7 @@ export function FichaPieza({ pieza, todas, rol, onCerrar, onEditar, onEliminar, 
         <button
           type="button"
           onClick={() => setConfirmar(true)}
-          className="flex h-10 items-center gap-2 rounded-full border border-error/40 px-5 text-sm text-error transition-colors hover:bg-error-bg"
+          className="flex h-10 items-center gap-2 rounded-full border border-error/40 px-5 text-sm text-error transition-all duration-200 hover:bg-error-bg"
         >
           <Trash2 aria-hidden className="size-4" />
           Eliminar
@@ -57,7 +57,7 @@ export function FichaPieza({ pieza, todas, rol, onCerrar, onEditar, onEliminar, 
         <button
           type="button"
           onClick={onEditar}
-          className="flex h-10 items-center gap-2 rounded-full bg-ui-marca px-5 text-sm font-semibold text-ui-marca-tx transition-opacity hover:opacity-90"
+          className="flex h-10 items-center gap-2 rounded-full bg-ui-marca px-5 text-sm font-semibold text-ui-marca-tx transition-all duration-200 hover:opacity-90"
         >
           <Pencil aria-hidden className="size-4" />
           Editar
@@ -100,7 +100,7 @@ function BotonSecundario({ onClick, children }: { onClick: () => void; children:
     <button
       type="button"
       onClick={onClick}
-      className="flex h-10 items-center rounded-full border border-ui-linea px-5 text-sm transition-colors hover:bg-ui-suave"
+      className="flex h-10 items-center rounded-full border border-ui-linea px-5 text-sm transition-all duration-200 hover:bg-ui-suave"
     >
       {children}
     </button>
@@ -143,7 +143,7 @@ function BotonCopiar({ texto, etiqueta }: { texto: string; etiqueta: string }) {
           setHecho(true)
           setTimeout(() => setHecho(false), 1800)
         }}
-        className="flex h-9 items-center rounded-full border border-ui-linea px-4 text-[13px] font-medium transition-colors hover:bg-ui-suave"
+        className="flex h-9 items-center rounded-full border border-ui-linea px-4 text-[13px] font-medium transition-all duration-200 hover:bg-ui-suave"
       >
         <span aria-live="polite">{hecho ? 'Copiado' : etiqueta}</span>
       </button>
@@ -185,7 +185,7 @@ function CopySugerido({ pieza }: { pieza: Pieza }) {
             aria-controls={`${idBase}-panel`}
             onClick={() => setActiva(p)}
             className={cn(
-              'h-8 rounded-full px-3.5 text-[13px] transition-colors',
+              'h-8 rounded-full px-3.5 text-[13px] transition-all duration-200',
               p === actual
                 ? 'bg-ui-marca font-semibold text-ui-marca-tx'
                 : 'border border-ui-linea text-ui-texto hover:bg-ui-suave',

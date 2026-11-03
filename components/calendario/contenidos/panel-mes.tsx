@@ -47,7 +47,7 @@ function TarjetaContenido({ p, onAbrir }: { p: Pieza; onAbrir: (p: Pieza) => voi
     <button
       type="button"
       onClick={() => onAbrir(p)}
-      className="flex w-full flex-col gap-2 rounded-[10px] bg-ui-fondo p-4 text-left transition-shadow hover:shadow-md sm:flex-row sm:gap-6"
+      className="flex w-full flex-col gap-2 rounded-[10px] bg-ui-fondo p-4 text-left transition-all duration-200 hover:shadow-md sm:flex-row sm:gap-6"
     >
       <span className="w-48 shrink-0 text-sm font-semibold">
         {p.tipo || 'Contenido'}
@@ -123,8 +123,8 @@ export function PanelFyo({ todas, mes, mesHoy, rol, onAbrir, onActualizar }: Pro
               <ul className="flex flex-col divide-y divide-ui-linea">
                 {alternativos.map((p) => (
                   <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 py-2.5">
-                    <button type="button" onClick={() => onAbrir(p)} className="flex min-w-0 flex-col text-left">
-                      <span className="text-sm font-medium hover:underline">{p.tema}</span>
+                    <button type="button" onClick={() => onAbrir(p)} className="group flex min-w-0 flex-col text-left">
+                      <span className="text-sm font-medium underline-offset-2 group-hover:underline">{p.tema}</span>
                       <span className="text-[12px] text-ui-texto2">
                         {[p.tipo, p.vertical, `Reserva de ${mesCapital(p.mes)}`].filter(Boolean).join(' · ')}
                       </span>

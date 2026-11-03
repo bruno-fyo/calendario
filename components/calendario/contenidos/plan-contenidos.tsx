@@ -52,7 +52,7 @@ function TarjetaAmauta({ p, onAbrir }: { p: Pieza; onAbrir: (p: Pieza) => void }
     <button
       type="button"
       onClick={() => onAbrir(p)}
-      className="flex w-full flex-col gap-1 rounded-[8px] border border-l-[3px] border-ui-linea border-l-am-verde bg-ui-fondo p-2 text-left transition-shadow hover:shadow-md"
+      className="flex w-full flex-col gap-1 rounded-[8px] border border-l-[3px] border-ui-linea border-l-am-verde bg-ui-fondo p-2 text-left transition-all duration-200 hover:shadow-md"
     >
       <span className="text-[12px] font-semibold leading-snug">{p.tema || 'A definir'}</span>
       <span className="text-[11px] text-ui-texto2">Desarrolla: {p.persona || 'A definir'}</span>

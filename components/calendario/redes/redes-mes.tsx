@@ -85,7 +85,7 @@ export function RedesMes({ todas, mes, empresa, hoy, onAbrir }: Props) {
                   <tr
                     key={p.id}
                     onClick={() => onAbrir(p)}
-                    className="cursor-pointer border-t border-ui-linea align-top transition-colors hover:bg-ui-suave"
+                    className="cursor-pointer border-t border-ui-linea align-top transition-all duration-200 hover:bg-ui-suave"
                   >
                     <td className="whitespace-nowrap p-3">
                       <button

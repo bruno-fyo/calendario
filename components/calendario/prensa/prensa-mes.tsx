@@ -104,7 +104,7 @@ export function PrensaMes({ todas, mes, empresa, hoy, rol, onAbrir, onAgregar }:
               <button
                 type="button"
                 onClick={onAgregar}
-                className="inline-flex h-9 items-center rounded-full border border-ui-linea bg-ui-fondo px-4 text-[13.5px] font-medium transition-colors hover:bg-ui-suave"
+                className="inline-flex h-9 items-center rounded-full border border-ui-linea bg-ui-fondo px-4 text-[13.5px] font-medium transition-all duration-200 hover:bg-ui-suave"
               >
                 Agregar al calendario
               </button>
@@ -144,7 +144,7 @@ export function PrensaMes({ todas, mes, empresa, hoy, rol, onAbrir, onAgregar }:
                   <tr
                     key={p.id}
                     onClick={() => onAbrir(p)}
-                    className="cursor-pointer border-t border-ui-linea align-top transition-colors hover:bg-ui-suave"
+                    className="cursor-pointer border-t border-ui-linea align-top transition-all duration-200 hover:bg-ui-suave"
                   >
                     <td className="whitespace-nowrap p-3">
                       <button

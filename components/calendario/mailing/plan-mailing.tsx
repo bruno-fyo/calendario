@@ -68,7 +68,7 @@ export function PlanMailing({ todas, empresas, mes, onAbrir }: Props) {
                                   key={p.id}
                                   type="button"
                                   onClick={() => onAbrir(p)}
-                                  className="flex flex-col items-start gap-1.5 rounded-lg border border-ui-linea border-l-[3px] border-l-ui-marca bg-ui-fondo px-2 py-1.5 text-left text-ui-texto transition-colors hover:bg-ui-suave"
+                                  className="flex flex-col items-start gap-1.5 rounded-lg border border-ui-linea border-l-[3px] border-l-ui-marca bg-ui-fondo px-2 py-1.5 text-left text-ui-texto transition-all duration-200 hover:bg-ui-suave"
                                 >
                                   {esVacio(p.tema) ? (
                                     <em className="text-ui-texto2">A definir</em>

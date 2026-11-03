@@ -31,10 +31,10 @@ export function Barra({ pestana, empresa, rol, onCambiarPestana, onCambiarEmpres
                     aria-selected={activa}
                     onClick={() => onCambiarPestana(p.id)}
                     className={cn(
-                      'flex h-[52px] items-center border-b-[3px] px-3 text-sm transition-colors',
+                      'flex h-[52px] items-center border-b-[3px] px-3 text-sm transition-all duration-200',
                       activa
                         ? 'border-ui-marca font-bold text-ui-texto'
-                        : 'border-transparent text-ui-texto2 hover:text-ui-texto',
+                        : 'border-transparent font-medium text-ui-texto2 hover:border-ui-linea hover:text-ui-texto',
                     )}
                   >
                     {p.label}
@@ -57,8 +57,10 @@ export function Barra({ pestana, empresa, rol, onCambiarPestana, onCambiarEmpres
                   aria-checked={activa}
                   onClick={() => onCambiarEmpresa(e.id)}
                   className={cn(
-                    'h-7 rounded-full px-3.5 text-[13px] transition-colors',
-                    activa ? 'bg-ui-fondo font-bold text-ui-texto shadow-sm' : 'text-ui-texto2 hover:text-ui-texto',
+                    'h-7 rounded-full px-3.5 text-[13px] transition-all duration-200',
+                    activa
+                      ? 'bg-ui-fondo font-bold text-ui-texto shadow-sm'
+                      : 'font-medium text-ui-texto2 hover:bg-ui-fondo/60 hover:text-ui-texto',
                   )}
                 >
                   {e.label}
@@ -81,7 +83,7 @@ export function Barra({ pestana, empresa, rol, onCambiarPestana, onCambiarEmpres
             <>
               <button
                 type="button"
-                className="flex h-9 items-center gap-2 rounded-full border border-ui-linea bg-ui-fondo px-4 text-[13px] text-ui-texto transition-colors hover:bg-ui-suave"
+                className="flex h-9 items-center gap-2 rounded-full border border-ui-linea bg-ui-fondo px-4 text-[13px] font-medium text-ui-texto transition-all duration-200 hover:border-ui-texto2/50 hover:bg-ui-suave [&_svg]:transition-transform hover:[&_svg]:translate-y-0.5"
               >
                 <Download className="size-4" aria-hidden />
                 Carga masiva
@@ -89,7 +91,7 @@ export function Barra({ pestana, empresa, rol, onCambiarPestana, onCambiarEmpres
               <button
                 type="button"
                 onClick={onAgregar}
-                className="flex h-9 items-center gap-2 rounded-full bg-ui px-4 text-[13px] font-medium text-blanco transition-opacity hover:opacity-90"
+                className="flex h-9 items-center gap-2 rounded-full bg-ui px-4 text-[13px] font-semibold text-blanco shadow-sm transition-all duration-200 hover:-translate-y-px hover:shadow-md hover:brightness-110 [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:rotate-90"
               >
                 <Plus className="size-4" aria-hidden />
                 Agregar
