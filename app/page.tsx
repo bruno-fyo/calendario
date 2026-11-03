@@ -1,15 +1,21 @@
 import { Suspense } from 'react'
 import { connection } from 'next/server'
+import { redirect } from 'next/navigation'
 import { CalendarioApp } from '@/components/calendario/calendario-app'
-import { mesDeHoy } from '@/lib/calendario'
+import { diaDeHoy } from '@/lib/calendario'
+import { usuarioActual } from '@/lib/sesion'
+import { modoPrueba } from '@/lib/sesion-firma'
 
 export default async function Page() {
   await connection()
-  const mesActual = mesDeHoy()
+  const hoy = diaDeHoy()
+  const prueba = modoPrueba()
+  const usuario = await usuarioActual()
+  if (!prueba && !usuario) redirect('/login')
 
   return (
     <Suspense>
-      <CalendarioApp mesActual={mesActual} />
+      <CalendarioApp hoy={hoy} mesActual={hoy.slice(0, 7)} usuario={usuario} modoPrueba={prueba} />
     </Suspense>
   )
 }

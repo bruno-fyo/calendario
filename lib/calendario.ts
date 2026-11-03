@@ -64,16 +64,21 @@ export function mesesFiscales(): string[] {
   return lista
 }
 
-/** Mes actual (AAAA-MM) en la zona horaria de Argentina, sin depender del reloj del navegador. */
-export function mesDeHoy(hoy = new Date()): string {
+/** Día de hoy (AAAA-MM-DD) en la zona horaria de Argentina, sin depender del reloj del navegador. */
+export function diaDeHoy(hoy = new Date()): string {
   const partesFecha = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Argentina/Buenos_Aires',
     year: 'numeric',
     month: '2-digit',
+    day: '2-digit',
   }).formatToParts(hoy)
-  const anio = partesFecha.find((p) => p.type === 'year')?.value
-  const mes = partesFecha.find((p) => p.type === 'month')?.value
-  return `${anio}-${mes}`
+  const valor = (tipo: string) => partesFecha.find((p) => p.type === tipo)?.value
+  return `${valor('year')}-${valor('month')}-${valor('day')}`
+}
+
+/** Mes actual (AAAA-MM) en la zona horaria de Argentina. */
+export function mesDeHoy(hoy = new Date()): string {
+  return diaDeHoy(hoy).slice(0, 7)
 }
 
 /** "nov 26" */

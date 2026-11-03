@@ -10,16 +10,46 @@ import {
   type Pestana,
   type Rol,
 } from '@/lib/calendario'
+import { PENDIENTES_INICIALES, PIEZAS, type Eje, type EmpresaId, type Pendiente, type Pieza } from '@/lib/piezas'
+import { piezaNueva } from '@/lib/ficha'
+import { TEMAS_ALTERNATIVOS_INICIALES, type TemaAlternativo } from '@/lib/contenidos'
+import { ContenidosMes } from './contenidos/contenidos-mes'
 import { Barra } from './barra'
+import { FichaPieza } from './pieza/ficha-pieza'
+import { FormularioPieza } from './pieza/formulario-pieza'
+import { ResumenMes } from './resumen/resumen-mes'
+import { RedesMes } from './redes/redes-mes'
+import { PrensaMes } from './prensa/prensa-mes'
+import { MailingMes } from './mailing/mailing-mes'
+import { EVENTOS_INICIALES, type Evento } from '@/lib/mailing'
+import { CONFIG_INICIAL, EQUIPO_INICIAL, type ConfigAvisos, type Miembro } from '@/lib/avisos'
+import { PanelAvisos } from './avisos/panel-avisos'
+import { CargarMes } from './carga/cargar-mes'
 import { Cabecera } from './cabecera'
 import { Pie } from './pie'
 import { PestanaTitulo } from './pestana-titulo'
-import { SelectorRol } from './selector-rol'
+import { BarraUsuario } from './selector-rol'
+import { EQUIPO_GRUPO, personaPorEmail, usuarioDe, type Usuario } from '@/lib/equipo'
 
 const CLAVE_EMPRESA = 'calendario:empresa'
-const CLAVE_ROL = 'calendario:rol'
+const CLAVE_PERSONA = 'calendario:persona'
 
-export function CalendarioApp({ mesActual }: { mesActual: string }) {
+const EJE_DE_PESTANA: Record<Pestana, Eje> = {
+  resumen: 'rrss',
+  contenidos: 'contenidos',
+  redes: 'rrss',
+  prensa: 'prensa',
+  mailing: 'mailing',
+}
+
+type Abierta =
+  | { modo: 'ficha'; id: string }
+  | { modo: 'form'; pieza: Pieza; nueva: boolean; volverA?: string }
+  | null
+
+type PropsApp = { hoy: string; mesActual: string; usuario: Usuario | null; modoPrueba: boolean }
+
+export function CalendarioApp({ hoy, mesActual, usuario, modoPrueba }: PropsApp) {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -35,13 +65,80 @@ export function CalendarioApp({ mesActual }: { mesActual: string }) {
 
   const [empresaGuardada, setEmpresaGuardada] = useState<Empresa>('todas')
   const empresa: Empresa = esEmpresa(paramEmpresa) ? paramEmpresa : empresaGuardada
-  const [rol, setRol] = useState<Rol>('editor')
+  const [emailPrueba, setEmailPrueba] = useState(EQUIPO_GRUPO.find((p) => p.editor)!.email)
+  const yo: Usuario =
+    !modoPrueba && usuario ? usuario : usuarioDe(personaPorEmail(emailPrueba) ?? EQUIPO_GRUPO[0])
+  const rol: Rol = yo.rol
+  const [pendientes, setPendientes] = useState<Pendiente[]>(PENDIENTES_INICIALES)
+  const [piezas, setPiezas] = useState<Pieza[]>(PIEZAS)
+  const [temasAlternativos, setTemasAlternativos] = useState<TemaAlternativo[]>(TEMAS_ALTERNATIVOS_INICIALES)
+  const [eventos, setEventos] = useState<Evento[]>(EVENTOS_INICIALES)
+  const [abierta, setAbierta] = useState<Abierta>(null)
+  const [equipo, setEquipo] = useState<Miembro[]>(EQUIPO_INICIAL)
+  const [configAvisos, setConfigAvisos] = useState<ConfigAvisos>(CONFIG_INICIAL)
+  const [avisosAbierto, setAvisosAbierto] = useState(false)
+  const [cargaAbierta, setCargaAbierta] = useState(false)
+  const datosAvisos = useMemo(() => ({ piezas, pendientes }), [piezas, pendientes])
+  const piezaAbierta = abierta?.modo === 'ficha' ? piezas.find((p) => p.id === abierta.id) : undefined
+
+  const abrirFicha = useCallback((p: Pieza) => setAbierta({ modo: 'ficha', id: p.id }), [])
+
+  const agregar = useCallback(() => {
+    const emp = empresa === 'amauta' ? 'amauta' : 'fyo'
+    setAbierta({ modo: 'form', pieza: piezaNueva(emp, EJE_DE_PESTANA[pestana], mes), nueva: true })
+  }, [empresa, pestana, mes])
+
+  const nuevoMail = useCallback((p: Pieza) => setAbierta({ modo: 'form', pieza: p, nueva: true }), [])
+
+  function guardar(p: Pieza) {
+    setPiezas((lista) => (lista.some((x) => x.id === p.id) ? lista.map((x) => (x.id === p.id ? p : x)) : [...lista, p]))
+    setAbierta({ modo: 'ficha', id: p.id })
+  }
+
+  function cargarMes(emp: EmpresaId, mesCarga: string, nuevas: Pieza[]) {
+    setPiezas((lista) => [
+      ...lista.filter((x) => !(x.empresa === emp && x.mes === mesCarga && x.eje === 'rrss')),
+      ...nuevas,
+    ])
+    setCargaAbierta(false)
+    setMes(mesCarga)
+    actualizarUrl({ tab: 'redes', emp })
+  }
+
+  function actualizar(p: Pieza) {
+    setPiezas((lista) => lista.map((x) => (x.id === p.id ? p : x)))
+  }
+
+  function eliminar(id: string) {
+    setPiezas((lista) => lista.filter((x) => x.id !== id))
+    setAbierta(null)
+  }
+
+  function seCae(p: Pieza) {
+    const nota = `Se cayó; se reemplaza por otra pieza del mismo mes.`
+    setPiezas((lista) =>
+      lista.map((x) =>
+        x.id === p.id
+          ? { ...x, estado: 'Descartado', observaciones: [x.observaciones, nota].filter(Boolean).join(' ') }
+          : x,
+      ),
+    )
+    const reemplazo: Pieza = {
+      ...piezaNueva(p.empresa, 'contenidos', p.mes),
+      tipo: p.tipo,
+      vertical: p.vertical,
+      plan_id: p.plan_id,
+      prioridad: p.prioridad,
+      observaciones: `Reemplaza a "${p.tema ?? p.tipo}".`,
+    }
+    setAbierta({ modo: 'form', pieza: reemplazo, nueva: true })
+  }
 
   useEffect(() => {
     const e = localStorage.getItem(CLAVE_EMPRESA)
     if (esEmpresa(e)) setEmpresaGuardada(e)
-    const r = localStorage.getItem(CLAVE_ROL)
-    if (r === 'editor' || r === 'lector') setRol(r)
+    const guardado = localStorage.getItem(CLAVE_PERSONA)
+    if (personaPorEmail(guardado)) setEmailPrueba(guardado!)
   }, [])
 
   const actualizarUrl = useCallback(
@@ -63,14 +160,22 @@ export function CalendarioApp({ mesActual }: { mesActual: string }) {
     [actualizarUrl],
   )
 
-  const cambiarRol = useCallback((r: Rol) => {
-    setRol(r)
-    localStorage.setItem(CLAVE_ROL, r)
+  const irAPestana = useCallback(
+    (p: Pestana) => {
+      actualizarUrl({ tab: p })
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    },
+    [actualizarUrl],
+  )
+
+  const cambiarPersona = useCallback((email: string) => {
+    setEmailPrueba(email)
+    localStorage.setItem(CLAVE_PERSONA, email)
   }, [])
 
   return (
     <div data-emp={empresa} className="flex min-h-dvh flex-col bg-ui-fondo font-sans text-ui-texto">
-      <SelectorRol rol={rol} onCambiar={cambiarRol} />
+      <BarraUsuario usuario={yo} modoPrueba={modoPrueba} onCambiarPersona={cambiarPersona} />
       <Cabecera
         empresa={empresa}
         meses={meses}
@@ -82,13 +187,115 @@ export function CalendarioApp({ mesActual }: { mesActual: string }) {
         pestana={pestana}
         empresa={empresa}
         rol={rol}
-        onCambiarPestana={(p) => actualizarUrl({ tab: p })}
+        onCambiarPestana={irAPestana}
         onCambiarEmpresa={cambiarEmpresa}
+        onAgregar={agregar}
+        onAvisos={() => setAvisosAbierto(true)}
+        onCargarMes={() => setCargaAbierta(true)}
       />
       <main className="flex-1" role="tabpanel">
+        {pestana === 'resumen' ? (
+          <ResumenMes
+            todas={piezas}
+            onAbrir={abrirFicha}
+            mes={mes}
+            empresa={empresa}
+            hoy={hoy}
+            rol={rol}
+            pendientes={pendientes}
+            onCambiarPendientes={setPendientes}
+            onIrA={irAPestana}
+          />
+      ) : pestana === 'contenidos' ? (
+        <ContenidosMes
+          todas={piezas}
+          mes={mes}
+          mesHoy={mesActual}
+          empresa={empresa}
+          rol={rol}
+          temasAlternativos={temasAlternativos}
+          onCambiarTemas={setTemasAlternativos}
+          onAbrir={abrirFicha}
+          onActualizar={actualizar}
+        />
+      ) : pestana === 'redes' ? (
+        <RedesMes key={empresa} todas={piezas} mes={mes} empresa={empresa} hoy={hoy} onAbrir={abrirFicha} />
+      ) : pestana === 'prensa' ? (
+        <PrensaMes
+          key={empresa}
+          todas={piezas}
+          mes={mes}
+          empresa={empresa}
+          hoy={hoy}
+          rol={rol}
+          onAbrir={abrirFicha}
+          onAgregar={agregar}
+        />
+      ) : pestana === 'mailing' ? (
+        <MailingMes
+          todas={piezas}
+          mes={mes}
+          empresa={empresa}
+          rol={rol}
+          eventos={eventos}
+          onCambiarEventos={setEventos}
+          onAbrir={abrirFicha}
+          onNuevoMail={nuevoMail}
+        />
+      ) : (
         <PestanaTitulo pestana={pestana} mes={mes} empresa={empresa} />
+      )}
       </main>
       <Pie empresa={empresa} />
+
+      {cargaAbierta && rol === 'editor' && (
+        <CargarMes
+          piezas={piezas}
+          empresaInicial={empresa === 'amauta' ? 'amauta' : 'fyo'}
+          mesInicial={mes}
+          onConfirmar={cargarMes}
+          onCerrar={() => setCargaAbierta(false)}
+        />
+      )}
+
+      {avisosAbierto && (
+        <PanelAvisos
+          empresa={empresa === 'amauta' ? 'amauta' : 'fyo'}
+          hoy={hoy}
+          datos={datosAvisos}
+          equipo={equipo}
+          config={configAvisos}
+          onCambiarEquipo={setEquipo}
+          onCambiarConfig={setConfigAvisos}
+          onCerrar={() => setAvisosAbierto(false)}
+        />
+      )}
+
+      {piezaAbierta && (
+        <FichaPieza
+          key={piezaAbierta.id}
+          pieza={piezaAbierta}
+          todas={piezas}
+          rol={rol}
+          onCerrar={() => setAbierta(null)}
+          onEditar={() =>
+            setAbierta({ modo: 'form', pieza: piezaAbierta, nueva: false, volverA: piezaAbierta.id })
+          }
+          onEliminar={() => eliminar(piezaAbierta.id)}
+          onSeCae={() => seCae(piezaAbierta)}
+  onPublicar={() => actualizar({ ...piezaAbierta, estado: 'Publicado' })}
+        />
+      )}
+      {abierta?.modo === 'form' && (
+        <FormularioPieza
+          key={abierta.pieza.id}
+          inicial={abierta.pieza}
+          nueva={abierta.nueva}
+          eventos={eventos.map((e) => e.nombre)}
+          onCancelar={() => setAbierta(abierta.volverA ? { modo: 'ficha', id: abierta.volverA } : null)}
+          onGuardar={guardar}
+        />
+      )}
     </div>
   )
 }

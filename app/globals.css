@@ -20,6 +20,21 @@
   --color-ok-bg: var(--ok-bg);
   --color-plan: var(--plan);
   --color-plan-bg: var(--plan-bg);
+  --color-prod: var(--prod);
+  --color-prod-bg: var(--prod-bg);
+  --color-am-linea: var(--am-linea);
+  --color-am-suave: var(--am-suave);
+  --color-am-crema: var(--am-crema);
+  --color-am-texto2: var(--am-texto2);
+  --color-marcador: var(--marcador);
+  --color-error: var(--destructive);
+  --color-error-bg: var(--error-bg);
+  --color-ui-marca-tx: var(--ui-marca-tx);
+  --color-v-granos: var(--v-granos);
+  --color-v-insumos: var(--v-insumos);
+  --color-v-foods: var(--v-foods);
+  --color-v-capital: var(--v-capital);
+  --color-v-transversal: var(--v-transversal);
 
   /* Marca activa de la interfaz */
   --color-ui: var(--ui);
@@ -81,6 +96,7 @@
   --am-texto2: #5a5a5a;
   --am-linea: #e6dcd2;
   --am-suave: #ede6de;
+  --am-crema: #fbf7f4;
   --am-grad: radial-gradient(ellipse at 50% 35%, #7a5236 0%, #623b2a 35%, #1d1b16 100%);
 
   /* Estados */
@@ -88,6 +104,17 @@
   --ok-bg: #e3f4ec;
   --plan: #5b6b70;
   --plan-bg: #eef1f2;
+  --prod: #8a5f00;
+  --prod-bg: #fbf0d6;
+  --error-bg: #fdecea;
+  --marcador: #fff0a3;
+
+  /* Verticales de fyo */
+  --v-granos: #008eaa;
+  --v-insumos: #15d7df;
+  --v-foods: #8cc63f;
+  --v-capital: #0b4855;
+  --v-transversal: #d5dfe2;
 
   --f-fyo: var(--font-poppins), -apple-system, 'Segoe UI', sans-serif;
   --f-am: var(--font-titillium), 'Segoe UI', sans-serif;
@@ -106,10 +133,20 @@
   --ui-f: var(--f-fyo);
   --ui-f-tit: var(--f-fyo);
   --ui-marca: var(--fyo);
+  --ui-marca-tx: var(--blanco);
   --linea-ac: var(--fyo);
   --rotulo: var(--fyo-acento);
-  --fondo-cabecera: url('/images/fondo_fyo.jpg') center / cover no-repeat, var(--petroleo);
+  --fondo-cabecera: url('/images/fondo-fyo.png') center / cover no-repeat, var(--petroleo);
+  --c-contenidos: var(--petroleo);
+  --c-redes: var(--fyo);
+  --c-prensa: var(--fyo-acento);
+  --c-mailing: var(--noche);
+  --c-contenidos-tx: var(--blanco);
+  --c-redes-tx: var(--blanco);
+  --c-prensa-tx: var(--carbon);
+  --c-mailing-tx: var(--blanco);
 }
+
 
 /* Piel de Amauta */
 [data-emp='amauta'] {
@@ -122,9 +159,18 @@
   --ui-f: var(--f-am);
   --ui-f-tit: var(--f-am);
   --ui-marca: var(--am-verde);
+  --ui-marca-tx: var(--am-tierra);
   --linea-ac: var(--am-verde);
   --rotulo: var(--am-verde);
   --fondo-cabecera: var(--am-grad);
+  --c-contenidos: #623b2a;
+  --c-redes: #cedc00;
+  --c-prensa: #a0604a;
+  --c-mailing: #1d1b16;
+  --c-contenidos-tx: var(--am-blanco);
+  --c-redes-tx: var(--am-tierra);
+  --c-prensa-tx: var(--am-blanco);
+  --c-mailing-tx: var(--am-verde);
   letter-spacing: 0;
 }
 
@@ -168,6 +214,32 @@ html {
     outline: 2px solid var(--ui, var(--fyo));
     outline-offset: 2px;
   }
+
+  /* Feedback de interacción común a toda la app */
+  button:not(:disabled),
+  a[href],
+  summary,
+  select,
+  label[for],
+  [role='tab'],
+  [role='radio'] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  button:not(:disabled):active {
+    transform: scale(0.97);
+  }
+  tbody tr {
+    transition: background-color 150ms ease;
+  }
+  tbody tr:hover > td {
+    background-color: color-mix(in srgb, var(--ui-suave) 60%, transparent);
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--ui-marca) 30%, transparent);
+  }
 }
 
 @utility fondo-cabecera {
@@ -178,6 +250,69 @@ html {
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@layer components {
+  .titulo-seccion {
+    font-family: var(--ui-f-tit);
+    font-size: clamp(22px, 2.6vw, 28px);
+    line-height: 1.15;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  [data-emp='amauta'] .titulo-seccion {
+    font-weight: 300;
+  }
+  .titulo-seccion strong {
+    font-weight: 700;
+  }
+  .rotulo-grupo {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  [data-emp='amauta'] .rotulo-grupo {
+    letter-spacing: 0.12em;
+  }
+  .subtitulo-ficha {
+    font-family: var(--ui-f-tit);
+    font-size: 16px;
+    font-weight: 700;
+  }
+  [data-emp='amauta'] .subtitulo-ficha {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .campo {
+    width: 100%;
+    min-height: 42px;
+    border: 1px solid var(--ui-linea);
+    border-radius: 10px;
+    background: var(--ui-fondo);
+    padding: 8px 12px;
+    font-size: 14px;
+    color: var(--ui-texto);
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+  .campo:hover {
+    border-color: color-mix(in srgb, var(--ui-texto2) 45%, var(--ui-linea));
+  }
+  .campo:focus {
+    outline: none;
+    border-color: var(--ui);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui) 18%, transparent);
+  }
+  textarea.campo {
+    line-height: 1.5;
+    resize: vertical;
+  }
+  .campo::placeholder {
+    color: var(--ui-texto2);
+    opacity: 0.7;
   }
 }
 

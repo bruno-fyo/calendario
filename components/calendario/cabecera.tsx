@@ -16,8 +16,7 @@ type Props = {
 
 export function Cabecera({ empresa, meses, mes, mesActual, onCambiarMes }: Props) {
   const indice = meses.indexOf(mes)
-  const hayMesActual = meses.includes(mesActual)
-  const chipsRef = useRef<HTMLDivElement>(null)
+   const chipsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const chip = chipsRef.current?.querySelector<HTMLElement>('[aria-current="true"]')
@@ -26,7 +25,7 @@ export function Cabecera({ empresa, meses, mes, mesActual, onCambiarMes }: Props
 
   return (
     <header className="fondo-cabecera text-blanco">
-      <div className="mx-auto flex max-w-[1320px] flex-col gap-[clamp(22px,2.6vw,32px)] px-[var(--margen)] pt-[clamp(26px,3.4vw,40px)] pb-[clamp(22px,3vw,34px)]">
+      <div className="mx-auto flex max-w-[1320px] flex-col gap-[clamp(28px,3.6vw,48px)] px-[var(--margen)] pt-[clamp(36px,4.8vw,64px)] pb-[clamp(30px,4vw,52px)]">
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
           <Logos empresa={empresa} />
           <p className="rounded-lg border-[1.5px] border-rotulo px-4 py-[7px] text-xs font-semibold uppercase tracking-[0.12em]">
@@ -46,10 +45,10 @@ export function Cabecera({ empresa, meses, mes, mesActual, onCambiarMes }: Props
                   aria-label={`${etiquetaLarga(m)}${m === mesActual ? ' (mes actual)' : ''}`}
                   onClick={() => onCambiarMes(m)}
                   className={cn(
-                    'flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-[13px] leading-5 transition-colors',
+                    'flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-[13px] leading-5 transition-all duration-200',
                     activo
-                      ? 'border-blanco bg-blanco text-carbon'
-                      : 'border-blanco/30 text-blanco hover:border-blanco/70 hover:bg-blanco/10',
+                      ? 'border-blanco bg-blanco font-semibold text-carbon shadow-sm'
+                      : 'border-blanco/30 font-medium text-blanco hover:-translate-y-px hover:border-blanco/70 hover:bg-blanco/10',
                   )}
                 >
                   {m === mesActual && <span aria-hidden className="size-1.5 rounded-full bg-rotulo" />}
@@ -60,21 +59,13 @@ export function Cabecera({ empresa, meses, mes, mesActual, onCambiarMes }: Props
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            {hayMesActual && mes !== mesActual && (
-              <button
-                type="button"
-                onClick={() => onCambiarMes(mesActual)}
-                className="hidden rounded-full border border-blanco/30 px-4 py-2 text-[13px] leading-5 hover:bg-blanco/10 sm:block"
-              >
-                Mes actual
-              </button>
-            )}
+
             <button
               type="button"
               aria-label="Mes anterior"
               disabled={indice <= 0}
               onClick={() => onCambiarMes(meses[indice - 1])}
-              className="flex size-10 items-center justify-center rounded-full border border-blanco/30 hover:bg-blanco/10 disabled:opacity-40 disabled:hover:bg-transparent"
+              className="flex size-10 items-center justify-center rounded-full border border-blanco/30 transition-all duration-200 hover:border-blanco/70 hover:bg-blanco/10 disabled:opacity-40 disabled:hover:bg-transparent"
             >
               <ChevronLeft className="size-4" aria-hidden />
             </button>
@@ -83,7 +74,7 @@ export function Cabecera({ empresa, meses, mes, mesActual, onCambiarMes }: Props
               aria-label="Mes siguiente"
               disabled={indice >= meses.length - 1}
               onClick={() => onCambiarMes(meses[indice + 1])}
-              className="flex size-10 items-center justify-center rounded-full border border-blanco/30 hover:bg-blanco/10 disabled:opacity-40 disabled:hover:bg-transparent"
+              className="flex size-10 items-center justify-center rounded-full border border-blanco/30 transition-all duration-200 hover:border-blanco/70 hover:bg-blanco/10 disabled:opacity-40 disabled:hover:bg-transparent"
             >
               <ChevronRight className="size-4" aria-hidden />
             </button>
