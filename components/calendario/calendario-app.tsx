@@ -10,7 +10,9 @@ import {
   type Pestana,
   type Rol,
 } from '@/lib/calendario'
+import { PENDIENTES_INICIALES, type Pendiente } from '@/lib/piezas'
 import { Barra } from './barra'
+import { ResumenMes } from './resumen/resumen-mes'
 import { Cabecera } from './cabecera'
 import { Pie } from './pie'
 import { PestanaTitulo } from './pestana-titulo'
@@ -19,7 +21,7 @@ import { SelectorRol } from './selector-rol'
 const CLAVE_EMPRESA = 'calendario:empresa'
 const CLAVE_ROL = 'calendario:rol'
 
-export function CalendarioApp({ mesActual }: { mesActual: string }) {
+export function CalendarioApp({ hoy, mesActual }: { hoy: string; mesActual: string }) {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -36,6 +38,7 @@ export function CalendarioApp({ mesActual }: { mesActual: string }) {
   const [empresaGuardada, setEmpresaGuardada] = useState<Empresa>('todas')
   const empresa: Empresa = esEmpresa(paramEmpresa) ? paramEmpresa : empresaGuardada
   const [rol, setRol] = useState<Rol>('editor')
+  const [pendientes, setPendientes] = useState<Pendiente[]>(PENDIENTES_INICIALES)
 
   useEffect(() => {
     const e = localStorage.getItem(CLAVE_EMPRESA)
@@ -63,6 +66,14 @@ export function CalendarioApp({ mesActual }: { mesActual: string }) {
     [actualizarUrl],
   )
 
+  const irAPestana = useCallback(
+    (p: Pestana) => {
+      actualizarUrl({ tab: p })
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    },
+    [actualizarUrl],
+  )
+
   const cambiarRol = useCallback((r: Rol) => {
     setRol(r)
     localStorage.setItem(CLAVE_ROL, r)
@@ -82,11 +93,23 @@ export function CalendarioApp({ mesActual }: { mesActual: string }) {
         pestana={pestana}
         empresa={empresa}
         rol={rol}
-        onCambiarPestana={(p) => actualizarUrl({ tab: p })}
+        onCambiarPestana={irAPestana}
         onCambiarEmpresa={cambiarEmpresa}
       />
       <main className="flex-1" role="tabpanel">
-        <PestanaTitulo pestana={pestana} mes={mes} empresa={empresa} />
+        {pestana === 'resumen' ? (
+          <ResumenMes
+            mes={mes}
+            empresa={empresa}
+            hoy={hoy}
+            rol={rol}
+            pendientes={pendientes}
+            onCambiarPendientes={setPendientes}
+            onIrA={irAPestana}
+          />
+        ) : (
+          <PestanaTitulo pestana={pestana} mes={mes} empresa={empresa} />
+        )}
       </main>
       <Pie empresa={empresa} />
     </div>

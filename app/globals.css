@@ -20,6 +20,12 @@
   --color-ok-bg: var(--ok-bg);
   --color-plan: var(--plan);
   --color-plan-bg: var(--plan-bg);
+  --color-prod: var(--prod);
+  --color-prod-bg: var(--prod-bg);
+  --color-am-linea: var(--am-linea);
+  --color-am-suave: var(--am-suave);
+  --color-am-crema: var(--am-crema);
+  --color-am-texto2: var(--am-texto2);
 
   /* Marca activa de la interfaz */
   --color-ui: var(--ui);
@@ -81,6 +87,7 @@
   --am-texto2: #5a5a5a;
   --am-linea: #e6dcd2;
   --am-suave: #ede6de;
+  --am-crema: #fbf7f4;
   --am-grad: radial-gradient(ellipse at 50% 35%, #7a5236 0%, #623b2a 35%, #1d1b16 100%);
 
   /* Estados */
@@ -88,6 +95,8 @@
   --ok-bg: #e3f4ec;
   --plan: #5b6b70;
   --plan-bg: #eef1f2;
+  --prod: #8a5f00;
+  --prod-bg: #fbf0d6;
 
   --f-fyo: var(--font-poppins), -apple-system, 'Segoe UI', sans-serif;
   --f-am: var(--font-titillium), 'Segoe UI', sans-serif;
@@ -109,6 +118,11 @@
   --linea-ac: var(--fyo);
   --rotulo: var(--fyo-acento);
   --fondo-cabecera: url('/images/fondo_fyo.jpg') center / cover no-repeat, var(--petroleo);
+  --c-contenidos: #7c5cd6;
+  --c-redes: #008eaa;
+  --c-prensa: #e09b00;
+  --c-mailing: #22a06b;
+  --c-redes-tx: var(--blanco);
 }
 
 /* Piel de Amauta */
@@ -125,6 +139,11 @@
   --linea-ac: var(--am-verde);
   --rotulo: var(--am-verde);
   --fondo-cabecera: var(--am-grad);
+  --c-contenidos: #623b2a;
+  --c-redes: #cedc00;
+  --c-prensa: #a0604a;
+  --c-mailing: #9a9088;
+  --c-redes-tx: var(--am-tierra);
   letter-spacing: 0;
 }
 
@@ -178,6 +197,31 @@ html {
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@layer components {
+  .titulo-seccion {
+    font-family: var(--ui-f-tit);
+    font-size: clamp(22px, 2.6vw, 28px);
+    line-height: 1.15;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  [data-emp='amauta'] .titulo-seccion {
+    font-weight: 300;
+  }
+  .titulo-seccion strong {
+    font-weight: 700;
+  }
+  .rotulo-grupo {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  [data-emp='amauta'] .rotulo-grupo {
+    letter-spacing: 0.12em;
   }
 }
 
