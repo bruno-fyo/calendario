@@ -5,7 +5,6 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import {
   esEmpresa,
   esPestana,
-  mesDeHoy,
   mesesFiscales,
   type Empresa,
   type Pestana,
@@ -20,13 +19,12 @@ import { SelectorRol } from './selector-rol'
 const CLAVE_EMPRESA = 'calendario:empresa'
 const CLAVE_ROL = 'calendario:rol'
 
-export function CalendarioApp() {
+export function CalendarioApp({ mesActual }: { mesActual: string }) {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
 
   const meses = useMemo(() => mesesFiscales(), [])
-  const mesActual = useMemo(() => mesDeHoy(), [])
   const mesPorDefecto = meses.includes(mesActual) ? mesActual : meses[0]
 
   const paramPestana = searchParams.get('tab')
