@@ -10,9 +10,12 @@ import {
   type Pestana,
   type Rol,
 } from '@/lib/calendario'
-import { PENDIENTES_INICIALES, PIEZAS, type Eje, type EmpresaId, type Pendiente, type Pieza } from '@/lib/piezas'
+import type { Eje, EmpresaId, Pendiente, Pieza } from '@/lib/piezas'
 import { piezaNueva } from '@/lib/ficha'
-import { TEMAS_ALTERNATIVOS_INICIALES, type TemaAlternativo } from '@/lib/contenidos'
+import type { TemaAlternativo } from '@/lib/contenidos'
+import type { EstadoInicial } from '@/lib/estado-tipos'
+import { useGuardadoAutomatico } from './use-guardado-automatico'
+import { EstadoGuardado } from './estado-guardado'
 import { ContenidosMes } from './contenidos/contenidos-mes'
 import { Barra } from './barra'
 import { FichaPieza } from './pieza/ficha-pieza'
@@ -21,8 +24,8 @@ import { ResumenMes } from './resumen/resumen-mes'
 import { RedesMes } from './redes/redes-mes'
 import { PrensaMes } from './prensa/prensa-mes'
 import { MailingMes } from './mailing/mailing-mes'
-import { EVENTOS_INICIALES, type Evento } from '@/lib/mailing'
-import { CONFIG_INICIAL, EQUIPO_INICIAL, type ConfigAvisos, type Miembro } from '@/lib/avisos'
+import type { Evento } from '@/lib/mailing'
+import type { ConfigAvisos, Miembro } from '@/lib/avisos'
 import { PanelAvisos } from './avisos/panel-avisos'
 import { CargarMes } from './carga/cargar-mes'
 import { Cabecera } from './cabecera'
@@ -47,9 +50,15 @@ type Abierta =
   | { modo: 'form'; pieza: Pieza; nueva: boolean; volverA?: string }
   | null
 
-type PropsApp = { hoy: string; mesActual: string; usuario: Usuario | null; modoPrueba: boolean }
+type PropsApp = {
+  hoy: string
+  mesActual: string
+  usuario: Usuario | null
+  modoPrueba: boolean
+  inicial: EstadoInicial
+}
 
-export function CalendarioApp({ hoy, mesActual, usuario, modoPrueba }: PropsApp) {
+export function CalendarioApp({ hoy, mesActual, usuario, modoPrueba, inicial }: PropsApp) {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -69,13 +78,21 @@ export function CalendarioApp({ hoy, mesActual, usuario, modoPrueba }: PropsApp)
   const yo: Usuario =
     !modoPrueba && usuario ? usuario : usuarioDe(personaPorEmail(emailPrueba) ?? EQUIPO_GRUPO[0])
   const rol: Rol = yo.rol
-  const [pendientes, setPendientes] = useState<Pendiente[]>(PENDIENTES_INICIALES)
-  const [piezas, setPiezas] = useState<Pieza[]>(PIEZAS)
-  const [temasAlternativos, setTemasAlternativos] = useState<TemaAlternativo[]>(TEMAS_ALTERNATIVOS_INICIALES)
-  const [eventos, setEventos] = useState<Evento[]>(EVENTOS_INICIALES)
+  const [pendientes, setPendientes] = useState<Pendiente[]>(inicial.estado.pendientes)
+  const [piezas, setPiezas] = useState<Pieza[]>(inicial.estado.piezas)
+  const [temasAlternativos, setTemasAlternativos] = useState<TemaAlternativo[]>(inicial.estado.temasAlternativos)
+  const [eventos, setEventos] = useState<Evento[]>(inicial.estado.eventos)
   const [abierta, setAbierta] = useState<Abierta>(null)
-  const [equipo, setEquipo] = useState<Miembro[]>(EQUIPO_INICIAL)
-  const [configAvisos, setConfigAvisos] = useState<ConfigAvisos>(CONFIG_INICIAL)
+  const [equipo, setEquipo] = useState<Miembro[]>(inicial.estado.equipo)
+  const [configAvisos, setConfigAvisos] = useState<ConfigAvisos>(inicial.estado.config)
+  const guardado = useGuardadoAutomatico(
+    inicial,
+    rol === 'editor',
+    useMemo(
+      () => ({ piezas, pendientes, temasAlternativos, eventos, equipo, config: configAvisos }),
+      [piezas, pendientes, temasAlternativos, eventos, equipo, configAvisos],
+    ),
+  )
   const [avisosAbierto, setAvisosAbierto] = useState(false)
   const [cargaAbierta, setCargaAbierta] = useState(false)
   const datosAvisos = useMemo(() => ({ piezas, pendientes }), [piezas, pendientes])
@@ -247,6 +264,7 @@ export function CalendarioApp({ hoy, mesActual, usuario, modoPrueba }: PropsApp)
       )}
       </main>
       <Pie empresa={empresa} />
+      {guardado.visible && <EstadoGuardado estado={guardado.estado} detalle={guardado.detalle} />}
 
       {cargaAbierta && rol === 'editor' && (
         <CargarMes
