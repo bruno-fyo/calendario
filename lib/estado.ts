@@ -21,7 +21,7 @@ export function estadoDePrueba(): EstadoCalendario {
 
 function credenciales() {
   const url = process.env.SUPABASE_URL?.replace(/\/+$/, '')
-  const clave = process.env.SUPABASE_SERVICE_ROLE_KEY
+  const clave = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
   return url && clave ? { url, clave } : null
 }
 
@@ -36,7 +36,8 @@ async function pedir(ruta: string, init: RequestInit = {}) {
     cache: 'no-store',
     headers: {
       apikey: c.clave,
-      Authorization: `Bearer ${c.clave}`,
+      // Las claves nuevas (sb_secret_...) no son JWT y Supabase las rechaza en Authorization.
+      ...(c.clave.startsWith('eyJ') ? { Authorization: `Bearer ${c.clave}` } : {}),
       'Content-Type': 'application/json',
       Prefer: 'return=representation',
       ...init.headers,
