@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { LogoTinta } from '@/components/calendario/logos'
 import { usuarioActual } from '@/lib/sesion'
-import { destinoSeguro, loginConfigurado, modoPrueba } from '@/lib/sesion-firma'
+import { claveConfigurada, destinoSeguro, loginConfigurado, modoPrueba } from '@/lib/sesion-firma'
+import { LoginClave } from '@/components/calendario/login-clave'
 
 export const metadata: Metadata = { title: 'Ingresar · Calendario general fyo & Amauta' }
 
@@ -23,7 +24,8 @@ export default async function LoginPage({
   if (modoPrueba() || (await usuarioActual())) redirect(destinoSeguro(next))
 
   const configurado = loginConfigurado()
-  const mensaje = error ? ERRORES[error] : !configurado ? ERRORES.config : undefined
+  const conClave = claveConfigurada()
+  const mensaje = error ? ERRORES[error] : !configurado && !conClave ? ERRORES.config : undefined
   const href = `/auth/microsoft${next ? `?next=${encodeURIComponent(destinoSeguro(next))}` : ''}`
 
   return (
@@ -62,6 +64,15 @@ export default async function LoginPage({
             Ingresar con Microsoft
           </a>
         )}
+
+        {configurado && conClave && (
+          <div className="flex items-center gap-3 text-xs text-ui-texto2">
+            <span aria-hidden className="h-px flex-1 bg-ui-linea" />o con contraseña
+            <span aria-hidden className="h-px flex-1 bg-ui-linea" />
+          </div>
+        )}
+
+        {conClave && <LoginClave next={next ? destinoSeguro(next) : undefined} />}
       </div>
     </main>
   )
