@@ -1,16 +1,14 @@
 import 'server-only'
-import { CONFIG_INICIAL, EQUIPO_INICIAL, type ConfigAvisos, type DatosAvisos, type Miembro } from './avisos'
-import { PENDIENTES_INICIALES, PIEZAS } from './piezas'
+import type { ConfigAvisos, DatosAvisos, Miembro } from './avisos'
+import { leerEstado } from './estado'
 
-/**
- * Lo que lee el envío automático. Hoy sale de los datos de prueba y el equipo no tiene mails,
- * así que los crons no mandan nada. Cuando haya base, se reemplaza por las consultas.
- */
+/** Lo que lee el envío automático: lo guardado en la base (o los datos de prueba si no hay base). */
 export async function leerDatosAvisos(): Promise<{ datos: DatosAvisos; equipo: Miembro[]; config: ConfigAvisos }> {
+  const { estado } = await leerEstado()
   return {
-    datos: { piezas: PIEZAS, pendientes: PENDIENTES_INICIALES },
-    equipo: EQUIPO_INICIAL,
-    config: CONFIG_INICIAL,
+    datos: { piezas: estado.piezas, pendientes: estado.pendientes },
+    equipo: estado.equipo,
+    config: estado.config,
   }
 }
 

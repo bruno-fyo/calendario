@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from 'node:crypto'
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
 
 export const COOKIE_SESION = 'cal_sesion'
 export const COOKIE_PKCE = 'cal_pkce'
@@ -9,14 +9,30 @@ export function tenantLogin(): string {
 }
 export const DURACION_SESION_S = 60 * 60 * 12
 
+/** Sin AUTH_SECRET, firma con una clave derivada de la service role de Supabase (también secreta y solo del servidor). */
 function secreto(): string | undefined {
   const s = process.env.AUTH_SECRET
-  return s && s.length >= 32 ? s : undefined
+  if (s && s.length >= 32) return s
+  const base = process.env.SUPABASE_SERVICE_ROLE_KEY
+  return base ? createHash('sha256').update(`calendario-sesion:${base}`).digest('base64url') : undefined
 }
 
 export function loginConfigurado(): boolean {
   const { AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET } = process.env
   return Boolean(AZURE_TENANT_ID && AZURE_CLIENT_ID && AZURE_CLIENT_SECRET && secreto())
+}
+
+/** Ingreso temporal con contraseña (una para editores y otra para lectores) mientras no esté Microsoft. */
+export function claveConfigurada(): boolean {
+  return Boolean(process.env.CALENDARIO_CLAVE_EDITORES && process.env.CALENDARIO_CLAVE_LECTORES && secreto())
+}
+
+export function claveCorrecta(recibida: string, editor: boolean): boolean {
+  const esperada = editor ? process.env.CALENDARIO_CLAVE_EDITORES : process.env.CALENDARIO_CLAVE_LECTORES
+  if (!esperada) return false
+  const a = createHash('sha256').update(esperada).digest()
+  const b = createHash('sha256').update(recibida).digest()
+  return timingSafeEqual(a, b)
 }
 
 /** En el preview de v0 (desarrollo sin credenciales) se elige la persona a mano. Nunca en producción. */
