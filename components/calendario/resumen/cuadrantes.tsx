@@ -28,6 +28,10 @@ export function Cuadrantes({ piezas, empresas, onIrA }: Props) {
       {CUADRANTES.map((c) => {
         const delEje = piezas.filter((p) => p.eje === c.eje)
         const porEmpresa = empresas.map((e) => ({ e, n: delEje.filter((p) => p.empresa === e).length }))
+        const activas = delEje.filter((p) => p.estado !== 'Descartado').length
+        const publicadas = delEje.filter((p) => p.estado === 'Publicado').length
+        const pendientes = activas - publicadas
+        const avance = activas > 0 ? Math.round((publicadas / activas) * 100) : 0
         const Icono = c.icono
         return (
           <li key={c.eje}>
@@ -53,37 +57,56 @@ export function Cuadrantes({ piezas, empresas, onIrA }: Props) {
                 />
               </span>
 
-              <span className="flex items-baseline gap-2">
-                <span className="text-[40px] font-bold leading-none tracking-tight text-ui-texto">{delEje.length}</span>
-                <span className="text-[13px] font-medium text-ui-texto2">{delEje.length === 1 ? 'pieza' : 'piezas'}</span>
-              </span>
-
-              {conjunta ? (
-                <span className="mt-auto flex flex-col gap-2">
-                  <span aria-hidden className="flex h-1.5 w-full overflow-hidden rounded-full bg-ui-suave">
-                    {delEje.length > 0 &&
-                      porEmpresa.map(({ e, n }) =>
-                        n > 0 ? (
-                          <span
-                            key={e}
-                            className="h-full first:rounded-l-full last:rounded-r-full"
-                            style={{ width: `${(n / delEje.length) * 100}%`, background: COLOR_EMPRESA[e] }}
-                          />
-                        ) : null,
-                      )}
-                  </span>
-                  <span className="flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-ui-texto2">
+              <span className="flex items-end justify-between gap-3">
+                <span className="flex items-baseline gap-2">
+                  <span className="text-[40px] font-bold leading-none tracking-tight text-ui-texto">{delEje.length}</span>
+                  <span className="text-[13px] font-medium text-ui-texto2">{delEje.length === 1 ? 'pieza' : 'piezas'}</span>
+                </span>
+                {conjunta && delEje.length > 0 && (
+                  <span className="flex gap-1.5">
                     {porEmpresa.map(({ e, n }) => (
-                      <span key={e} className="flex items-center gap-1.5">
-                        <span aria-hidden className="size-2 rounded-full" style={{ background: COLOR_EMPRESA[e] }} />
+                      <span
+                        key={e}
+                        className="flex items-center gap-1.5 rounded-full bg-ui-suave px-2 py-0.5 text-[12px] text-ui-texto2"
+                      >
+                        <span aria-hidden className="size-1.5 rounded-full" style={{ background: COLOR_EMPRESA[e] }} />
                         {NOMBRE_EMPRESA[e]}
                         <strong className="font-bold text-ui-texto">{n}</strong>
                       </span>
                     ))}
                   </span>
-                </span>
+                )}
+              </span>
+
+              {delEje.length === 0 ? (
+                <span className="mt-auto text-[13px] text-ui-texto2">Sin piezas este mes</span>
               ) : (
-                <span aria-hidden className="mt-auto h-1 w-8 rounded-full bg-[var(--c)] transition-all duration-300 group-hover:w-14" />
+                <span className="mt-auto flex flex-col gap-2">
+                  <span className="flex items-baseline justify-between gap-2 text-[13px]">
+                    <span className="text-ui-texto2">
+                      <strong className="font-bold text-ui-texto">{publicadas}</strong> de {activas} publicadas
+                    </span>
+                    <span className="font-semibold tabular-nums text-ui-texto">{avance}%</span>
+                  </span>
+                  <span
+                    role="progressbar"
+                    aria-label={`Avance de publicación de ${c.label}`}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={avance}
+                    className="flex h-1.5 w-full overflow-hidden rounded-full bg-ui-suave"
+                  >
+                    <span
+                      className="h-full rounded-full bg-[var(--c)] transition-[width] duration-500"
+                      style={{ width: `${avance}%` }}
+                    />
+                  </span>
+                  {pendientes > 0 && (
+                    <span className="text-[12px] text-ui-texto2">
+                      {pendientes === 1 ? 'Falta 1' : `Faltan ${pendientes}`}
+                    </span>
+                  )}
+                </span>
               )}
               <span className="sr-only">{`Ir a ${c.label}`}</span>
             </button>
