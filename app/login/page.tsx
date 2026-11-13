@@ -29,7 +29,7 @@ export default async function LoginPage({
   const href = `/auth/microsoft${next ? `?next=${encodeURIComponent(destinoSeguro(next))}` : ''}`
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-ui-fondo px-6 font-sans text-ui-texto">
+    <main data-emp="fyo" className="flex min-h-dvh items-center justify-center bg-ui-fondo px-6 font-sans text-ui-texto">
       <div className="flex w-full max-w-sm flex-col gap-8">
         <div className="flex items-center gap-4">
           <LogoTinta empresa="fyo" alto={30} />
