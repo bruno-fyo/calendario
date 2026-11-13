@@ -4,7 +4,13 @@ import { useState, type FormEvent } from 'react'
 import { Check, Plus, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Rol } from '@/lib/calendario'
-import { AREAS_PENDIENTES, type EstadoPendiente, type Pendiente } from '@/lib/piezas'
+import {
+  AREAS_PENDIENTES,
+  EMPRESAS_PENDIENTE,
+  type EmpresaPendiente,
+  type EstadoPendiente,
+  type Pendiente,
+} from '@/lib/piezas'
 import { corta } from '@/lib/avisos'
 import { EQUIPO } from '@/lib/ficha'
 import { Seccion } from './seccion'
@@ -13,6 +19,46 @@ const SIGUIENTE: Record<EstadoPendiente, EstadoPendiente> = {
   Pendiente: 'En curso',
   'En curso': 'Hecho',
   Hecho: 'Pendiente',
+}
+
+const CICLO_EMPRESA: (EmpresaPendiente | undefined)[] = [undefined, 'fyo', 'amauta', 'ambas']
+
+function siguienteEmpresa(actual?: EmpresaPendiente) {
+  return CICLO_EMPRESA[(CICLO_EMPRESA.indexOf(actual) + 1) % CICLO_EMPRESA.length]
+}
+
+function PildoraEmpresa({
+  empresa,
+  editable,
+  onCambiar,
+}: {
+  empresa?: EmpresaPendiente
+  editable: boolean
+  onCambiar: () => void
+}) {
+  if (!empresa && !editable) return null
+  const label = EMPRESAS_PENDIENTE.find((e) => e.id === empresa)?.label ?? 'Marcar empresa'
+  const puntos = empresa === 'ambas' ? ['var(--fyo)', 'var(--am-tierra)'] : empresa === 'fyo' ? ['var(--fyo)'] : empresa === 'amauta' ? ['var(--am-tierra)'] : []
+  const clase = cn(
+    'inline-flex h-6 w-fit items-center gap-1.5 rounded-full border px-2.5 text-[11.5px] font-medium transition-all duration-200',
+    empresa ? 'border-ui-linea bg-ui-suave text-ui-texto' : 'border-dashed border-ui-linea text-ui-texto2',
+    editable && 'hover:border-ui',
+  )
+  const contenido = (
+    <>
+      {puntos.map((c) => (
+        <span key={c} aria-hidden className="size-1.5 rounded-full" style={{ background: c }} />
+      ))}
+      {label}
+    </>
+  )
+  if (!editable) return <span className={clase}>{contenido}</span>
+  const prox = EMPRESAS_PENDIENTE.find((e) => e.id === siguienteEmpresa(empresa))?.label ?? 'sin empresa'
+  return (
+    <button type="button" onClick={onCambiar} className={clase} aria-label={`Empresa: ${empresa ? label : 'sin marcar'}. Cambiar a ${prox}.`}>
+      {contenido}
+    </button>
+  )
 }
 
 type Props = {
@@ -30,6 +76,15 @@ export function PendientesEquipo({ pendientes, rol, hoy, onCambiar }: Props) {
   const avanzar = (id: string) =>
     onCambiar(pendientes.map((p) => (p.id === id ? { ...p, estado: SIGUIENTE[p.estado] } : p)))
   const quitar = (id: string) => onCambiar(pendientes.filter((p) => p.id !== id))
+  const cambiarEmpresa = (id: string) =>
+    onCambiar(
+      pendientes.map((p) => {
+        if (p.id !== id) return p
+        const { empresa, ...resto } = p
+        const nueva = siguienteEmpresa(empresa)
+        return nueva ? { ...resto, empresa: nueva } : resto
+      }),
+    )
 
   return (
     <Seccion
@@ -58,6 +113,7 @@ export function PendientesEquipo({ pendientes, rol, hoy, onCambiar }: Props) {
                       editable={esEditor}
                       onAvanzar={() => avanzar(p.id)}
                       onQuitar={() => quitar(p.id)}
+                      onCambiarEmpresa={() => cambiarEmpresa(p.id)}
                     />
                   ))}
               </ul>
@@ -79,12 +135,14 @@ function ItemPendiente({
   editable,
   onAvanzar,
   onQuitar,
+  onCambiarEmpresa,
 }: {
   pendiente: Pendiente
   hoy?: string
   editable: boolean
   onAvanzar: () => void
   onQuitar: () => void
+  onCambiarEmpresa: () => void
 }) {
   const { estado } = pendiente
   const hecho = estado === 'Hecho'
@@ -124,6 +182,9 @@ function ItemPendiente({
             </>
           )}
         </p>
+        <div className="pt-1">
+          <PildoraEmpresa empresa={pendiente.empresa} editable={editable} onCambiar={onCambiarEmpresa} />
+        </div>
       </div>
       {editable && (
         <button
@@ -144,6 +205,7 @@ function AltaRapida({ onAgregar }: { onAgregar: (p: Pendiente) => void }) {
   const [responsable, setResponsable] = useState('')
   const [area, setArea] = useState<string>(AREAS_PENDIENTES[0])
   const [vence, setVence] = useState('')
+  const [empresa, setEmpresa] = useState<EmpresaPendiente | ''>('')
 
   const enviar = (e: FormEvent) => {
     e.preventDefault()
@@ -156,6 +218,7 @@ function AltaRapida({ onAgregar }: { onAgregar: (p: Pendiente) => void }) {
       area,
       estado: 'Pendiente',
       ...(vence && { vence }),
+      ...(empresa && { empresa }),
     })
     setTarea('')
     setResponsable('')
@@ -210,6 +273,22 @@ function AltaRapida({ onAgregar }: { onAgregar: (p: Pendiente) => void }) {
       <select id="pend-area" value={area} onChange={(e) => setArea(e.target.value)} className={cn(campo, 'md:w-44')}>
         {AREAS_PENDIENTES.map((a) => (
           <option key={a}>{a}</option>
+        ))}
+      </select>
+      <label className="sr-only" htmlFor="pend-empresa">
+        Empresa
+      </label>
+      <select
+        id="pend-empresa"
+        value={empresa}
+        onChange={(e) => setEmpresa(e.target.value as EmpresaPendiente | '')}
+        className={cn(campo, 'md:w-40', !empresa && 'text-ui-texto2')}
+      >
+        <option value="">Empresa</option>
+        {EMPRESAS_PENDIENTE.map((e) => (
+          <option key={e.id} value={e.id}>
+            {e.label}
+          </option>
         ))}
       </select>
       <button

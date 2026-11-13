@@ -74,7 +74,15 @@ export type Pendiente = {
   nota?: string
   /** Fecha límite AAAA-MM-DD. */
   vence?: string
+  empresa?: EmpresaPendiente
 }
+
+export type EmpresaPendiente = EmpresaId | 'ambas'
+export const EMPRESAS_PENDIENTE: { id: EmpresaPendiente; label: string }[] = [
+  { id: 'fyo', label: 'fyo' },
+  { id: 'amauta', label: 'Amauta' },
+  { id: 'ambas', label: 'fyo + Amauta' },
+]
 
 export const PIEZAS = [...datos.piezas_reales, ...datos.piezas_ejemplo] as unknown as Pieza[]
 export const PENDIENTES_INICIALES = datos.catalogos.pendientes as Pendiente[]
