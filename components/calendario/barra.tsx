@@ -80,16 +80,6 @@ export function Barra({
             })}
           </div>
 
-          <span
-            className={cn(
-              'flex h-7 items-center gap-1.5 rounded-full px-3 text-xs font-semibold',
-              esEditor ? 'bg-ok-bg text-ok' : 'bg-plan-bg text-plan',
-            )}
-          >
-            <span aria-hidden className={cn('size-1.5 rounded-full', esEditor ? 'bg-ok' : 'bg-plan')} />
-            {esEditor ? 'Edición' : 'Solo lectura'}
-          </span>
-
           {esEditor && (
             <>
               <button
