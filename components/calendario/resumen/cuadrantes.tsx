@@ -45,7 +45,7 @@ export function Cuadrantes({ piezas, empresas, onIrA }: Props) {
                 <span className="flex items-center gap-2.5">
                   <span
                     aria-hidden
-                    className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-[var(--c)] text-[var(--c-tx)] transition-transform duration-200 group-hover:scale-105"
+                    className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-[color-mix(in_srgb,var(--c)_16%,var(--ui-fondo))] text-[color-mix(in_srgb,var(--c)_70%,var(--ui-texto))] ring-1 ring-[color-mix(in_srgb,var(--c)_30%,transparent)] ring-inset transition-transform duration-200 group-hover:scale-105"
                   >
                     <Icono className="size-[18px]" />
                   </span>
