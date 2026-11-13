@@ -139,8 +139,8 @@
   --fondo-cabecera: url('/images/fondo-fyo.png') center / cover no-repeat, var(--petroleo);
   --c-contenidos: var(--petroleo);
   --c-redes: var(--fyo);
-  --c-prensa: var(--fyo-acento);
-  --c-mailing: var(--noche);
+  --c-prensa: var(--v-foods);
+  --c-mailing: var(--fyo-acento);
   --c-contenidos-tx: var(--blanco);
   --c-redes-tx: var(--blanco);
   --c-prensa-tx: var(--carbon);
@@ -165,7 +165,7 @@
   --fondo-cabecera: var(--am-grad);
   --c-contenidos: #623b2a;
   --c-redes: #cedc00;
-  --c-prensa: #a0604a;
+  --c-prensa: #c07a45;
   --c-mailing: #1d1b16;
   --c-contenidos-tx: var(--am-blanco);
   --c-redes-tx: var(--am-tierra);
