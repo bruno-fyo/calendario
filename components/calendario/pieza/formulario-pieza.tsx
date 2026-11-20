@@ -202,12 +202,12 @@ export function FormularioPieza({ inicial, nueva, onCancelar, onGuardar, eventos
               <Fila>
                 <Selector
                   etiqueta="¿Requiere pieza nueva?"
-                  valor={p.diseno?.requiere === false ? 'no' : 'si'}
+                  valor={p.diseno?.requiere === true ? 'si' : p.diseno?.requiere === false ? 'no' : ''}
                   opciones={[
                     ['si', 'Sí'],
                     ['no', 'No'],
                   ]}
-                  onCambiar={(v) => setDiseno({ requiere: v === 'si' })}
+                  onCambiar={(v) => setDiseno({ requiere: v === '' ? undefined : v === 'si' })}
                 />
                 <Texto etiqueta="Tipo de pieza" valor={p.diseno?.pieza} onCambiar={(v) => setDiseno({ pieza: v })} />
               </Fila>
