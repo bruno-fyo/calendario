@@ -288,11 +288,12 @@ function CopySugerido({ pieza }: { pieza: Pieza }) {
 function NecesidadDiseno({ pieza }: { pieza: Pieza }) {
   const d = pieza.diseno ?? {}
   const requiere = d.requiere !== false
+  const insignia = d.requiere === true ? 'Requiere diseño' : d.requiere === false ? 'Sin pieza nueva' : 'Diseño a definir'
 
   return (
     <Bloque
       titulo="Necesidad de diseño"
-      etiqueta={<Insignia tono="info">{requiere ? 'Requiere diseño' : 'Sin pieza nueva'}</Insignia>}
+      etiqueta={<Insignia tono="info">{insignia}</Insignia>}
     >
       <dl className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-[150px_1fr] sm:gap-y-3">
         <dt className="pt-2 text-[13px] text-ui-texto2 sm:pt-0">Pieza</dt>

@@ -262,7 +262,7 @@ export function piezaNueva(empresa: EmpresaId, eje: Eje, mes: string): Pieza {
     mes,
     estado: 'Planificado',
     tentativo: eje === 'prensa' || (eje === 'contenidos' && empresa === 'amauta'),
-    ...(eje === 'rrss' ? { redes: [], formato: 'Feed', copy: {}, diseno: { requiere: true } } : {}),
+    ...(eje === 'rrss' ? { redes: [], formato: 'Feed', copy: {}, diseno: {} } : {}),
     ...(eje === 'contenidos' && empresa === 'fyo' ? { prioridad: 'principal', validacion: 'Pendiente' } : {}),
     ...(eje === 'contenidos' && empresa === 'amauta' ? { tipo: 'Cultivando conocimientos' } : {}),
   }
