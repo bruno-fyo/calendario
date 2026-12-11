@@ -80,15 +80,24 @@ export type ItemAviso = {
   empresa?: EmpresaId
   /** Días que faltan; negativo = vencido. */
   faltan?: number
+  /** Texto largo opcional (descripción o copy de la pieza). */
+  extra?: string
 }
 
 export type Aviso = {
-  tipo: TipoAviso
+  tipo: TipoAviso | 'pieza'
   para: Miembro
   asunto: string
   intro: string
   items: ItemAviso[]
+  /** Mensaje escrito por el editor que manda el aviso. */
+  nota?: string
+  /** Nombre de quien manda el aviso a mano. */
+  de?: string
 }
+
+export const LARGO_MAX_NOTA = 800
+export const MAX_DESTINATARIOS = 15
 
 export type DatosAvisos = { piezas: Pieza[]; pendientes: Pendiente[] }
 
@@ -101,17 +110,58 @@ const EJE_NOMBRE: Record<Pieza['eje'], string> = {
 
 const CERRADAS = new Set(['Publicado', 'Descartado'])
 
-function tituloPieza(p: Pieza): string {
+export function tituloPieza(p: Pieza): string {
   return p.tema || p.campania_nombre || p.tipo || p.tipo_pieza || 'Pieza sin título'
 }
 
-function detallePieza(p: Pieza): string {
+export function detallePieza(p: Pieza): string {
   const canal = p.eje === 'prensa' ? p.medio : (p.redes ?? []).join(', ')
   return [EJE_NOMBRE[p.eje], NOMBRE_EMPRESA[p.empresa], canal, p.estado].filter(Boolean).join(' · ')
 }
 
-function fechaDe(p: Pieza): string | undefined {
+export function fechaDe(p: Pieza): string | undefined {
   return p.fecha ?? p.fecha_envio
+}
+
+/** Piezas que se pueden avisar a mano: primero las de hoy en adelante (más cercanas arriba), después las pasadas. */
+export function piezasAvisables(piezas: Pieza[], hoy: string): Pieza[] {
+  const reales = piezas.filter((p) => cuenta(p) && !p.es_ejemplo)
+  const proximas = reales
+    .filter((p) => (fechaDe(p) ?? '9999') >= hoy)
+    .sort((a, b) => (fechaDe(a) ?? '9999').localeCompare(fechaDe(b) ?? '9999'))
+  const pasadas = reales
+    .filter((p) => (fechaDe(p) ?? '9999') < hoy)
+    .sort((a, b) => (fechaDe(b) ?? '').localeCompare(fechaDe(a) ?? ''))
+  return [...proximas, ...pasadas]
+}
+
+/** Aviso armado a mano por un editor sobre una pieza puntual. */
+export function armarAvisoPieza(pieza: Pieza, para: Miembro, hoy: string, nota?: string, de?: string): Aviso {
+  const fecha = fechaDe(pieza)
+  const abierta = !CERRADAS.has(pieza.estado)
+  const copy = pieza.copy ? Object.values(pieza.copy).find((c) => c?.trim()) : undefined
+  const extra = (pieza.descripcion || copy || '').trim().slice(0, 400) || undefined
+  const titulo = tituloPieza(pieza)
+  return {
+    tipo: 'pieza',
+    para,
+    asunto: `Aviso sobre una pieza: ${titulo}`,
+    intro: de
+      ? `${de} te comparte esta pieza del calendario.`
+      : 'Te comparten esta pieza del calendario.',
+    items: [
+      {
+        titulo,
+        detalle: detallePieza(pieza),
+        fecha,
+        empresa: pieza.empresa,
+        faltan: fecha && abierta ? diasEntre(hoy, fecha) : undefined,
+        extra,
+      },
+    ],
+    nota: nota?.trim().slice(0, LARGO_MAX_NOTA) || undefined,
+    de,
+  }
 }
 
 function porFecha(a: ItemAviso, b: ItemAviso) {
