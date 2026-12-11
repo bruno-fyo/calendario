@@ -13,7 +13,7 @@ export async function microsoftViaSupabase(): Promise<boolean> {
   try {
     const res = await fetch(`${b.url}/auth/v1/settings`, {
       headers: { apikey: b.key },
-      next: { revalidate: 300 },
+      cache: 'no-store',
     })
     if (!res.ok) return false
     const s = (await res.json()) as { external?: { azure?: boolean } }
