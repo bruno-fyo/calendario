@@ -28,8 +28,8 @@ export function BarraUsuario({
       <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-3 px-[var(--margen)] py-1.5">
         {modoPrueba ? (
           <>
-            <p className="text-xs text-blanco/70">Modo de prueba · sin login</p>
-            <div className="flex items-center gap-2">
+  <p className="hidden text-xs text-blanco/70 sm:block">Modo de prueba · sin login</p>
+  <div className="flex min-w-0 items-center gap-2">
               <label htmlFor="ver-como" className="text-xs text-blanco/70">
                 Ver como
               </label>
@@ -37,7 +37,7 @@ export function BarraUsuario({
                 id="ver-como"
                 value={usuario.email}
                 onChange={(e) => onCambiarPersona(e.target.value)}
-                className="h-6 cursor-pointer rounded-full bg-blanco/10 px-2.5 text-xs font-semibold text-blanco transition-colors hover:bg-blanco/20 focus-visible:outline-2 focus-visible:outline-blanco"
+                className="h-6 min-w-0 max-w-full cursor-pointer truncate rounded-full bg-blanco/10 px-2.5 text-xs font-semibold text-blanco transition-colors hover:bg-blanco/20 focus-visible:outline-2 focus-visible:outline-blanco"
               >
                 {EQUIPO_GRUPO.map((p) => (
                   <option key={p.email} value={p.email} className="text-noche">
