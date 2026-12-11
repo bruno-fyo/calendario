@@ -11,7 +11,7 @@ type Props = {
   onCambiarPestana: (p: Pestana) => void
   onCambiarEmpresa: (e: Empresa) => void
   onAgregar: () => void
-  onAvisos: () => void
+  onAvisos?: () => void
   onCargarMes: () => void
 }
 
@@ -82,14 +82,16 @@ export function Barra({
 
           {esEditor && (
             <>
-              <button
-                type="button"
-                onClick={onAvisos}
-                className="flex h-9 items-center gap-2 rounded-full border border-ui-linea bg-ui-fondo px-4 text-[13px] font-medium text-ui-texto transition-all duration-200 hover:border-ui-texto2/50 hover:bg-ui-suave [&_svg]:transition-transform hover:[&_svg]:-rotate-12"
-              >
-                <Bell className="size-4" aria-hidden />
-                Avisos
-              </button>
+              {onAvisos && (
+                <button
+                  type="button"
+                  onClick={onAvisos}
+                  className="flex h-9 items-center gap-2 rounded-full border border-ui-linea bg-ui-fondo px-4 text-[13px] font-medium text-ui-texto transition-all duration-200 hover:border-ui-texto2/50 hover:bg-ui-suave [&_svg]:transition-transform hover:[&_svg]:-rotate-12"
+                >
+                  <Bell className="size-4" aria-hidden />
+                  Avisos
+                </button>
+              )}
               <button
                 type="button"
                 onClick={onCargarMes}
