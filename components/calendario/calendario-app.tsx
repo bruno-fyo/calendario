@@ -27,6 +27,9 @@ import { MailingMes } from './mailing/mailing-mes'
 import type { Evento } from '@/lib/mailing'
 import type { ConfigAvisos, Miembro } from '@/lib/avisos'
 import { PanelAvisos } from './avisos/panel-avisos'
+
+// Pausado hasta configurar el remitente de Microsoft; poner en true para volver a mostrar "Avisos".
+const AVISOS_HABILITADOS = false
 import { CargarMes } from './carga/cargar-mes'
 import { Cabecera } from './cabecera'
 import { Pie } from './pie'
@@ -207,7 +210,7 @@ export function CalendarioApp({ hoy, mesActual, usuario, modoPrueba, inicial }: 
         onCambiarPestana={irAPestana}
         onCambiarEmpresa={cambiarEmpresa}
         onAgregar={agregar}
-        onAvisos={() => setAvisosAbierto(true)}
+        onAvisos={AVISOS_HABILITADOS ? () => setAvisosAbierto(true) : undefined}
         onCargarMes={() => setCargaAbierta(true)}
       />
       <main className="flex-1" role="tabpanel">
@@ -276,7 +279,7 @@ export function CalendarioApp({ hoy, mesActual, usuario, modoPrueba, inicial }: 
         />
       )}
 
-      {avisosAbierto && (
+      {AVISOS_HABILITADOS && avisosAbierto && (
         <PanelAvisos
           empresa={empresa === 'amauta' ? 'amauta' : 'fyo'}
           hoy={hoy}
