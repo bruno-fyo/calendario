@@ -57,17 +57,17 @@ export function Cuadrantes({ piezas, empresas, onIrA }: Props) {
                 />
               </span>
 
-              <span className="flex items-end justify-between gap-3">
+              <span className="flex flex-col gap-2.5">
                 <span className="flex items-baseline gap-2">
                   <span className="text-[40px] font-bold leading-none tracking-tight text-ui-texto">{delEje.length}</span>
                   <span className="text-[13px] font-medium text-ui-texto2">{delEje.length === 1 ? 'pieza' : 'piezas'}</span>
                 </span>
                 {conjunta && delEje.length > 0 && (
-                  <span className="flex gap-1.5">
+                  <span className="flex flex-wrap gap-1.5">
                     {porEmpresa.map(({ e, n }) => (
                       <span
                         key={e}
-                        className="flex items-center gap-1.5 rounded-full bg-ui-suave px-2 py-0.5 text-[12px] text-ui-texto2"
+                        className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-ui-suave px-2.5 py-0.5 text-[12px] text-ui-texto2"
                       >
                         <span aria-hidden className="size-1.5 rounded-full" style={{ background: COLOR_EMPRESA[e] }} />
                         {NOMBRE_EMPRESA[e]}
