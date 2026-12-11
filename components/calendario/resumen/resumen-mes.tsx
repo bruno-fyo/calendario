@@ -7,6 +7,9 @@ import { IndicadoresEje } from './indicadores-eje'
 import { PendientesEquipo } from './pendientes-equipo'
 import { Seccion } from './seccion'
 
+// Pausado a pedido del equipo; los pendientes guardados se conservan. Poner en true para volver a mostrarlo.
+const MOSTRAR_PENDIENTES = false
+
 type Props = {
   todas: Pieza[]
   onAbrir: (p: Pieza) => void
@@ -57,7 +60,9 @@ export function ResumenMes({ todas, onAbrir, mes, empresa, hoy, rol, pendientes,
 
       <AgendaMes todas={todas} onAbrir={onAbrir} mes={mes} empresas={empresas} hoy={hoy} />
       <IndicadoresEje todas={todas} mes={mes} empresas={empresas} />
-      <PendientesEquipo pendientes={pendientes} rol={rol} hoy={hoy} onCambiar={onCambiarPendientes} />
+      {MOSTRAR_PENDIENTES && (
+        <PendientesEquipo pendientes={pendientes} rol={rol} hoy={hoy} onCambiar={onCambiarPendientes} />
+      )}
     </div>
   )
 }
