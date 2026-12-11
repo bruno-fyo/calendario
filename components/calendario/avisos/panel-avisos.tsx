@@ -17,6 +17,7 @@ import { htmlAviso } from '@/lib/avisos-mail'
 import type { EmpresaId } from '@/lib/piezas'
 import { enviarAvisosAhora, type ResultadoAvisos } from '@/app/actions/avisos'
 import { Modal } from '../pieza/modal'
+import { AvisoPieza } from './aviso-pieza'
 
 type Props = {
   empresa: EmpresaId
@@ -36,6 +37,7 @@ const CLAVE_CONFIG: Record<TipoAviso, keyof ConfigAvisos> = {
 }
 
 export function PanelAvisos({ empresa, hoy, datos, equipo, config, onCambiarEquipo, onCambiarConfig, onCerrar }: Props) {
+  const [modo, setModo] = useState<'pieza' | 'automaticos'>('pieza')
   const [persona, setPersona] = useState(equipo[0]?.nombre ?? '')
   const [tipo, setTipo] = useState<TipoAviso>('resumen')
   const [resultado, setResultado] = useState<ResultadoAvisos | null>(null)
@@ -74,6 +76,30 @@ export function PanelAvisos({ empresa, hoy, datos, equipo, config, onCambiarEqui
   return (
     <Modal empresa={empresa} titulo="Avisos por mail" idTitulo="titulo-avisos" onCerrar={onCerrar}>
       <div className="flex flex-col gap-8">
+        <Chips
+          etiqueta="Qué querés hacer"
+          opciones={[
+            { id: 'pieza', label: 'Avisar sobre una pieza' },
+            { id: 'automaticos', label: 'Avisos automáticos' },
+          ]}
+          valor={modo}
+          onCambiar={(v) => setModo(v as 'pieza' | 'automaticos')}
+        />
+
+        {modo === 'pieza' ? (
+          <section aria-labelledby="av-pieza" className="flex flex-col gap-3">
+            <div className="flex flex-col gap-1">
+              <h3 id="av-pieza" className="text-[15px] font-bold">
+                Avisar sobre una pieza
+              </h3>
+              <p className="text-pretty text-[13px] leading-relaxed text-ui-texto2">
+                Elegí una pieza, a quién le llega y, si querés, sumá un mensaje. Se manda una sola vez, en el momento.
+              </p>
+            </div>
+            <AvisoPieza hoy={hoy} piezas={datos.piezas} equipo={equipo} />
+          </section>
+        ) : (
+        <>
         <section aria-labelledby="av-equipo" className="flex flex-col gap-3">
           <div className="flex items-baseline justify-between gap-3">
             <h3 id="av-equipo" className="text-[15px] font-bold">
@@ -254,6 +280,8 @@ export function PanelAvisos({ empresa, hoy, datos, equipo, config, onCambiarEqui
             base: hoy el calendario no guarda y el servidor no ve estos mails. Mientras tanto podés mandarlos a mano desde acá.
           </span>
         </p>
+        </>
+        )}
       </div>
     </Modal>
   )

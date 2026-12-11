@@ -23,9 +23,19 @@ export function htmlAviso(aviso: Aviso, urlApp?: string): string {
         <div style="font-size:12px;font-weight:700;color:${color};text-transform:uppercase;letter-spacing:.04em">${i.fecha ? esc(conDia(i.fecha)) : 'Sin fecha'}${chip}</div>
         <div style="margin-top:4px;font-size:15px;font-weight:600;color:${TINTA};line-height:1.4">${esc(i.titulo)}</div>
         <div style="margin-top:2px;font-size:13px;color:${GRIS};line-height:1.5">${esc(i.detalle)}</div>
+        ${i.extra ? `<div style="margin-top:10px;padding:12px 14px;border-radius:10px;background:#f3f5f6;font-size:13px;color:${TINTA};line-height:1.6;white-space:pre-line">${esc(i.extra)}</div>` : ''}
       </td></tr>`
     })
     .join('')
+
+  const nota = aviso.nota
+    ? `<tr><td style="padding:4px 28px 8px">
+        <div style="padding:14px 16px;border-left:3px solid ${COLOR_EMPRESA.fyo};background:#eef7f9;border-radius:4px 10px 10px 4px">
+          <div style="font-size:12px;font-weight:700;color:${COLOR_EMPRESA.fyo};text-transform:uppercase;letter-spacing:.04em">${aviso.de ? `Mensaje de ${esc(aviso.de)}` : 'Mensaje'}</div>
+          <div style="margin-top:4px;font-size:14px;color:${TINTA};line-height:1.6;white-space:pre-line">${esc(aviso.nota)}</div>
+        </div>
+      </td></tr>`
+    : ''
 
   const boton = urlApp
     ? `<a href="${esc(urlApp)}" style="display:inline-block;margin-top:24px;padding:11px 20px;border-radius:999px;background:${TINTA};color:#ffffff;font-size:14px;font-weight:600;text-decoration:none">Abrir el calendario</a>`
@@ -38,11 +48,12 @@ export function htmlAviso(aviso: Aviso, urlApp?: string): string {
       <h1 style="margin:14px 0 0;font-size:21px;line-height:1.3;color:${TINTA}">Hola ${esc(aviso.para.nombre)}</h1>
       <p style="margin:8px 0 0;font-size:14px;line-height:1.6;color:${GRIS}">${esc(aviso.intro)}</p>
     </td></tr>
+    ${nota}
     <tr><td style="padding:8px 28px 28px">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${filas}</table>
       ${boton}
     </td></tr>
   </table>
-  <p style="max-width:560px;margin:14px auto 0;font-size:11px;color:${GRIS};text-align:center">Aviso automático del Calendario de Comunicación · fyo y Amauta</p>
+  <p style="max-width:560px;margin:14px auto 0;font-size:11px;color:${GRIS};text-align:center">${aviso.tipo === 'pieza' ? 'Aviso enviado desde el Calendario' : 'Aviso automático del Calendario'} de Comunicación · fyo y Amauta</p>
 </body></html>`
 }
