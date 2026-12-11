@@ -4,6 +4,7 @@ import { LogoTinta } from '@/components/calendario/logos'
 import { usuarioActual } from '@/lib/sesion'
 import { claveConfigurada, destinoSeguro, loginConfigurado, modoPrueba } from '@/lib/sesion-firma'
 import { LoginClave } from '@/components/calendario/login-clave'
+import { microsoftViaSupabase } from '@/lib/login-supabase'
 
 export const metadata: Metadata = { title: 'Ingresar · Calendario general fyo & Amauta' }
 
@@ -23,7 +24,7 @@ export default async function LoginPage({
   const { error, next } = await searchParams
   if (modoPrueba() || (await usuarioActual())) redirect(destinoSeguro(next))
 
-  const configurado = loginConfigurado()
+  const configurado = loginConfigurado() || (await microsoftViaSupabase())
   const conClave = claveConfigurada()
   const mensaje = error ? ERRORES[error] : !configurado && !conClave ? ERRORES.config : undefined
   const href = `/auth/microsoft${next ? `?next=${encodeURIComponent(destinoSeguro(next))}` : ''}`
