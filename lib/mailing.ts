@@ -24,6 +24,11 @@ export const TIPOS_FIJOS: Record<EmpresaId, string[]> = {
   amauta: ['News externo', 'News de producto', 'Cultivando conocimientos'],
 }
 
+/** Tipos con una cantidad fija de envíos en el ejercicio (no mensuales). */
+export const ENVIOS_POR_EJERCICIO: Partial<Record<EmpresaId, Record<string, number>>> = {
+  fyo: { 'News externo': 4 },
+}
+
 /** Filas que aparecen solo cuando hay al menos un envío de ese tipo. */
 export const TIPOS_OCASIONALES = ['Newsletter masivo', 'Contenido destacado', 'Comunicación de evento']
 

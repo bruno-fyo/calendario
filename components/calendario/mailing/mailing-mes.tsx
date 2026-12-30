@@ -1,26 +1,24 @@
 'use client'
 
 import { Info } from 'lucide-react'
-import { etiquetaLarga, type Empresa, type Rol } from '@/lib/calendario'
-import { empresasDe, piezasDelMes, plural, type EmpresaId, type Pieza } from '@/lib/piezas'
-import type { Evento } from '@/lib/mailing'
+import { etiquetaLarga, type Empresa } from '@/lib/calendario'
+import { empresasDe, piezasDelMes, plural, type Pieza } from '@/lib/piezas'
 import { Seccion } from '../resumen/seccion'
 import { MailsDelMes } from './mails-del-mes'
 import { PlanMailing } from './plan-mailing'
-import { EventosComunicar } from './eventos-comunicar'
-import { LinkedInParaMail } from './linkedin-para-mail'
 
 const LINEAMIENTOS = [
   <>
     Sumar <strong>newsletters masivos</strong> y comunicaciones de <strong>contenidos destacados</strong>.
   </>,
-  <>Reutilizar en el mail el contenido que ya sale en LinkedIn (ver abajo los posteos del mes).</>,
-  <>Calendarizar la comunicación de cada evento en el que participamos, segmentada por perfil y potencial del cliente.</>,
+  <>
+    <strong>fyo</strong> manda <strong>4 news externos por ejercicio</strong>, uno por trimestre.
+  </>,
 ]
 
 const BAJADA: Record<Empresa, string> = {
-  todas: 'fyo: news externo. Amauta: news externo, news de producto y Cultivando conocimientos.',
-  fyo: 'News externo: qué recibe cada mes nuestra base de clientes.',
+  todas: 'fyo: news externo trimestral. Amauta: news externo, news de producto y Cultivando conocimientos.',
+  fyo: 'News externo trimestral: 4 envíos por ejercicio a nuestra base de clientes.',
   amauta: 'News externo, news de producto y Cultivando conocimientos: qué recibe cada mes nuestra base de clientes.',
 }
 
@@ -28,16 +26,11 @@ type Props = {
   todas: Pieza[]
   mes: string
   empresa: Empresa
-  rol: Rol
-  eventos: Evento[]
-  onCambiarEventos: (e: Evento[]) => void
   onAbrir: (p: Pieza) => void
-  onNuevoMail: (p: Pieza) => void
 }
 
-export function MailingMes({ todas, mes, empresa, rol, eventos, onCambiarEventos, onAbrir, onNuevoMail }: Props) {
+export function MailingMes({ todas, mes, empresa, onAbrir }: Props) {
   const empresas = empresasDe(empresa)
-  const empresaPorDefecto: EmpresaId = empresa === 'amauta' ? 'amauta' : 'fyo'
   const delMes = piezasDelMes(todas, mes, empresas).filter((p) => p.eje === 'mailing')
 
   return (
@@ -92,20 +85,6 @@ export function MailingMes({ todas, mes, empresa, rol, eventos, onCambiarEventos
           envío de ese tipo.
         </p>
       </Seccion>
-
-      <EventosComunicar
-        todas={todas}
-        empresas={empresas}
-        empresaPorDefecto={empresaPorDefecto}
-        mes={mes}
-        rol={rol}
-        eventos={eventos}
-        onCambiarEventos={onCambiarEventos}
-        onAbrir={onAbrir}
-        onNuevoMail={onNuevoMail}
-      />
-
-      <LinkedInParaMail todas={todas} empresas={empresas} mes={mes} rol={rol} onAbrir={onAbrir} onNuevoMail={onNuevoMail} />
     </div>
   )
 }

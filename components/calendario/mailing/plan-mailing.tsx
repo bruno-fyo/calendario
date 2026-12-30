@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
 import { etiquetaCorta, mesesFiscales } from '@/lib/calendario'
 import { esVacio } from '@/lib/ficha'
-import { filasDelPlan, mailsDe } from '@/lib/mailing'
+import { ENVIOS_POR_EJERCICIO, filasDelPlan, mailsDe } from '@/lib/mailing'
 import { NOMBRE_EMPRESA, type EmpresaId, type Pieza } from '@/lib/piezas'
 import { cn } from '@/lib/utils'
 import { EstadoPieza } from '../pieza/estado'
@@ -48,10 +48,26 @@ export function PlanMailing({ todas, empresas, mes, onAbrir }: Props) {
                     {NOMBRE_EMPRESA[e]}
                   </th>
                 </tr>
-                {filasDelPlan(todas, e).map((tipo) => (
+                {filasDelPlan(todas, e).map((tipo) => {
+                  const meta = ENVIOS_POR_EJERCICIO[e]?.[tipo]
+                  const hechos = meta ? mails.filter((p) => p.tipo === tipo && meses.includes(p.mes)).length : 0
+                  return (
                   <tr key={tipo} data-emp={e} className="border-t border-ui-linea align-top">
                     <th scope="row" className="p-2.5 text-left font-semibold text-ui-texto">
                       {tipo}
+                      {meta ? (
+                        <span className="mt-1 block text-[11.5px] font-normal leading-snug text-ui-texto2">
+                          Trimestral · {meta} por ejercicio
+                          <br />
+                          {hechos > meta ? (
+                            <strong className="font-semibold text-ui-texto">
+                              Hay {hechos} cargados: sobran {hechos - meta}
+                            </strong>
+                          ) : (
+                            `${hechos} de ${meta} cargados`
+                          )}
+                        </span>
+                      ) : null}
                     </th>
                     {meses.map((m) => {
                       const celda = mails.filter((p) => p.tipo === tipo && p.mes === m)
@@ -84,7 +100,8 @@ export function PlanMailing({ todas, empresas, mes, onAbrir }: Props) {
                       )
                     })}
                   </tr>
-                ))}
+                  )
+                })}
               </Fragment>
             )
           })}

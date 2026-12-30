@@ -256,11 +256,7 @@ export function CalendarioApp({ hoy, mesActual, usuario, modoPrueba, inicial }: 
           todas={piezas}
           mes={mes}
           empresa={empresa}
-          rol={rol}
-          eventos={eventos}
-          onCambiarEventos={setEventos}
           onAbrir={abrirFicha}
-          onNuevoMail={nuevoMail}
         />
       ) : (
         <PestanaTitulo pestana={pestana} mes={mes} empresa={empresa} />
