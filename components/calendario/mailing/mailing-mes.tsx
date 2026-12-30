@@ -17,8 +17,8 @@ const LINEAMIENTOS = [
 ]
 
 const BAJADA: Record<Empresa, string> = {
-  todas: 'fyo: news externo trimestral. Amauta: news externo, news de producto y Cultivando conocimientos.',
-  fyo: 'News externo trimestral: 4 envíos por ejercicio a nuestra base de clientes.',
+  todas: 'fyo: news externo trimestral y mails a clientes. Amauta: news externo, news de producto y Cultivando conocimientos.',
+  fyo: 'News externo trimestral (4 envíos por ejercicio) y, aparte, los mails a clientes de cada mes.',
   amauta: 'News externo, news de producto y Cultivando conocimientos: qué recibe cada mes nuestra base de clientes.',
 }
 

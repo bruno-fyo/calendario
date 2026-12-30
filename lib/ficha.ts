@@ -49,6 +49,7 @@ export const TIPOS_CONTENIDO_FYO = [
 export const TIPOS_MAILING = [
   'News de producto',
   'News externo',
+  'Mail a clientes',
   'Cultivando conocimientos',
   'Newsletter masivo',
   'Contenido destacado',
