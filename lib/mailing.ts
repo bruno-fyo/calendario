@@ -20,7 +20,7 @@ export const SEGMENTO_EVENTO = 'Clientes potenciales · por perfil y potencial'
 
 /** Tipos que cada empresa manda todos los meses (siempre tienen fila en el plan). */
 export const TIPOS_FIJOS: Record<EmpresaId, string[]> = {
-  fyo: ['News externo'],
+  fyo: ['News externo', 'Mail a clientes'],
   amauta: ['News externo', 'News de producto', 'Cultivando conocimientos'],
 }
 
