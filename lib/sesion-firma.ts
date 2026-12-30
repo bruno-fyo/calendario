@@ -22,19 +22,6 @@ export function loginConfigurado(): boolean {
   return Boolean(AZURE_TENANT_ID && AZURE_CLIENT_ID && AZURE_CLIENT_SECRET && secreto())
 }
 
-/** Ingreso temporal con contraseña (una para editores y otra para lectores) mientras no esté Microsoft. */
-export function claveConfigurada(): boolean {
-  return Boolean(process.env.CALENDARIO_CLAVE_EDITORES && process.env.CALENDARIO_CLAVE_LECTORES && secreto())
-}
-
-export function claveCorrecta(recibida: string, editor: boolean): boolean {
-  const esperada = editor ? process.env.CALENDARIO_CLAVE_EDITORES : process.env.CALENDARIO_CLAVE_LECTORES
-  if (!esperada) return false
-  const a = createHash('sha256').update(esperada).digest()
-  const b = createHash('sha256').update(recibida).digest()
-  return timingSafeEqual(a, b)
-}
-
 /** En el preview de v0 (desarrollo sin credenciales) se elige la persona a mano. Nunca en producción. */
 export function modoPrueba(): boolean {
   return process.env.NODE_ENV === 'development' && !loginConfigurado()
